@@ -1,0 +1,13 @@
+<?php use App\Core\View; ?>
+<?= View::partial('partials/page_header',['title'=>t('Dashboard'),'subtitle'=>date('l, d F Y')]) ?>
+<div class="row g-3"><?php foreach (['users'=>'Active users','roles'=>'Roles','unread'=>'Unread notifications','pending_approvals'=>'Pending approvals'] as $k=>$label): if ($stats[$k]===null) { continue; } ?><div class="col-sm-6 col-xl-3"><div class="kpi cut-corner"><small><?= e(t($label)) ?></small><span class="kpi-value"><?= e($stats[$k]) ?></span></div></div><?php endforeach; ?></div>
+<p><?php if(can('dashboard.kpis.view')): ?><a class="btn btn-light" href="<?= route('dashboard.kpis') ?>"><?= e(t('Operational KPI report')) ?></a> <?php endif; ?><?php if(can('hr.activity.view_all')): ?><a class="btn btn-light" href="<?= route('dashboard.activity') ?>"><?= e(t('People activity')) ?></a><?php endif; ?></p>
+<?php if($metrics): ?><h2><?= e(t('My operational overview')) ?></h2><p class="form-text"><?= e(t('Current workload from records your role can access. Each indicator states what is counted; open the KPI report for definitions.')) ?></p><div class="row g-3"><?php foreach($metrics as $m): ?><div class="col-sm-6 col-xl-3"><div class="kpi cut-corner"><small><?= e($m['metric']) ?></small><span class="kpi-value"><?= (int)$m['value'] ?></span><small><?= e($m['unit']) ?></small></div></div><?php endforeach; ?></div><?php endif; ?>
+<div class="panel"><div class="panel-head"><h2><?= e(t('My deadlines')) ?></h2></div><div class="panel-body"><p class="form-text"><?= e(t('Overdue items and the next 14 days from records you can access.')) ?></p>
+<?php if (!$deadlines): ?><p class="text-muted"><?= e(t('No upcoming deadlines.')) ?></p><?php else: ?>
+<div class="table-wrap"><table class="table"><thead><tr><th><?= e(t('Due date')) ?></th><th><?= e(t('Record')) ?></th><th><?= e(t('Status')) ?></th></tr></thead><tbody>
+<?php foreach ($deadlines as $d): ?><tr><td><span class="chip <?= $d['date']<date('Y-m-d') ? 'chip-danger' : 'chip-info' ?>"><?= e($d['date']) ?></span></td><td><a href="<?= e($d['url']) ?>"><?= e($d['title']) ?></a></td><td><?= e($d['status']) ?></td></tr><?php endforeach; ?></tbody></table></div>
+<?php endif; ?>
+<details class="mt-3"><summary><?= e(t('Calendar view')) ?></summary><div class="deadline-calendar mt-3">
+<?php for ($i=0;$i<=14;$i++): $date=date('Y-m-d',strtotime('+' . $i . ' days')); ?><div class="deadline-day"><strong><?= e($date) ?></strong><?php foreach ($deadlines as $d): if ($d['date']!==$date) { continue; } ?><p><a href="<?= e($d['url']) ?>"><?= e($d['title']) ?></a></p><?php endforeach; ?></div><?php endfor; ?></div></details>
+</div></div>

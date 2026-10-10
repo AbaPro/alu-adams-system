@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALU ADAMS Styleguide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../public/assets/css/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-sans); font-size: var(--fs-base); color: var(--text); background: var(--bg-page); }
+  .shell { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+  aside { background: var(--bg-sidebar); color: var(--ink-200); padding: var(--space-4) 0; }
+  aside .logo { display: flex; align-items: center; gap: 10px; padding: 0 var(--space-4) var(--space-5); }
+  aside .logo img { width: 34px; height: 34px; background: #fff; border-radius: var(--radius); padding: 2px; }
+  aside .logo b { color: #fff; letter-spacing: .08em; font-weight: 500; }
+  aside .logo b span { color: #E06B76; }
+  aside .grp { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-400); padding: var(--space-4) var(--space-4) var(--space-2); }
+  aside a { display: block; padding: 7px var(--space-4); color: var(--ink-200); text-decoration: none; border-inline-start: 3px solid transparent; }
+  aside a:hover { background: var(--ink-700); }
+  aside a.active { background: rgba(151,40,50,.28); border-color: var(--brand-500); color: #fff; }
+  main { min-width: 0; }
+  .top { height: 56px; background: #fff; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-5); }
+  .search { flex: 1; max-width: 520px; height: 34px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--ink-50); display: flex; align-items: center; padding: 0 var(--space-3); color: var(--text-muted); }
+  .search kbd { margin-inline-start: auto; font-family: var(--font-mono); font-size: var(--fs-xs); border: 1px solid var(--border); border-radius: 3px; padding: 0 5px; background: #fff; }
+  .bell { margin-inline-start: auto; position: relative; }
+  .bell i { position: absolute; top: -6px; inset-inline-end: -8px; background: var(--danger); color: #fff; font-style: normal; font-size: 10px; border-radius: 8px; padding: 0 5px; }
+  .content { padding: var(--space-5); display: grid; gap: var(--space-5); }
+  .crumb { color: var(--text-muted); font-size: var(--fs-sm); }
+  .pagehead { background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--brand-500); padding: var(--space-4) var(--space-5); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+  .pagehead h1 { margin: 0; font-size: var(--fs-xl); font-weight: 600; }
+  .actions { margin-inline-start: auto; display: flex; gap: var(--space-2); flex-wrap: wrap; }
+  .btn { height: 34px; padding: 0 14px; border-radius: var(--radius); border: 1px solid var(--border); background: #fff; color: var(--text); font: inherit; font-weight: 500; cursor: pointer; }
+  .btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-danger { color: var(--danger); border-color: #F3B8B2; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; font-size: var(--fs-sm); font-weight: 500; }
+  .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .s-success { color: var(--success); background: var(--success-bg); }
+  .s-warning { color: var(--warning); background: var(--warning-bg); }
+  .s-danger  { color: var(--danger);  background: var(--danger-bg); font-weight: 600; }
+  .s-info    { color: var(--info);    background: var(--info-bg); }
+  .s-neutral { color: var(--ink-600); background: var(--ink-100); }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-4) var(--space-5); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); }
+  .kpi { background: #fff; border: 1px solid var(--border); padding: var(--space-4); }
+  .kpi small { color: var(--text-muted); }
+  .kpi b { display: block; font-size: var(--fs-2xl); font-weight: 600; font-variant-numeric: tabular-nums; margin: 4px 0; }
+  .meter { height: 6px; background: var(--ink-100); border-radius: 3px; position: relative; overflow: visible; }
+  .meter > span { display: block; height: 100%; border-radius: 3px; }
+  .meter::after { content: ""; position: absolute; inset-inline-start: 80%; top: -3px; width: 2px; height: 12px; background: var(--ink-400); }
+  .filters { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+  .f { height: 30px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; padding: 0 10px; display: inline-flex; align-items: center; font-size: var(--fs-sm); }
+  .f.on { border-color: var(--brand-300); background: var(--brand-50); color: var(--brand-700); }
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th, td { height: var(--row-h); padding: 0 var(--space-3); border-bottom: 1px solid var(--ink-100); text-align: start; white-space: nowrap; }
+  th { background: var(--ink-50); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .05em; color: var(--ink-500); font-weight: 600; position: sticky; top: 0; }
+  tr:hover td { background: var(--brand-50); }
+  .sec td { background: var(--ink-100); font-weight: 600; color: var(--ink-700); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--space-3); }
+  .sw { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: #fff; font-size: var(--fs-xs); }
+  .sw div { height: 52px; }
+  .sw p { margin: 0; padding: 6px 8px; }
+  h2 { font-size: var(--fs-lg); margin: 0 0 var(--space-3); }
+  @media (max-width: 760px) {
+    .shell { grid-template-columns: 1fr; }
+    aside { display: none; }
+    .content { padding: var(--space-4); }
+    .top { padding: 0 var(--space-4); }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="logo"><img src="../../public/assets/img/logo-mark.png" alt=""><b><span>ALU</span> ADAMS</b></div>
+    <a href="#">Dashboard</a>
+    <div class="grp">Commercial</div><a href="#">Quotations</a><a href="#">Contracts</a>
+    <div class="grp">Projects</div><a href="#">Projects</a><a href="#">Progress billings</a>
+    <div class="grp">Technical office</div><a href="#" class="active">MTO</a><a href="#">Work orders</a>
+    <div class="grp">Supply chain</div><a href="#">Purchase requests</a><a href="#">Purchase orders</a><a href="#">Warehouse</a>
+    <div class="grp">Finance</div><a href="#">Cheques</a><a href="#">Transfers</a><a href="#">Safes &amp; banks</a>
+    <div class="grp">Admin</div><a href="#">Users &amp; roles</a><a href="#">Settings</a>
+  </aside>
+  <main>
+    <div class="top">
+      <div class="search">⌕&nbsp; Search projects, vendors, materials, cheques… <kbd>Ctrl K</kbd></div>
+      <span class="bell">🔔<i>3</i></span>
+      <span>Eng. Mahmoud ▾</span>
+    </div>
+    <div class="content">
+      <div class="crumb">Projects › OCT FACTORY (46) › MTO</div>
+
+      <div class="pagehead cut-corner">
+        <h1>MTO <span class="code">46/26/7</span></h1>
+        <span class="chip s-neutral">Rev 0</span>
+        <span class="chip s-info">Pending approval</span>
+        <span class="chip s-danger">Overdue 2d</span>
+        <div class="actions">
+          <button class="btn">Export ▾</button><button class="btn">Print PDF</button>
+          <button class="btn btn-danger">Reject</button><button class="btn btn-primary">Approve</button>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi cut-corner"><small>Project budget used</small><b>78%</b>
+          <div class="meter"><span style="width:78%;background:var(--warning)"></span></div></div>
+        <div class="kpi cut-corner"><small>MTO total (EGP)</small><b>42,889.72</b><small>ALU 36,315 · ACC 6,574</small></div>
+        <div class="kpi cut-corner"><small>Lines needing purchase</small><b>27 / 41</b><small>14 covered by stock</small></div>
+        <div class="kpi cut-corner"><small>Safe — Factory</small><b>18,400</b>
+          <div class="meter"><span style="width:22%;background:var(--danger)"></span></div></div>
+      </div>
+
+      <div class="filters">
+        <span class="f on">Section: ALU ✕</span><span class="f">Finish ▾</span><span class="f">Vendor ▾</span>
+        <span class="f">Required date ▭ – ▭</span><span class="f">Save view</span>
+      </div>
+
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th>S/N</th><th>Description</th><th>Art No.</th><th>L (m)</th><th>Unit</th><th>Qty</th><th>Finish</th><th class="num">Wt kg</th><th class="num">Price/kg</th><th class="num">Total</th><th>Stock</th></tr></thead>
+        <tbody>
+          <tr class="sec"><td colspan="11">ALU</td></tr>
+          <tr><td>1</td><td>ZERO BAR</td><td class="code">90011100</td><td>6</td><td>BAR</td><td>4</td><td>RAL 9007</td><td class="num">2.208</td><td class="num">310.85</td><td class="num">686.36</td><td><span class="chip s-success">In stock</span></td></tr>
+          <tr><td>2</td><td>SASH</td><td class="code">20844130</td><td>6</td><td>BAR</td><td>5</td><td>RAL 9007</td><td class="num">32.190</td><td class="num">310.85</td><td class="num">10,006.26</td><td><span class="chip s-warning">Partial</span></td></tr>
+          <tr><td>5</td><td>FRAME</td><td class="code">20842428</td><td>6</td><td>BAR</td><td>4</td><td>RAL 9007</td><td class="num">46.512</td><td class="num">310.85</td><td class="num">14,458.26</td><td><span class="chip s-danger">To order</span></td></tr>
+          <tr class="sec"><td colspan="11">ACC</td></tr>
+          <tr><td>10</td><td>CORNER JOINT</td><td class="code">0142200</td><td></td><td>PCS</td><td>64</td><td></td><td class="num"></td><td class="num">19.50</td><td class="num">1,422.72</td><td><span class="chip s-success">In stock</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="card">
+        <h2>Palette (sampled from the logo)</h2>
+        <div class="swatches">
+          <div class="sw"><div style="background:var(--brand-500)"></div><p>brand-500 #972832</p></div>
+          <div class="sw"><div style="background:var(--brand-700)"></div><p>brand-700 #5E1A1C</p></div>
+          <div class="sw"><div style="background:var(--brand-50)"></div><p>brand-50 #FBF3F4</p></div>
+          <div class="sw"><div style="background:var(--ink-800)"></div><p>ink-800 #2B2B2B</p></div>
+          <div class="sw"><div style="background:var(--ink-600)"></div><p>ink-600 #464644</p></div>
+          <div class="sw"><div style="background:var(--ink-50)"></div><p>ink-50 #F7F7F4</p></div>
+          <div class="sw"><div style="background:var(--success)"></div><p>success</p></div>
+          <div class="sw"><div style="background:var(--warning)"></div><p>warning</p></div>
+          <div class="sw"><div style="background:var(--danger)"></div><p>danger</p></div>
+          <div class="sw"><div style="background:var(--info)"></div><p>info</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Type &amp; status</h2>
+        <p>IBM Plex Sans — The quick brown fox · <span class="code">CL10-B02-AL-01</span> · <span class="num">1,234,567.89</span></p>
+        <p><span class="chip s-info">Due in 5d</span> <span class="chip s-warning">Due in 2d</span> <span class="chip s-danger">Overdue 3d</span> <span class="chip s-success">Approved</span> <span class="chip s-neutral">Draft</span></p>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

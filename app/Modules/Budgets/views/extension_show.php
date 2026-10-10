@@ -1,0 +1,7 @@
+<?php use App\Core\View; $id=$record['id']; ?>
+<?= View::partial('partials/page_header',['title'=>$title,'subtitle'=>$line['description'] . ' · ' . t($record['status']),'crumbs'=>[t('Project budgets')=>route('budgets.index'),t('Budget') . ' #' . $budget['id']=>route('budgets.show',['id'=>$budget['id']]),$title=>null],'actions'=>$canEdit ? '<a class="btn btn-primary" href="' . route('budgets.extensions.edit',['id'=>$id]) . '">' . e(t('Edit proposal')) . '</a>' : '']) ?>
+<div class="panel"><div class="panel-body"><dl class="dl-grid"><?php foreach (['old_qty'=>'Previous quantity limit','extra_qty'=>'Additional quantity','old_amount'=>'Previous amount limit','extra_amount'=>'Additional amount','reason'=>'Reason'] as $k=>$label): ?><dt><?= e(t($label)) ?></dt><dd><?= e(str_contains($k,'amount') ? money($record[$k]) : $record[$k]) ?></dd><?php endforeach; ?></dl>
+<?php if ($canEdit): ?><form method="post" action="<?= route('budgets.extensions.submit',['id'=>$id]) ?>"><?= csrf_field() ?><button class="btn btn-primary"><?= e(t('Submit for finance approval')) ?></button></form><?php endif; ?>
+<?php if ($record['approval_id']): ?><a class="btn btn-light" href="<?= route('approvals.show',['id'=>$record['approval_id']]) ?>"><?= e(t('Approval request')) ?></a><?php endif; ?></div></div>
+<?= View::partial('partials/attachments',['entity'=>'budget_extension','id'=>(int)$id]) ?>
+<?= View::partial('partials/record_history',['entity'=>'budget_extension','id'=>(int)$id]) ?>

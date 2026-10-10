@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+namespace App\Modules\Cheques;
+use App\Core\{Controller,HttpException,Audit,Pdf,View};
+final class ChequeController extends Controller
+{
+ public function index(): void {$this->view('cheques::list',['title'=>t('Cheques'),'kind'=>'cheques','list'=>'cheques']);}
+ public function books(): void {$this->view('cheques::list',['title'=>t('Cheque books'),'kind'=>'books','list'=>'cheque_books']);}
+ public function createBook(): void {$this->view('finance::form',['title'=>t('New cheque book'),'record'=>[],'fields'=>BookRepository::fields(),'action'=>route('cheque_books.store'),'button'=>t('Generate cheque leaves')]);}
+ public function storeBook(): void {$id=BookRepository::create($_POST);$this->redirect(route('cheque_books.show',['id'=>$id]));}
+ public function book(int $id): void {$r=BookRepository::find($id)??throw new HttpException(404,'Cheque book unavailable.');$this->view('cheques::book',['title'=>$r['reference'],'record'=>$r,'leaves'=>BookRepository::leaves($id),'manage'=>BookRepository::find($id,'finance.cheque_books.manage')!==null]);}
+ public function bookStatus(int $id): void {BookRepository::setStatus($id,(string)($_POST['status']??''),(string)($_POST['reason']??''));$this->redirect(route('cheque_books.show',['id'=>$id]));}
+ public function create(): void {$leaf=(int)($_GET['leaf_id']??0);$r=$leaf?ChequeRepository::find($leaf):null;$record=$r?['direction'=>'issued','leaf_id'=>$leaf]:['direction'=>'received'];$this->view('finance::form',['title'=>t('New cheque draft'),'record'=>$record,'fields'=>ChequeRepository::fields(),'action'=>route('cheques.store'),'button'=>t('Save cheque draft'),'context'=>t('Issued cheques use an unused leaf. Received cheques use an external serial and payer bank; their currency is the selected bank account currency.')]);}
+ public function store(): void {$id=ChequeRepository::save($_POST);$this->redirect(route('cheques.show',['id'=>$id]));}
+ public function edit(int $id): void {$r=ChequeRepository::find($id)??throw new HttpException(404,'Cheque unavailable.');if(!ChequeRepository::editable($id))throw new HttpException(409,'Cheque locked.');$f=ChequeRepository::fields();$f['direction']['options']=[$r['direction']=>ucfirst($r['direction'])];unset($f['leaf_id']);$f['account_id']['options']=[$r['account_id']=>$r['account_code'].' · '.$r['currency']];foreach(['serial_no','payer_bank'] as $key){$f[$key]['readonly']=true;$f[$key]['help']='Identity stays fixed here. Serial corrections use Correct serial on the cheque page.';}if($r['direction']==='issued')unset($f['account_id'],$f['serial_no'],$f['payer_bank']);$this->view('finance::form',['title'=>t('Edit cheque draft'),'record'=>$r,'fields'=>$f,'action'=>route('cheques.update',['id'=>$id]),'button'=>t('Save cheque draft'),'changeReason'=>true]);}
+ public function update(int $id): void {ChequeRepository::save($_POST,$id,(string)($_POST['reason']??''));$this->redirect(route('cheques.show',['id'=>$id]));}
+ public function show(int $id): void {$r=ChequeRepository::find($id)??throw new HttpException(404,'Cheque unavailable.');$access=[];foreach(['create','edit','submit','clear','bounce','cancel','deliver','deposit','void','delete','edit_serial','export'] as $v)$access[$v]=ChequeRepository::find($id,ChequeRepository::PREFIX.$v)!==null;$this->view('cheques::cheque',['title'=>t('Cheque').' '.$r['serial_no'],'record'=>$r,'access'=>$access]);}
+ public function serial(int $id): void {ChequeRepository::serial($id,(string)($_POST['serial_no']??''),(string)($_POST['reason']??''));$this->redirect(route('cheques.show',['id'=>$id]));}
+ public function request(int $id): void {$a=ChequeRepository::request($id,(string)($_POST['action']??''),(string)($_POST['date']??''),(string)($_POST['reason']??''));$this->redirect(route('approvals.show',['id'=>$a]));}
+ public function handover(int $id): void {ChequeRepository::handover($id,(string)($_POST['date']??''),(string)($_POST['reason']??''));$this->redirect(route('cheques.show',['id'=>$id]));}
+ public function void(int $id): void {ChequeRepository::void($id,(string)($_POST['reason']??''));$this->redirect(route('cheques.show',['id'=>$id]));}
+ public function delete(int $id): void {ChequeRepository::delete($id,(string)($_POST['reason']??''));$this->redirect(route('cheques.index'));}
+ public function pdf(int $id): void {$r=ChequeRepository::find($id)??throw new HttpException(404,'Cheque unavailable.');ChequeRepository::find($id,ChequeRepository::PREFIX.'export')??throw new HttpException(403,'Cheque outside export scope.');$pdf=Pdf::make('A4');$pdf->WriteHTML(View::partial('cheques::pdf',['record'=>$r]));Audit::log('cheque',$id,'export',null,['format'=>'pdf']);header('Content-Type: application/pdf');header('Content-Disposition: attachment; filename="cheque-record-'.$id.'.pdf"');echo $pdf->Output('','S');}
+}

@@ -1,0 +1,40 @@
+CREATE TABLE banks (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, name VARCHAR(190) NOT NULL, branch VARCHAR(190) NULL,
+ swift VARCHAR(30) NULL, is_active TINYINT NOT NULL DEFAULT 1,
+ created_by INT UNSIGNED NULL, updated_by INT UNSIGNED NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP,
+ deleted_at DATETIME NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- One identity for both safes and bank accounts prevents polymorphic ledger references.
+CREATE TABLE finance_accounts (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, code VARCHAR(60) NOT NULL UNIQUE,
+ kind VARCHAR(10) NOT NULL, name VARCHAR(190) NOT NULL, bank_id INT UNSIGNED NULL,
+ account_no VARCHAR(100) NULL, iban VARCHAR(50) NULL, location VARCHAR(190) NULL,
+ custodian_user_id INT UNSIGNED NOT NULL, currency CHAR(3) NOT NULL,
+ min_balance DECIMAL(15,2) NOT NULL DEFAULT 0, balance DECIMAL(15,2) NOT NULL DEFAULT 0,
+ initialized_at DATETIME NULL, is_active TINYINT NOT NULL DEFAULT 1, notes TEXT NULL,
+ created_by INT UNSIGNED NULL, updated_by INT UNSIGNED NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP,
+ deleted_at DATETIME NULL, FOREIGN KEY(bank_id) REFERENCES banks(id),
+ FOREIGN KEY(custodian_user_id) REFERENCES users(id), INDEX(bank_id,account_no)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE account_adjustments (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, number VARCHAR(100) NOT NULL UNIQUE,
+ account_id INT UNSIGNED NOT NULL, kind VARCHAR(15) NOT NULL, date DATE NOT NULL,
+ direction VARCHAR(10) NOT NULL, amount DECIMAL(15,2) NOT NULL, reason VARCHAR(1000) NOT NULL,
+ status VARCHAR(20) NOT NULL DEFAULT 'draft', approval_id BIGINT UNSIGNED NULL,
+ posted_at DATETIME NULL, created_by INT UNSIGNED NULL, updated_by INT UNSIGNED NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP,
+ deleted_at DATETIME NULL, FOREIGN KEY(account_id) REFERENCES finance_accounts(id),
+ FOREIGN KEY(approval_id) REFERENCES approvals(id), INDEX(account_id,status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE ledger_entries (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, account_id INT UNSIGNED NOT NULL,
+ date DATE NOT NULL, direction VARCHAR(10) NOT NULL, amount DECIMAL(15,2) NOT NULL,
+ balance_after DECIMAL(15,2) NOT NULL, source_type VARCHAR(50) NOT NULL,
+ source_id INT UNSIGNED NOT NULL, source_line INT UNSIGNED NOT NULL DEFAULT 0,
+ description VARCHAR(1000) NOT NULL, posted_by INT UNSIGNED NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(account_id) REFERENCES finance_accounts(id),
+ UNIQUE(account_id,source_type,source_id,source_line), INDEX(account_id,id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

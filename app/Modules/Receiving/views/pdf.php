@@ -1,0 +1,5 @@
+<?php $posted=$record['status']==='posted'; ?>
+<style>body{font-family:sans-serif;font-size:10pt}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:6px}th{background:#eee}</style>
+<h1><?= e(t('Goods receipt').' · '.$record['number']) ?></h1><p><?= e(t(ucfirst($record['status']))) ?><?php if(!$posted): ?> · <?= e(t('Draft — stock has not been posted.')) ?><?php endif; ?></p>
+<p><?= e(t('Purchase order').': '.$record['order_number'].' · '.t('Warehouse').': '.$record['warehouse']) ?></p><p><?= e(t('Delivery date').': '.$record['received_at'].' · '.t('Supplier delivery note').': '.$record['vendor_delivery_note_no']) ?></p>
+<table><thead><tr><?php foreach(['Material','Stock unit','Accepted quantity','Rejected quantity','Reason for rejection'] as $label): ?><th><?= e(t($label)) ?></th><?php endforeach; ?></tr></thead><tbody><?php foreach($lines as $l): ?><tr><?php foreach(['description','unit','qty_received','qty_rejected','reject_reason'] as $k): ?><td><?= e($l[$k]??'—') ?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody></table><p><?= e($record['notes']??'') ?></p>

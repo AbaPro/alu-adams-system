@@ -1,0 +1,8 @@
+<?php use App\Core\{Form, View}; $editing=!empty($record['id']); $project=(int)($record['project_id'] ?? 0); ?>
+<?= View::partial('partials/page_header',['title'=>$title,'crumbs'=>[t('Project output items')=>route('outputs.index'),$title=>null]]) ?>
+<?php if (!$editing): ?><form class="panel" method="get" action="<?= route('outputs.create') ?>"><div class="panel-body gap-row"><?= Form::select('project_id',t('Project'),$fields['project_id']['options'],$project,['required'=>true,'id'=>'choose-output-project']) ?><button class="btn btn-light"><?= e(t('Load project zones')) ?></button></div></form><?php endif; ?>
+<?php if ($editing || ($project && isset($fields['project_id']['options'][$project]))): if (!$editing) { unset($fields['project_id']); } ?>
+<form method="post" class="panel" action="<?= $editing ? route('outputs.update',['id'=>$record['id']]) : route('outputs.store') ?>"><?= csrf_field() ?><input type="hidden" name="project_id" value="<?= e($project) ?>">
+<div class="panel-body"><p class="form-text"><?= e(t('Areas are calculated from dimensions. Saving generates one permanent identity for every whole piece. Existing unit codes remain unchanged when names or dimensions change.')) ?></p><div class="row g-3"><?= View::partial('partials/directory_fields',['record'=>$record,'fields'=>$fields]) ?></div>
+<?php if ($editing): ?><?= Form::textarea('reason',t('Reason for change'),null,['required'=>true,'maxlength'=>1000]) ?><?php endif; ?></div><div class="panel-foot"><button class="btn btn-primary"><?= e(t('Save')) ?></button><a class="btn btn-light" href="<?= route('outputs.index') ?>"><?= e(t('Cancel')) ?></a></div></form>
+<?php endif; ?>

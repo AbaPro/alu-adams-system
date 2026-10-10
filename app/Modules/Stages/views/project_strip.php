@@ -1,0 +1,11 @@
+<?php use App\Modules\Stages\StageRepository as R; use App\Modules\Projects\ProjectRepository as P; $stages=R::forProject((int)$record['id']); ?>
+<div class="panel"><div class="panel-head"><h2><?= e(t('Stage plan and progress')) ?></h2><div class="ms-auto gap-row"><a class="btn btn-light" href="<?= route('stages.index',[],['f'=>['project_id'=>$record['id']]]) ?>"><?= e(t('Stage plans')) ?></a>
+<?php if (can('projects.stages.plan')): ?><a class="btn btn-light" href="<?= route('stages.create',[],['project_id'=>$record['id']]) ?>"><?= e(t('Plan stage')) ?></a><?php endif; ?></div></div>
+<div class="panel-body">
+<?php if (!$stages): ?><p class="text-muted"><?= e(t('No stage dates planned yet.')) ?></p><?php else:
+$first=min(array_map(fn($s)=>min(strtotime($s['planned_start']),$s['started_at'] ? strtotime(substr($s['started_at'],0,10)) : strtotime($s['planned_start'])),$stages)); $last=max(array_map(fn($s)=>max(strtotime($s['due_at']),$s['completed_at'] ? strtotime(substr($s['completed_at'],0,10)) : ($s['started_at'] ? strtotime(date('Y-m-d')) : 0)),$stages)); $span=max(86400,$last-$first+86400);
+foreach ($stages as $s): ?>
+<div class="mb-3"><a href="<?= route('stages.show',['id'=>$s['id']]) ?>"><?= e(t(P::STAGES[$s['stage_key']])) ?></a> · <?= e(t(R::STATUSES[$s['status']])) ?><p class="form-text"><?= e($s['planned_start']) ?> → <?= e($s['due_at']) ?> · <?= e(t('Actual')) ?>: <?= e($s['started_at'] ?? '—') ?> → <?= e($s['completed_at'] ?? '—') ?></p>
+<div class="stage-strip" aria-label="<?= e(t('Planned interval')) ?>"><div style="margin-inline-start:<?= max(0,min(100,(strtotime($s['planned_start'])-$first)/$span*100)) ?>%;inline-size:<?= max(1,min(100,(strtotime($s['due_at'])-strtotime($s['planned_start'])+86400)/$span*100)) ?>%;background:var(--brand-300);block-size:8px"></div></div>
+<?php if ($s['started_at']): $a=strtotime(substr($s['started_at'],0,10)); $b=$s['completed_at'] ? strtotime(substr($s['completed_at'],0,10)) : strtotime(date('Y-m-d')); ?><div class="stage-strip" aria-label="<?= e(t('Actual interval')) ?>"><div style="margin-inline-start:<?= max(0,min(100,($a-$first)/$span*100)) ?>%;inline-size:<?= max(1,min(100,($b-$a+86400)/$span*100)) ?>%;background:var(--brand-500);block-size:8px"></div></div><?php endif; ?></div>
+<?php endforeach; endif; ?></div></div>

@@ -1,0 +1,3 @@
+<?php use App\Core\View; $actions=''; if (can('projects.stages.import')) { $actions.='<a class="btn btn-light" href="' . route('imports.show',['type'=>'project_stages']) . '">' . e(t('Import stage plans')) . '</a>'; } if (can('projects.stages.plan')) { $actions.='<a class="btn btn-primary" href="' . route('stages.create') . '">' . e(t('Plan stage')) . '</a>'; } ?>
+<?= View::partial('partials/page_header',['title'=>t('Stage plans'),'subtitle'=>t('Planned dates, owners, actual progress and late approvals.'),'actions'=>$actions]) ?>
+<?= View::partial('partials/list',['list'=>'project_stages']) ?>

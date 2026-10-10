@@ -1,0 +1,27 @@
+{
+ "materials": 2756,
+ "materials_with_weight": 457,
+ "materials_with_system": 714,
+ "materials_with_finish": 1067,
+ "materials_with_brand": 1627,
+ "supplier_offers": 378,
+ "vendors": 73,
+ "finishes": 42,
+ "systems": 34,
+ "opening_lines": {
+  "aluminium": 799,
+  "accessories": 1054
+ },
+ "opening_negative": 399,
+ "cost_centres": 71,
+ "cost_centres_unclassified": 1,
+ "flags": {
+  "Meaning of colour suffixes unknown (texture? supplier series?)": 1,
+  "Two store ledgers exist in the Drive; confirm they are two physical stores, their location and storekeeper": 1,
+  "Store code longer than 80 characters; generated code, original kept as description": 6,
+  "Default vendor unknown; set to cash purchases": 778,
+  "Quantity rounded to 3 decimals": 5,
+  "Stock unit assumed": 1566,
+  "Commercial register / tax card / payment terms not in Drive": 73
+ }
+}

@@ -1,0 +1,104 @@
+file,sheet,category,sn,item_code,item_type,desc,unit,qty,l_mm,h_mm,notes
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,01,ALU-201-M109426,,CW-M6 Alu frame-M109426,BAR,41,6000,,
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,2,ALU-201-M109910,,CW-M6 Alu frame-M109910,BAR,41,6000,,
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,3,Acc-201-1401126000,,M-14600 Corner Cleat 10.6*26 1401126000,PCS,164,,,Corner For Fram (Alumimiun Spring Cleat )
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,4,Acc-201-1801180100,,CW-M6-Pol corner 1801180100,PCS,164,,,Corner For Fram (Aligment Corner)
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,5,1132304600/00,,CRIMP CORNER CLEAT 23*5mm,PCS,164,,,Corner For Sash (Crip Nail Cleat)
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,6,Acc-201-1401119000,,M-14600 Corner Cleat 10.6*19 1401119000,PCS,164,,,Corner For Sash (Aligment Spring Cleat)
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,7,Acc-201-3505126800/00,,"PROJECTION ARM 26"" FOR CURTAIN WALL 180kg 2000mm<Sh2500mm",PAIR,41,,,Arm For Top Hung
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,8,Acc-201-3505072800/00,,SECURY PROJECTION ARM ADJUSTOR,PCS,82,,,ADJUSTOR For Arm
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,9,ACC-201-3809476661,,CRANKED SLIM HANDLE FACADE / SLIDING ALUMIL PIN63mm LEFTBLACK MATT 3809476661,PCS,41,,,Black Handle
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,10,ACC-201-6301150603/00,,GEAR BOX MECHANISM FOR CURTAIN WALL WINDOWS LEFT 6301150603/00,PCS,41,,,
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,11,ACC-201-4161613000/00,,ALIGNMENT WEDGE ANDWEIGHT SUPPORT FOR SASH 4161613000/00,SET,82,,,
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,12,ACC-201- 4156239100/00,,LOCKING PLATES FOR PARALLEL PROJECTION 4156239100/00,SET,205,,,Adjustable locking plates-For Frame
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,13,ACC-201- 4156239000/00,,Locking Pin,PCS,164,,,
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,14,ACC-201- 415529000,,Corner Transmision,PCS,82,,,
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,15,M9316*,,Aluminum connection rod,PCS,246,,,
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,16,Acc-201-2506501601,,Self-adhesive insulation 14x2mm,L/M,251.7544,,,
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,17,Acc-201-7670060201,,Smartia-P100/P200- GASKET FOR INTERIOR DOORS 767-00-602-01,L/M,251.7544,,,Gasket For Fram
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,18,Acc-201-2301091601,,M-6 Gasket 2301091601,L/M,251.7544,,,Gasket For Fram
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,19,Acc-201-2309425003,,M3-Glazing gasket 2309425003,L/M,251.7544,,,Gasket For Sash
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,20,Acc-201-2309410001/02,,M-6 Gasket 2309410001/02,L/M,251.7544,,,Gasket For Fram
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDF,,21,Acc-201-2000402301,,M-14600 Glazing Gasket 4MM EPDM 2000402301,L/M,240.9649,,,Gasket For Sash-replace for 501
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDS,,23,Acc-801-6.3x25 SS,,Pan Head ST-Screw 6.3x25 SS,PCS,812.807,,,For Fixation With Mullion
+WO-MOB-B07-T.H-01-Rev.01.xlsx,IDS,,24,Acc-801-R.Cap 04,,Round Cover Cap Gray Ral 9006,PCS,812.807,,,
+WO-MOB-B09-GI-01-Rev.00.xlsx,Indent Site,,01,Acc-801-4x13 SS,,Pan Head SD-Screw 4x13 ( 1/2x8 ),Pcs,6480,,,For fixing GI with mullion and transom -Refer to attached dwg
+WO-MOB-B09-FL-01-Rev.01.xlsx,Indent Site,,01,Acc-801-4x13 SS,,Pan Head SD-Screw 4x13 ( 1/2x8 ),Pcs,14800,,,for fixing Spring clip -Refer to attached dwg
+WO-SD- KAR-B28 CW29-SP00.xlsx,Indent Factory,,1,Alu-101-30526013,,CW-52 single Glass Spacer 5297,Bar,2,6500,,FOR SINGLE GLASS
+WO-SD- KAR-B28 CW29-SP00.xlsx,Indent Factory,,2,Acc-101-0110420,,CW-62 Corner Cleat For Spacer 0304-11,PCS,16,_,,
+WO-SD- KAR-B28 CW29-SP00.xlsx,Indent Factory,,3,Alu-101-30526002,_,CW-52 Glass Spacer 30526002 21mm,Bar,4,6500,,FOR DOUBLE GLASS
+WO-MOB-B07-BR-01-Rev.02.xlsx,IDS,,01,Acc-801-6x75 GI,,HEX Head SD-Screw 6x75 ( 7 CM ) Gi,PCS,1394,-,,For Fixation mullion with bracket
+WO-MOB-B07-BR-01-Rev.02.xlsx,IDS,,02,Acc-801-Anchor 10x120 GI,,Anchor Bolt M10x120 Spit-GI fix z xtrem,PCS,1120,-,,
+WO-MOB-B07-BR-01-Rev.02.xlsx,IDS,,03,Acc-801-10x80-Blong,,CSK ST-Screw 10x80-Blong-with fisher,PCS,274,-,,GI
+WO-MOB-B07-BR-01-Rev.02.xlsx,IDS,,04,Acc-801-Center M 10x120-SS,,Hex Head Center Bolt M 10x120-with nut & 2 washers SS,PCS,697,-,,
+WO-MOB-B07-BR-01-Rev.02.xlsx,IDS,,05,Acc-801-4.8x13 SS,,Pan Head SD-Screw 4.8x13 SS,PCS,2788,-,,For Fixation washer with bracket
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,01,Alu-101-10611150,,RC-60 Outer frame With Architrave 10611150,,84,6500,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,02,Alu-101-10614567,,RC-60 Alum Sash with Bead 10614567,,43,6500,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,03,Alu-101-50284311,,K-20 Hinged fly screen shutter 50284311,,40,6500,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,04,Alu-101-10615110,,RC-60 Fixed Transom 6151 75MM,,8,6500,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,05,Alu-101-10616140,,RC-60 Glazing Bead Single 40MM 6161 - 10616140,,58,6500,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,06,Alu-101-10615120,,RC-60 Fixed Transom 6152 96MM,,4,6500,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,07,Alu-101-10611100,,RC-60 Outer Frame Without S.Architrave 10611100,,8,6500,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,08,Alu-101-21002420,,J-10 Sliding Frame Without Architrav 1032,,156,6000,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,09,Alu-101-21009518,,J-10 Sliding Shutter Adaptor 21009518,,84,6000,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,10,Alu-101-21009220,,J-10 Sliding Rail 21009220,,60,6500,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,11,Alu-101-50274241,,K-20 Hinged fly screen shutter 50274241,,98,6000,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,12,Alu-101-59009100,,K-20 Fly Screen Cover 2281,,122,6500,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,13,Alu-101-10452082,,SH-45 Fixed Frame 8045,,169,6500,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,14,Alu-101-10456140,,SH-45 Glazing Bead Single 26MM 4561,,189,6500,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,15,Alu-101-90011100,,SH-80 Zero Bar 11MM 8081,,318,6500,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,16,Alu-101-90021200,,SH-80 Adaptor Profile 23MM 8087,,96,6500,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,17,Alu-101-21004518,,J-10 Sliding Shutter 21004518,,197,6000,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,18,Alu-101-10459910,,SH-45 Locking Bar 4571 سبليونه,,3,6500,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,19,Alu-101-10455120,,SH-45 Fixed Transom 4552 85mm,,16,6500,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,20,Alu-101-21002400,,ALU. Box 100*100*2 MM,,18,6000,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF,AL-PROFILE,21,Alu-101-90011500,,SH-80 S.Architrave 54MM 8085,,84,6500,,RALSD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,01,ACC-101-0142200,,TE-84 Corner joint For Frame & Sash 0142200,Pcs,384,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,02,Acc-101-0142100,,J-10 Corner Cleat Outside Benz 32*17.5 0142100,Pcs,1008,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,03,Acc-801-0187100,,Alignment Corner 4*32-571-0187100,Pcs,1344,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,04,Acc-101-0167200,,Alignment Corner 12.5*3.5 MM 0572,Pcs,672,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,05,Acc-101-0187560,,TE-84 Allignmenet angle For frame 0187560,Pcs,336,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,06,Acc-101-2629000,,J-10 UP Alignment Guide 2629000,Pcs,336,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,07,ACC-101-0130190,,TE-84 Corner joint For Fly Screen Sash 0130190,Pcs,336,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,08,Acc-101-2028300,,TE-84 Tindo Roller for sash 2028300,Pcs,336,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,09,Acc-101-2026200,,TE-84 Tindo Roller for Fly Screen sash 2026200,Pcs,168,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,10,Acc-101-7211100,,TE-84 Shock Absorber & Guide Fly Screen 7211100,Pcs,336,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,11,Acc-101-4234700,,Automatic Sliding Locking Black 3047 Ral 9005 Rashed,Pcs,168,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,12,Acc-101-4625600,,Sliding Handle 3056-Esna,Pcs,84,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,13,Acc-101-0710F,,Weather strip for screen BR 0710F,L/M,2734.08,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,14,Acc-101-0510F,,Weather strip for screen BR 0510F,L/M,1542.96,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,15,Acc-101-0142700,,K-20 screen corner joint,Pcs,384,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,16,Acc-101-0647605,,TE-84 Hinge 3 Leg 0647605-Black,Pcs,48,,,RAL SD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,17,Acc-101-3012001,,Handle Sablon Black 3012001 Ral 9005 Omiga,Pcs,24,,,RAL SD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,18,Acc-101-10451,,SH-45 Locking Kit 10451,Pcs,24,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,19,Acc-101-7216100,,K-20 Kito Lock 7216100,Pcs,384,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,20,Acc-101-0637500,,RC-60 Hinge 3 Leg 110MM 0637500 Black-9005,Pcs,144,,,RAL SD 8040
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,21,Acc-101-3424800,,Catch lock Flamingo 3424800 - RAL 9005,Pcs,72,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,22,Acc-101-1019601,,Stay arm 1019601,Pcs,72,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,23,Acc-801-0186100,,Alignment Angle 5*19.5mm-0186100,Pcs,528,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,24,Acc-101-0141600,,SH-45 Corner Cleat Outside Benz 36*14 0141600,Pcs,1104,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,25,Acc-101-0187000,,Alignment Corner 21.5*2 MM 0570,Pcs,648,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,26,Acc-101-6005000,,Nylon Clip For Architrave 0550,Pcs,26543.8,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,27,Acc-101-GT 1152,,General Gasket Architrave GT 1152,L/M,1318.4,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,28,Acc-101-GT 1111,,J-10&SH-45 Glass Gasket GT 1111,L/M,2881.04,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,29,Acc-101-GT 1181,,Kito-20 Gasket Fly Screen 6MM GT 1181,L/M,943.04,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,30,Acc-101-GT 1127,,General Glass Gasket GT 1127,L/M,307.52,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,31,Acc-101-GT 1138,,Central Glass Gasket GT 1138,L/M,307.52,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,32,Acc-101-GT 1146,,RC-60 Seal Gasket Frames GT 1146,L/M,307.52,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,33,Acc-101-GT 1144,,Striker Gasket GT 1144,L/M,307.52,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,34,Acc-101-GT 1142,,SH-45 Seal Gasket GT 1142,L/M,308,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,35,Acc-801-4x13 SS,,Pan Head SD-Screw 4x13 ( 1/2x8 ),PCS,672,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,36,Acc-801-4.8x19 SS,,CSK SD-Screw 4.8x19 ( 3/4x10 ) SS,PCS,672,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,37,Acc-801-4.8x50 SS,,Pan Head ST-Screw 4.8x50 ( 2x10 ),PCS,336,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDF (2),Accessories w13,38,Acc-801-4.8x75 SS,,Pan Head ST-Screw 4.8x75 ( 7x10 ),PCS,1296,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDS,Accessories w13,01,Acc-101-2419700,,J-10 Cover Caps -Super Jumpo 2419700,Pcs,336,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDS,Accessories w13,02,Acc-101-2634250,,TE-84 Shock Absorber & Guide2634250,Pcs,168,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDS,Accessories w13,03,Acc-101-5820700,,Striker Locking Unit 3007,Pcs,168,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDS,Accessories w13,04,Acc-101-2219500,,J-10-Anti dust 2219500,Pcs,168,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDS,Accessories w13,05,Alu-101-RG 1901,,J-10 PVC Trac cover- RG 1901,L/M,1533.36,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDS,Accessories w13,06,Acc-101-2618200,,TE-60 shock absorber 2618200,Pcs,168,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDS,Accessories w13,07,Acc-101-2823000,,Drainage Hole Cover 2823000,Pcs,252,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDS,Accessories w13,08,Acc-101-2811000,,Drainage Hole Cover 3510,Pcs,408,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDS,Accessories w13,09,Acc-801-4.8x19 SS,,CSK SD-Screw 4.8x19 ( 3/4x10 ) SS,PCS,336,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDS,Accessories w13,10,Acc-801-Fisher 8x100 fruisider(TSS),,ACSK ST-Screw With Fisher 8x100 fruisider (TSS),PCS,5091,,,
+WO-June-V002-B-MD-AL- 01 -00.xlsx,IDS,Accessories w13,11,Acc-801-R.Cap 01,,Round Cover Cap Black Ral 9005,PCS,868.7657,,,

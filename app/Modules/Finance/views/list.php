@@ -1,0 +1,5 @@
+<?php use App\Core\View;$actions='';if($kind!=='ledger' && can('finance.'.$kind.'.create'))$actions='<a class="btn btn-primary" href="'.route('finance.'.$kind.'.create').'">'.e(t(['accounts'=>'New finance account','banks'=>'New bank','adjustments'=>'New balance adjustment'][$kind])).'</a>';if($kind==='accounts' && can('finance.accounts.import'))$actions.='<a class="btn btn-light" href="'.route('imports.show',['type'=>'finance_accounts']).'">'.e(t('Import account identities')).'</a>'; ?>
+<?= View::partial('partials/page_header',['title'=>$title,'actions'=>$actions]) ?>
+<?= View::partial('finance::nav') ?>
+<?php if($kind==='accounts'): ?><div class="panel"><div class="panel-body"><p><?= e(t('Balances belong to each account currency. Accounts start without an opening balance; attach evidence to an opening draft and request approval.')) ?></p><?php if(can('finance.view_balances')): ?><a class="btn btn-light" href="<?= route('finance.ledger',[]) ?>"><?= e(t('All account ledger entries')) ?></a><?php endif; ?></div></div><?php endif; ?>
+<?= View::partial('partials/list',['list'=>$list]) ?>

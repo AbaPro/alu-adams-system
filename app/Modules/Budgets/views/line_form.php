@@ -1,0 +1,5 @@
+<?php use App\Core\{Form, View}; $edit=!empty($record['id']); ?>
+<?= View::partial('partials/page_header',['title'=>$title,'crumbs'=>[t('Project budgets')=>route('budgets.index'),t('Budget') . ' #' . $budget['id']=>route('budgets.show',['id'=>$budget['id']]),$title=>null]]) ?>
+<form class="panel" method="post" action="<?= route($edit ? 'budgets.lines.update' : 'budgets.lines.store',['id'=>$budget['id']]+($edit ? ['link'=>$record['id']] : [])) ?>"><?= csrf_field() ?><div class="panel-body"><div class="row"><?= View::partial('partials/directory_fields',['fields'=>$fields,'record'=>$record]) ?></div>
+<?php if ($edit): ?><?= Form::textarea('reason',t('Reason for change'),null,['required'=>true,'maxlength'=>500]) ?><?php endif; ?>
+<p class="form-text"><?= e(t('The amount is the allocated cost ceiling on the project costing basis. Quantity uses the stated unit. No material prices are copied automatically.')) ?></p></div><div class="panel-foot"><a class="btn btn-light" href="<?= route('budgets.show',['id'=>$budget['id']]) ?>"><?= e(t('Cancel')) ?></a><button class="btn btn-primary"><?= e(t('Save line')) ?></button></div></form>

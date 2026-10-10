@@ -1,0 +1,5 @@
+<?php use App\Core\View;use App\Modules\Receivables\ReceivableRepository as R;$actions='';if(can(R::key($kind,'create')))$actions.='<a class="btn btn-primary" href="'.route('receivables.'.$kind.'.create').'">'.e(t('New draft')).'</a>';if(can(R::key($kind,'import')))$actions.='<a class="btn btn-light" href="'.route('imports.show',['type'=>$kind.'_drafts']).'">'.e(t('Import drafts')).'</a>'; ?>
+<?= View::partial('partials/page_header',['title'=>$title,'actions'=>$actions]) ?>
+<?= View::partial('finance::nav') ?>
+<div class="panel"><div class="panel-body"><p><?= e(t(match($kind){'ipcs'=>'Progress billings track cumulative work, period deductions, internal approval and client certification. Recording submission keeps the actual time; it does not send email.','invoices'=>'Approved client invoices record amounts due. Pending collections reserve the remainder; posted collections update the collected amount.','receipts'=>'Cash and bank receipts post one account credit after approval. Cleared received cheques reuse their existing bank credit. Reversals retain the original history.'})) ?></p></div></div>
+<?= View::partial('partials/list',['list'=>R::TABLES[$kind]]) ?>

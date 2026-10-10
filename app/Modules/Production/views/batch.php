@@ -1,0 +1,4 @@
+<?php use App\Core\View; ?>
+<?= View::partial('partials/page_header',['title'=>$title,'actions'=>$canPrint?'<a class="btn btn-primary" href="'.route('production.pdf',['id'=>$record['id']]).'">'.e(t('Label PDF')).'</a>':'']) ?>
+<div class="panel"><div class="panel-body"><p><?= e(t('Generated at').': '.$record['created_at']) ?></p><p><?= e(t('Copies per unit').': '.$record['copies']) ?></p><p><?= e($record['reason']) ?></p><p><?= e(t('This is a retained label-generation record. Downloading it again does not create another batch or confirm physical printing.')) ?></p><ul><?php foreach($items as $l): ?><li><?= e($l['unit_code'].' · '.$l['work_order'].' · Rev '.$l['revision']) ?></li><?php endforeach; ?></ul></div></div>
+<?= View::partial('partials/record_history',['entity'=>'production_label_batch','id'=>$record['id']]) ?>

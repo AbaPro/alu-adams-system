@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS clients (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    code VARCHAR(60) NOT NULL,
+    name VARCHAR(190) NOT NULL,
+    parent_client_id INT UNSIGNED NULL,
+    type VARCHAR(30) NOT NULL,
+    tax_card_no VARCHAR(100) NULL,
+    commercial_register_no VARCHAR(100) NULL,
+    address TEXT NULL,
+    phone VARCHAR(20) NULL,
+    email VARCHAR(190) NULL,
+    notes TEXT NULL,
+    created_by INT UNSIGNED NULL,
+    updated_by INT UNSIGNED NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP,
+    deleted_at DATETIME NULL,
+    active_code VARCHAR(60) GENERATED ALWAYS AS (CASE WHEN deleted_at IS NULL THEN code ELSE NULL END) STORED,
+    UNIQUE KEY uq_clients_active_code (active_code),
+    KEY idx_clients_name (name),
+    CONSTRAINT fk_clients_parent FOREIGN KEY (parent_client_id) REFERENCES clients (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -1,0 +1,12 @@
+<?php use App\Core\View; use App\Modules\Outputs\OutputRepository as R; ?>
+<?= View::partial('partials/page_header',['title'=>$unit['unit_code'],'crumbs'=>[t('Project output items')=>route('outputs.index'),$record['item_code']=>route('outputs.show',['id'=>$record['id']]),$unit['unit_code']=>null]]) ?>
+<div class="panel"><div class="panel-body"><dl class="dl-grid">
+<?php foreach (['Unit code'=>$unit['unit_code'],'Serial'=>$unit['serial'],'Output item'=>$record['item_code'],'Description'=>$record['description'],'Width (mm)'=>$record['width_mm'],'Height (mm)'=>$record['height_mm'],'Status'=>t(R::STATUSES[$unit['status']] ?? $unit['status']),'Current location'=>$unit['current_location'] ?? '—','First label generated at'=>$unit['label_printed_at'] ?? '—'] as $label=>$value): ?><dt><?= e(t($label)) ?></dt><dd><?= e($value) ?></dd><?php endforeach; ?></dl>
+<p class="form-text"><?= e(t('This identity stays permanent. Tracking and label printing are managed by the production and site workflows.')) ?></p></div></div>
+<?= View::partial('partials/record_history',['entity'=>'project_item_unit','id'=>(int)$unit['id']]) ?>
+
+<?php if(can('production.view')):$assignments=\App\Modules\Production\ProductionRepository::forUnit((int)$unit['id']); ?><div class="panel"><div class="panel-head"><h2><?= e(t('Production assignments')) ?></h2></div><div class="panel-body"><?php foreach($assignments as $a): ?><p><a href="<?= route('production.show',['id'=>$a['id']]) ?>"><?= e($a['work_order'].' · '.$a['discipline']) ?></a> · <?= e(t(\App\Modules\Production\ProductionRepository::STATES[$a['status']])) ?></p><?php endforeach; ?></div></div><?php endif; ?>
+
+<?php if(can('delivery.view')): ?><div class="panel"><div class="panel-head"><h2><?= e(t('Delivery and site receiving')) ?></h2></div><div class="panel-body"><?php foreach(\App\Modules\Delivery\DeliveryRepository::forUnit((int)$unit['id']) as $d): ?><p><a href="<?= route('delivery.show',['id'=>$d['id']]) ?>"><?= e($d['number']) ?></a> · <?= e(t(ucfirst($d['status']))) ?></p><?php endforeach; ?></div></div><?php endif; ?>
+
+<?php if(can('site_work.view')): ?><div class="panel"><div class="panel-head"><h2><?= e(t('Installation and handover')) ?></h2></div><div class="panel-body"><?php foreach(\App\Modules\SiteWorks\SiteWorkRepository::forUnit((int)$unit['id']) as $s): ?><p><a href="<?= route('site_work.show',['id'=>$s['id']]) ?>"><?= e($s['number']) ?></a> · <?= e(t(\App\Modules\SiteWorks\SiteWorkRepository::STATES[$s['status']])) ?></p><?php endforeach; ?></div></div><?php endif; ?>

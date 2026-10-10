@@ -1,0 +1,18 @@
+<?php
+declare(strict_types=1);
+namespace App\Modules\Production;
+use App\Core\{Audit,Controller,HttpException,Pdf,View};
+final class ProductionController extends Controller
+{
+ public function index(): void {$this->view('production::index',['title'=>t('Production progress')]);}
+ public function assignForm(): void {$wo=(int)($_GET['work_order_id']??0);$line=(int)($_GET['line_id']??0);$this->view('production::assign',['title'=>t('Assign physical units'),'wo'=>$wo,'line'=>$line,'orders'=>ProductionRepository::workOrders(),'lines'=>$wo?ProductionRepository::lines($wo):[],'units'=>$line?ProductionRepository::eligible($wo,$line):[]]);}
+ public function assign(): void {$ids=ProductionRepository::assign((int)($_POST['work_order_id']??0),(int)($_POST['line_id']??0),(array)($_POST['units']??[]),(string)($_POST['reason']??''));$this->redirect(route('production.show',['id'=>$ids[0]]));}
+ public function show(int $id): void {$r=ProductionRepository::find($id)??throw new HttpException(404,'Production unit unavailable.');$this->view('production::show',['title'=>$r['unit_code'].' · '.$r['discipline'],'record'=>$r,'logs'=>ProductionRepository::logs($id),'canRecord'=>ProductionRepository::find($id,'record')!==null]);}
+ public function release(int $id): void {ProductionRepository::release($id,(string)($_POST['reason']??''));$this->redirect(route('production.index'));}
+ public function start(int $id): void {ProductionRepository::start($id,(string)($_POST['stage']??''),(string)($_POST['location']??''),(string)($_POST['notes']??''),(string)($_POST['reason']??''));$this->redirect(route('production.show',['id'=>$id]));}
+ public function complete(int $id,int $log): void {$a=ProductionRepository::complete($id,$log,(string)($_POST['reason']??''));$this->redirect($a?route('approvals.show',['id'=>$a]):route('production.show',['id'=>$id]));}
+ public function labels(): void {$wo=(int)($_GET['work_order_id']??0);if($wo)ProductionRepository::workOrder($wo,'labels');$this->view('production::labels',['title'=>t('Physical-unit labels'),'wo'=>$wo,'orders'=>ProductionRepository::workOrders(),'units'=>$wo?ProductionRepository::forWorkOrder($wo):[]]);}
+ public function generateLabels(): void {$id=ProductionRepository::labelBatch((int)($_POST['work_order_id']??0),(array)($_POST['assignments']??[]),(int)($_POST['copies']??0),(string)($_POST['reason']??''));$this->redirect(route('production.batch',['id'=>$id]));}
+ public function batch(int $id): void {$b=ProductionRepository::batch($id)??throw new HttpException(404,'Label batch unavailable.');$this->view('production::batch',['title'=>t('Label batch').' #'.$id,'record'=>$b,'items'=>ProductionRepository::labelItems($id),'canPrint'=>ProductionRepository::batch($id,'labels')!==null]);}
+ public function pdf(int $id): void {$b=ProductionRepository::batch($id,'labels')??throw new HttpException(404,'Label batch outside print scope.');ProductionRepository::batch($id)??throw new HttpException(404,'Label batch outside view scope.');$pdf=Pdf::make('A4',['format'=>[100,60],'margin_left'=>4,'margin_right'=>4,'margin_top'=>4,'margin_bottom'=>4,'margin_header'=>0,'margin_footer'=>0,'default_font_size'=>8]);$pdf->SetHTMLHeader('');$pdf->SetHTMLFooter('');$first=true;foreach(ProductionRepository::labelItems($id) as $r)for($copy=1;$copy<=(int)$b['copies'];$copy++){if(!$first)$pdf->AddPage();$first=false;$pdf->WriteHTML(View::partial('production::label_pdf',['record'=>$r,'batch'=>$b,'copy'=>$copy]));}Audit::log('production_label_batch',$id,'export',null,['format'=>'pdf','copies'=>$b['copies']]);header('Content-Type: application/pdf');header('Content-Disposition: attachment; filename="unit-labels-'.$id.'.pdf"');echo $pdf->Output('','S');}
+}

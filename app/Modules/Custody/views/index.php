@@ -1,0 +1,5 @@
+<?php use App\Core\View;$child=!empty($settlementList);$actions='';if(!$child && can('finance.custodies.create'))$actions.='<a class="btn btn-primary" href="'.route('custodies.create').'">'.e(t('New employee advance')).'</a>';if(can('finance.custodies.import'))$actions.='<a class="btn btn-light" href="'.route('imports.show',['type'=>$child?'custody_settlement_drafts':'custody_drafts']).'">'.e(t('Import drafts')).'</a>'; ?>
+<?= View::partial('partials/page_header',['title'=>$title,'actions'=>$actions]) ?>
+<?= View::partial('finance::nav') ?>
+<div class="panel"><div class="panel-body"><p><?= e(t('Approved advances stay with the employee until expense receipts or cash returns are approved. Expense receipts do not debit the safe again.')) ?></p><a class="btn btn-light" href="<?= route($child?'custodies.index':'custodies.settlements') ?>"><?= e(t($child?'Employee advances':'All advance settlements')) ?></a></div></div>
+<?= View::partial('partials/list',['list'=>$child?'custody_settlements':'custodies']) ?>

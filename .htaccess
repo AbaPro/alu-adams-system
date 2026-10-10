@@ -1,0 +1,6 @@
+# Only used if the cPanel document root can't be set to /public.
+# Upload the project into public_html and this rewrites every request into public/.
+RewriteEngine On
+RewriteRule ^(\.env|composer\.(json|lock)|vendor|app|config|database|storage|bin|docs|docker)(/|$) - [F,L]
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]

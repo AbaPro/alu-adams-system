@@ -1,0 +1,8 @@
+<?php use App\Core\View; use App\Modules\Contracts\ContractRepository as R; $id=$record['id']; ?>
+<?= View::partial('partials/page_header',['title'=>$title,'subtitle'=>t(R::TYPES[$record['type']]) . ' · ' . t($record['status']),'crumbs'=>[t('Contracts')=>route('contracts.index'),$contract['number']=>route('contracts.show',['id'=>$contract['id']]),$title=>null],'actions'=>$canEdit ? '<a class="btn btn-primary" href="' . route('contracts.extensions.edit',['id'=>$id]) . '">' . e(t('Edit proposal')) . '</a>' : '']) ?>
+<div class="panel"><div class="panel-body"><dl class="dl-grid">
+<?php foreach (['old_end_date'=>'Previous end date','new_end_date'=>'Proposed end date','old_value'=>'Previous value including VAT','new_value'=>'Proposed value including VAT','old_scope'=>'Previous scope','new_scope'=>'Proposed scope','reason'=>'Reason'] as $k=>$label): if ($record[$k]!==null): ?><dt><?= e(t($label)) ?></dt><dd><?= e(in_array($k,['old_value','new_value'],true) ? money($record[$k]) : $record[$k]) ?></dd><?php endif; endforeach; ?></dl>
+<?php if ($canEdit): ?><form method="post" action="<?= route('contracts.extensions.submit',['id'=>$id]) ?>"><?= csrf_field() ?><button class="btn btn-primary"><?= e(t('Submit for approval')) ?></button></form><?php endif; ?>
+<?php if ($record['approval_id']): ?><a class="btn btn-light" href="<?= route('approvals.show',['id'=>$record['approval_id']]) ?>"><?= e(t('Approval request')) ?></a><?php endif; ?></div></div>
+<?= View::partial('partials/attachments',['entity'=>'contract_extension','id'=>(int)$id,'title'=>t('Extension supporting documents')]) ?>
+<?= View::partial('partials/record_history',['entity'=>'contract_extension','id'=>(int)$id]) ?>

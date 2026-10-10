@@ -1,0 +1,800 @@
+Opening count record number *,Material code *,Counted quantity (stock unit) *,Cost per stock unit (optional),Line notes
+<opening record no.>,ALU-L001,1,4912.28,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 9518 - 1000A - 6500,24,863.70,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-9507 - 1000A - 6500,6,1721.16,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-9544 - 1000A - 6000,1,643.07,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-9544 - 1000A - 6500,4,643.07,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-P102 - 1000A - 6200,7,228.21,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-P102 - 1000A - 6500,4,346.81,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-P114 - 1000A - 6500,12,2583.65,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-P115 - 1000A - 6500,27,678.26,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-210-M 9574 - 1000A - 6500,2,1036.90,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100701,1,196.40,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101461,3,145.74,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101462,1,835.42,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101605,4,331.42,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101659,1,546.43,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10451520 - 1013 - 6500,4,1031.62,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10454610,2,606.60,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10455010 - 1013 - 6500,1,668.54,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-20844220 - 1013 - 6500,1,553.70,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21009510 - 1013 - 6500,1,346.20,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-233 - 1013 - 6000,1,134.93,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30625272 - 1013 - 6000,7,199.50,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90011500 - 1013 - 6500,1,245.40,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-9811 - 1013 - 6500,1,79.10,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-801-12304 - 1013 - 6500,1,239.78,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-801-70114 - 1013 - 6500,1,1079.04,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-801-70200 - 1013 - 6500,1,599.46,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501602 - 1013A - 6100,2,1893.75,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-8803 - 1013A - 6000,87,658.68,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-8846 - 1013A - 6500,34,376.45,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-8848 - 1013A - 6000,431,478.09,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-8848 - 1013A - 6500,13,523.34,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-8858 - 1013A - 6000,86,444.32,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-8898 - 1013A - 6000,6,422.28,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100903,5,255.86,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10452062 - 7001 - 6000,1,682.10,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10452082 - 7001 - 6500,3,958.03,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10454100 - 7001 - 6500,43,494.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10454143 - 7001 - 6500,3,674.00,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21004528 - 7001 - 6000,15,980.35,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-50254830 - 7001 - 6500,2,218.35,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-59005410,2,350.11,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-59009100,1,72.84,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90011700 - 7001 - 6500,11,332.37,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10452082,1,811.86,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10453619 - 7001HD - 6000,2,1218.20,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90051400 - 7001HD - 6000,1,166.12,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10616192,2,204.47,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10456160 - 7015 - 6500,11,132.62,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521113 - 7015 - 6500,5,1982.09,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30525251 - 7015 - 6000,11,227.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30526295 - 7015 - 6000,4,748.34,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30526295 - 7015 - 6500,4,817.72,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30529496 - 7015 - 6000,4,294.88,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101048,2,475.26,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501002 - 7016 - 6000,1,733.40,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10454112 - 7016 - 6500,2,551.45,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10454122 - 7016 - 6500,2,943.20,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10456180 - 7016 - 6500,1,163.76,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21001452 - 7016 - 6500,1,1886.40,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21009510 - 7016 - 6500,4,436.64,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521113,1,2245.62,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521113 - 7016 - 5500,2,1764.42,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30529496 - 7016- 6000,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-50254240 - 7016 - 6500,1,460.88,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-50254810 - 7016 - 6500,2,158.81,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90011502 - 7016 - 6500,5,345.28,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 1001002 - 7016SD - 6000,3,1580.12,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501003 - 7016SD - 6000,1,1500.00,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30629700 - 7016SD - 6500,5,267.95,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70055 - 7016SD - 6500,5,4599.44,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M70045 - 7016SD - 6000,1,104.30,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Angle 20202 - 7021 - 6500,5,194.92,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501001.5 - 7024SD - 6500,1,957.62,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 50501.5 - 7024SD- 6500,4,630.66,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 80802 - 7024SD - 6500,3,897.80,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10451150 - 7024SD - 6000,4,719.85,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10452082 - 7024SD - 6000,55,830.59,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10452082 - 7024SD - 6500,474,928.96,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10453619 - 7024SD - 6500,44,1347.40,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10454112 - 7024SD - 6000,1,664.47,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10455120 - 7024SD - 6000,58,885.96,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10456140 - 7024SD - 6000,698,177.19,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10459440 - 7024SD - 6500,3,416.35,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10459630 - 7024SD - 6000,1,664.47,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10611100 - 7024SD - 6000,22,664.47,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10611150 - 7024SD - 6000,27,928.56,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10611150 - 7024SD - 6500,41,1000.24,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10614140 - 7024SD - 6500,11,1181.29,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10614567 - 7024SD - 6500,369,719.64,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10614587 - 7024SD - 6000,202,796.96,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10614597 - 7024SD - 6500,251,733.17,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10614759 - 7024SD - 6000,4,1550.44,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10614769 - 7024SD - 6500,12,1619.65,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10615110 - 7024SD - 6500,36,866.68,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10615120 - 7024SD - 6000,5,1052.08,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10616140 - 7024SD - 6500,271,305.76,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10619830 - 7024SD - 6500,1219,114.59,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-20844130 - 7024SD - 6500,339,768.36,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-20849517 - 7024SD - 6500,71,351.32,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21002400 - 7024SD - 6000,22,1347.40,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21002400 - 7024SD - 6500,48,1409.09,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21002420 - 7024SD - 6500,279,1437.09,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21002720 - 7024SD - 6500,29,2262.81,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21004528 -7024SD- 6000,177,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21004528 -7024SD- 6500,283,895.75,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21009518 - 7024SD - 6000,78,376.54,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21009518 - 7024SD - 6500,19,389.18,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521111 - 7024SD - 5000,4,1569.65,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521111 - 7024SD - 6000,3,1882.68,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521111 - 7024SD - 6600,2,2091.44,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30526111 - 7024SD - 6500,22,531.58,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-50284461 - 7024SD - 6500,344,476.51,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90011100 - 7024SD - 6500,773,69.53,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90011500 - 7024SD - 6500,342,255.29,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90021200 - 7024SD - 6500,215,136.88,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-T20842428 - 7024SDF - 6500,351,1304.02,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70009- 7024SD - 6500,11,5209.12,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70017 - 7024SD - 6000,1,2083.20,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70018 - 7024SD - 6000,6,2577.87,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - 7024SD - 5200,3,2421.60,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - 7024SD - 5800,1,3049.20,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70055 - 7024SD - 6500,15,2949.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M70045 - 7024SD - 6000,38,159.82,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 70401 - 7043 - 6000,3,1250.00,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-601-67105 - 7047SD - 6500,12,248.27,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10452082 - 8019 - 6000,1,938.40,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10454148 - 8019 - 6500,1,821.10,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10455120 - 8019 - 6000,1,938.40,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10456140 - 8019 - 6000,1,199.41,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10456180 - 8019 - 6000,1,160.70,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-50254830 - 8019 - 6500,1,234.60,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90011500 - 8019 - 6500,3,248.28,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 1001002 - 8040SD - 6000,1,1520.16,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10451810 - 8040SD - 5000,88,442.98,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10452082 - 8040SD - 6000,4,838.23,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10452152 - 8040SD - 6000,1,1449.76,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10452682 - 8040SD - 6500,4,1198.07,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10454112 - 8040SD - 6000,19,680.88,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10455120 - 8040SD - 6000,8,866.81,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10456140 - 8040SD - 6000,123,173.47,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10456140 - 8040SD - 6500,65,194.16,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10459440 - 8040SD - 6500,4,387.61,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10459630 - 8040SD - 6000,3,646.02,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10611100 - 8040SD - 6500,3,767.84,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10611150 - 8040SD - 6000,143,936.53,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10611150 - 8040SD - 6500,2,1000.31,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10612082 - 8040SD - 6500,2,1009.74,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10614567 - 8040SD - 6000,4,661.31,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10614567 - 8040SD - 6500,72,721.79,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10614587 - 8040SD - 6500,35,859.91,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10614759 - 8040SD - 6500,5,1648.16,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10615110 - 8040SD - 6000,6,813.86,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10615120 - 8040SD - 6000,28,1035.27,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10615120 - 8040SD - 6500,1,1144.37,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10616140 - 8040SD - 6000,83,288.97,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10616140 - 8040SD - 6500,38,302.26,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-20844117 - 8040SD - 6500,2,805.42,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21002400 - 8040SD - 6000,1,1302.11,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21002420 - 8040SD - 4700,38,1075.81,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21002420 - 8040SD - 5000,67,1089.90,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21002420 - 8040SD - 6000,69,1357.96,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21002450 - 8040SD - 6000,24,1521.29,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21002450 - 8040SD - 6500,6,1630.98,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21002720 - 8040SD - 6000,1,2104.17,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21004518 - 8040SD - 6000,117,963.04,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21004518 - 8040SD - 6500,3,1046.77,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21004818 - 8040SD - 6000,18,1151.75,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21004818 - 8040SD - 6500,15,1239.30,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21009518 - 8040SD - 6000,124,373.51,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21009620 - 8040SD - 4600,2,276.86,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21009620 - 8040SD - 6000,3,358.44,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-50284461 - 8040SD - 6000,177,386.45,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-59009100 - 8040SD - 6000,252,66.72,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-80454280 - 8040SD - 6000,17,909.85,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90011100 - 8040SD - 6000,35,63.16,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90011100 - 8040SD - 6500,153,66.26,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90011500 - 8040SD - 5500,132,208.06,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90011500 - 8040SD - 6000,79,232.38,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90021200 - 8040SD - 6000,71,125.70,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90021200 - 8040SD - 6500,110,137.11,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90021700 - 8040SD - 6500,58,275.44,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90085140 - 8040SD - 6000,38,1570.84,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90085140 - 8040SD - 6500,10,1756.44,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100136,26,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100206,8,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100674,4,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100709,2,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100711,1,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100713,4,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100714,11,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100775,23,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100776,3,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100777,30,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100813,1,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100815,60,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100827,12,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100833,9,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100901,12,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100909,27,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100912,14,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101009,7,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101010,2,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101205,5,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-947 - 9001 - 6000,3,541.48,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100022,10,118.11,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100049,78,103.85,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100221,16,114.66,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100222,1,66.60,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100269,107,248.52,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100310,160,483.72,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100314,469,367.72,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100398,4,81.14,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100858,14,73.50,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100886,127,371.08,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100892,1,325.50,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100895,1,768.99,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100898,2,461.12,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100917,9,198.16,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101006,7,142.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101079,2,100.46,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101200,1,1378.37,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101238,199,633.98,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-U 24*10 - 9005 - 6000,1,425.00,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30526000 - 9005 - 6500,2,97.54,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30526001 - 9005 - 6000,5,186.04,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30526002 - 9005 - 6500,162,382.84,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30526013 - 9005 - 6500,437,382.84,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-RG 1901 - 9005 - 4000,9120,12.21,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-401-SPV001.2962,118,205.64,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100611,2,945.75,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100615,1,1038.11,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100617,112,502.65,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100618,140,347.41,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100619,20,890.43,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100620,107,725.14,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100622,6,899.86,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100623,8,599.86,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100624,20,296.26,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100652,21,223.24,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100653,19,145.80,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100668,2,706.43,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100857,7,632.63,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100860,6,95.74,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100861,1,2333.60,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100882,4,1657.04,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100918,1,2159.28,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101084,1,2157.81,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101413,1,2415.32,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-9312,1,177.00,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-947,8,483.80,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-601-67105,54,124.27,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100879,6,1570.04,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101113,46,1687.07,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101562,1,203.52,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10452682 - 9006SD - 6000,1,1594.74,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10452682 - 9006SD - 6500,1,1674.47,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10459630 - 9006SD - 6000,1,1128.56,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10616170 - 9006SD - 6500,3,340.21,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-50254810 - 9006SD - 6500,3,203.54,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90011300 - 9006SD - 6500,3,239.21,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 15078 - 9006 SDF - 6500,2,900.82,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 9312 - 9006 SDF - 6500,4,241.33,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-501-PS 4807 - 9006SD - 6500,2,378.77,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-501-PS 4811 - 9006SD - 6500,1,138.14,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-501-PS 4815 - 9006SD - 6500,1,445.61,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-501-PS 4822 - 9006SD - 6500,1,445.61,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-501-PS 5600 - 9006SD - 6500,1,668.42,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-501-PS 5602 - 9006SD - 6500,1,779.82,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-501-PS 5608 - 9006SD - 6500,2,1114.03,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-501-PS 5617 - 9006SD - 6500,1,1225.43,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-501-PS 6602 - 9006SD - 6500,2,445.61,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-501-PS 6603 - 9006SD - 6500,1,222.81,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-501-PS 6621 - 9006SD - 6500,2,724.12,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-501-PS 9606 - 9006SD - 6500,1,334.21,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-801-24102 - 9006 SDF - 6000,1,171.28,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100032,4,563.76,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100061,3,100.92,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100062,1,127.17,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100393,1,325.19,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100412,1,590.46,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100689,1,46.19,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101282,5,502.63,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101341,1,339.46,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101343,1,182.70,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 80802,3,762.51,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10451130 - 9007 - 6500,4,496.17,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10454764,1,809.25,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10456110,10,130.28,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101641,1,928.38,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100602,31,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100695,11,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100696,4,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100744,3,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100745,8,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100746,3,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100748,1,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100822,2,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100823,28,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100825,20,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100828,2,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100829,25,1750.96,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100830,1,2456.40,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100831,1,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100835,4,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100836,5,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100946,9,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100947,24,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100948,1,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100979,1,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100982,2,1395.33,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101033,18,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101036,3,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101098,2,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101236,20,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101263,2,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101288,3,1854.68,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101293,1,1996.62,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101515,209,206.32,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101517,5,181.04,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101518,189,169.35,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101519,746,145.91,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101521,9,200.03,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101522,3,1712.98,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101523,20,710.49,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101525,222,494.91,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101527,591,632.50,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101528,197,677.66,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101530,122,574.58,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101531,48,545.58,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101532,88,570.54,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101533,131,692.97,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101577,1,893.04,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101596,61,807.25,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101597,29,595.81,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101603,1,1705.15,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101636,1,276.85,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101638,11,1046.14,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101639,5,698.61,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101655,106,124.56,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101664,5,1081.03,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501002 - 9010 - 6000,17,659.72,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10451130 -9010 -6500,44,608.87,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10451130 - 9010 - 6000,46,549.34,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10454112 - 9010 - 6500,1,581.40,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10454129 - 9010 - 6000,17,530.44,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10456140 - 9010-6500,214,132.97,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10459630 - 9010 - 6500,1,435.05,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521111,2,817.10,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30526298 - 9010 - 6500,3,840.44,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30529466,3,301.19,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-14602,2,612.05,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-14610,1,556.32,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-777,1,286.90,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-941,1,711.59,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-701-102014 - 9010 - 6500,223,183.38,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-701-125202 - 9010 - 6000,47,698.92,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-801-EXH .03 - 9010 - 6000,1,285.41,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-801-EXH .05 - 9010 - 6000,1,884.10,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21001420,1,1454.00,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 954,3,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 9519,1,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101294,2,1512.07,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101350,5,2489.70,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101379,1,1966.29,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101610,1,953.89,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101613,10,681.56,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101614,23,202.24,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101615,5,714.28,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101616,2,146.53,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101620,2,256.71,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101621,1,153.60,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101623,1,874.78,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101624,3,233.16,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101626,24,520.71,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,ALU-201-M109910 - SDF 9010 - 6000,1,1033.28,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 14654 - 9010SD - 6000,1,745.55,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70009,2,4191.14,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70020,4,3251.66,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70055 - SD9010 - 6000,1,2730.82,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 204012 - 9011 - 6000,1,1050.00,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100707,3,377.18,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10451520,1,655.40,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10454122,1,524.04,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10456140 -9016-6500,3,142.38,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-20601450,2,782.89,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21001450,1,1152.11,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90011500,2,210.93,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,ALu-101-10452122 - 9016SD - 6500,8,1955.54,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10452082 - 9016SD - 6000,7,1493.85,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10456290 - 9016SD - 6500,30,254.37,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10459430 - 9016SD - 6500,22,657.92,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-80454280 - 9016SD - 6500,5,1738.41,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100073,30,521.80,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100133,222,331.93,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100501,10,215.00,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100538,61,55.79,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100540,56,63.40,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100542,257,55.79,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100543,379,79.58,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100553,2,287.46,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100554,85,198.79,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100594,7,896.89,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100640,113,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100641,109,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100643,16,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100644,13,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100649,7,324.30,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100678,2,617.10,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100680,1,967.52,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100681,4,607.51,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100820,73,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100885,8,750.42,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100952,15,706.43,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100992,1,1243.05,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100993,1,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101052,4,109.35,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101057,6,594.57,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101095,20,1491.65,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101112,178,398.37,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101224,12,933.31,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101226,92,180.88,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101228,1,7048.35,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101230,84,214.97,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101231,12,359.17,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101322,320,124.06,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101372,1,270.16,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101423,7,118.64,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101450,1,564.83,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101520,2,142.85,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101529,30,606.18,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101557,38,215.50,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101558,53,165.71,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101561,8,525.25,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101571,5,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101627,1,734.95,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101628,1,522.43,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101644,25,407.70,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,ALU-201-M10915,20,290.42,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Angle 15152 - MF - 6000,210,85.97,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Angle 50503 - MF - 6000,1,900.00,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Angle 90902 - MF - 6000,3,726.00,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 15152 - MF - 6000,12,212.50,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 30302 - MF - 6000,387,427.99,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 50502 - MF - 6000,1,884.62,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 50701 - MF - 6000,1,1008.95,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30529164 - MF - 6500,20,372.13,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-4248 - MF - 6000,1,872.40,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-4260 - MF - 6000,1,436.20,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-4262 - MF - 6000,1,436.20,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90021200,1,90.96,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-T20842820 - 1013 - 6500,3,1107.40,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-15068 - MF - 6500,1,1419.80,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70005 - MF - 6000,1,1702.24,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70007 - MF - 3600,1,1382.38,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70008 - MF - 6000,1,3197.52,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70018 - Mf - 5500,1,1487.41,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70018 - Mf - 6000,6,2038.82,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70019 - MF - 4700,1,2031.37,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70019 - Mf - 6000,1,2479.14,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70020 - MF - 6000,37,3302.83,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70029 - MF - 6000,9,6760.59,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - MF - 4800,3,2123.25,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - MF - 5800,3,2582.67,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - MF - 7000,10,3018.28,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M70045 - Mf - 6000,1,98.60,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-801-25252 - MF - 6000,138,116.66,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-801-EXH .05 - MF - 6000,7,624.21,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-301-034.0130.00,12,40.00,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-301-034.0138.00,21,50.00,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501001.5 - NO-7 - 6000,320,1192.74,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 50501.5 - NO-7 - 6000,92,884.62,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101438,1,2020.86,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101439,2,1736.99,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101630,3,1087.66,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101633,2,448.23,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101634,1,263.61,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101635,19,101.53,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-233 - VN09 - 6000,3,200.51,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100548,43,1292.96,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,ACP Cladding -Technobond color D3 Traffic Grey - 1500*3500mm-thk.4mm,8,4029.64,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100552,1,1205.20,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100621,128,35.23,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100078,58,401.34,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100541,74,470.91,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100726,1,343.35,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100752,1,329.67,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101220,1,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100216,1,343.33,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100278,1,1195.25,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100361,20,342.58,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100768,1,94.80,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100782,1,54.35,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100852,5,132.89,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100981,12,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10101189,3,0.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100544,292,147.72,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100550,76,224.40,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,10100551,684,86.81,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521406 - Akzo-9005 - 6000,7,996.70,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521406,1,2320.00,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30529164 - Akzo-9006 - 6500,78,387.61,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-20849210 - Anodized - 6000,33,211.85,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-20849210 - Anodized - 6500,151,224.82,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21009220 - Anodized - 6500,312,220.98,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30526000 - Anodized - 6000,8,142.78,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521406 - T4-9005-Matte - 4600,6,825.55,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521406 - 9005-Matte - 6500,47,1137.60,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521406 - 9005-Matte - 7000,1,1245.60,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-80454280 - 8040SD - 6500,63,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21002720 - 7024SD - 6000,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-P109 - 1000A - 5000,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 401003 - MF - 6500,2,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 401001 - MF - 6500,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-210-M 9574 - MF - 6500,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10459630 - MF - 6500,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10456140 - 7016 - 6500,11,199.41,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-C4211 - 9006-Akzo Nobel - 7000,82,469.99,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10459430 - 8040SD - 6500,9,402.18,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21002400 - 8040SD - 6500,20,1467.38,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-4243 - 9006-Akzo Nobel - 6500,4,830.59,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-C4231,25,106.32,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-9416 - MF - 6500,2,686.94,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-9311-MF,7,261.30,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - 7016SD - 3800,8,1647.25,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - 7016SD - 4200,2,1820.64,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - 7016SD - 5500,2,5190.89,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,ALU-201-M109910 - 7016SD - 6000,60,1108.98,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21002450 - 7024SD - 6000,138,1521.29,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-20849210 -7024 - 6500,76,224.82,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Angle 30302 - NO-7 - 6000,11,417.00,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-9416 - 7016 - 6500,4,602.85,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501002-6000MM,23,652.40,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10451810 - 8040SD - 6500,13,575.88,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-80454280 - 7024SD - 6000,2,917.61,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30526013 - 7024SD - 6500,5,353.39,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30529466 - 7024SD - 6500,25,398.68,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521113 - 7024SD - 6000,8,2427.17,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521113 - 7024SD - 6500,200,2635.75,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30526255 - 7024SD - 6000,2,838.26,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 15182 - MF - 6000,1,2614.28,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521108 - 7024SD - 6000,18,1487.40,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-9311 - 7016 - 6500,2,624.13,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-9544 -7016 - 6500,1,1543.54,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501001.5 -7039 - 6000,1,1001.05,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Angle 20202 - 9006-Akzo Nobel - 6500,4,118.08,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30526111 - 7024SD - 6000,2,490.69,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10451810 - 7024SD - 6500,15,560.65,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - 7016SD - 3900,24,2968.43,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - 7016SD - 4500,4,3425.12,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - 7016SD - 6000,49,4566.82,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,ALU-201-M109426 - 7016SD - 6000,85,3067.41,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 14625,4,252.85,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,PLANILUX single glass 6mm (Annealed FROSTED),0.002,638.39,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,6mm Solarlite Euro Grey Tempered #2 /21mm A.S/6mm I Plus Solid Tempered #3,0.396,3099.90,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,6mm Solarlite Euro Grey Tempered #2,0.003,1579.59,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 15182 - 7016 - 6500,1,2293.23,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501602 - NO.7 - 6500,17,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 14661 - MF - 6500,1,1607.71,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 14662 - MF - 6500,1,1943.24,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501602 - NO.7 - 6000,13,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 30301.6 - NO-7 - 6000,3224,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-8846 - 1013A - 6000,27,384.96,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-8803 - 1013A - 6500,12,703.80,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30629700 - MF - 6500,75,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10459910 - MF - 6500,41,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,PLANILUX single glass 6mm annealed,55.221,581.40,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,PLANILUX single glass 6mm - Fully Tempered,69.465,235.96,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,single Glass 6mm Planilux Sandblasted Annealed Saint Goban,13.829,782.89,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,"[Alu-101-10452682 - 7024SD - 6500] SH-45 Fixed Frame 10452682 (6500, 7024SDF)",8,1150.00,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - 7016SD - 5800,4,4418.15,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-15191 - MF - 6500,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501501.5 - RAL N0-7 - 6200,153,1232.49,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521108 -7024SD - 6500,180,1611.34,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10452152 - 7024SDF - 6000,3,1509.20,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10451150 - 7024SD - 6500,1,779.83,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21002450 - 7024SD - 6500,87,1648.07,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10454112 - 7024SD - 6500,8,719.84,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10454121 - 7024SD - 6500,6,872.40,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21004818 - 70247SD - 6500,41,1229.74,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-20844117 - 7024SD - 6500,85,719.84,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-50254830 - 7024SD - 6500,10,209.95,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30526255 - 7024SD - 6500,26,908.11,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30526013 -Anodized - 6500,56,382.84,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30526002 -Anodized - 6500,10,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 50501.5 - RAL N0-7 - 6500,5,958.33,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501501.5 - NO-7 - 6000,40,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 50501.5 - RAL N0-7 - 4500,45,663.46,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501501.5 - RAL N0-7 - 5500,2,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501501.5 - RAL N0-7 - 5900,20,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 14625 - 7016 - 6500,1,2930.92,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 14662 - 7016 - 6500,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 14661 - 7016 - 6500,3,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 14660 - 7016 - 6500,2,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 14661 -1013 - 6500,7,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 50501.5 - 7024SD- 6000,43,582.15,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70009 - 7016SD - 6000,2,6513.62,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - 7016SD - 4700,49,3499.79,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10455010 - 7024SD - 6000,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 50501.2- RAL N0-7 - 5900,1182,869.88,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - 7016SD - 6500,1,4947.39,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-20849517 - 7024SD - 6000,55,324.29,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-50274241 - 7024SD - 6000,225,483.54,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90011100 - 7024SD - 6000,18,64.18,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,6mm Vistalite Euro Grey Tempered #2 /21mm A.S/6mm 6mm Trulite Clear Tempered #3,91,2030.46,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10452152 - 7024SDF - 6500,49,1634.97,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90085140 - 7024SD - 6000,2,1771.92,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-90085140 - 7024SD - 6500,2,1919.58,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-T20842928 - 7024SD - 6000,52,2001.00,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-T20842928 - 7024SD - 6500,9,2167.75,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21004518 - 7024SD - 6500,271,1019.78,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10459910 - 7024SD- 6500,98,259.36,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70029 - MF - 6500,6,7323.97,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10619830 - 7024SD - 6000,14,105.78,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-80454280 - 7024SD - 6500,27,994.07,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alcobond Cladding Sheets with 4mm ALC 026 Charcoalgrey 1250*3200-375,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-S 376 -1013 - 6500,5,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 50501.2 - MF - 6000,5,884.62,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,50252110,10,729.00,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21009220 - MF- 6500,81,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21009518 - 7024SD - 4600,18,288.68,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21002420 - 7024SD - 5000,7,1105.45,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21002450 - 7024SD - 5000,42,1267.75,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-8898 - 1013A - 6500,29,457.47,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10612082 - 7024SD - 6000,35,885.96,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10452682 - 7024SD - 6000,1,1218.20,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501001.5 - RAL N0-7 -5500,585,1093.34,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501001.5 - RAL N0-7 -5000,626,993.94,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501001.5 - RAL N0-7 6600,121,1312.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - 7024SD - 4500,3,2365.76,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - 7024SD - 4600,1,2418.33,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - 7024SD - 4700,17,2470.90,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - 7024SD - 4800,1,2523.48,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - 7024SD - 7000,2,3680.07,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70020 - 7024SD - 6300,2,4203.36,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70020 - 7024SD - 6500,1,4336.80,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70009- 7024SD - 6300,2,5048.84,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-M10982-MF-6500,251,1893.79,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M-14600 Fixed Fly Screen M 14654,6,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521121 - 7024SD - 6000,15,3595.51,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521121 - 7024SD - 6500,11,3681.10,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521121 - 7024SD - 5600,12,3435.69,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10451150 - 1013 - 6500,1,1587.26,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu- 10451850 -1013 - 6500,2,1768.66,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,تجاليد,4,844.90,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10616140 - 7024SD - 6000,48,282.24,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521401 -7024 - 6000,15,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10459430 - 6000,6,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-0345206 -5300,358,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501001.5 - RAL N0-7 - 4500,356,894.55,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501001.5 - RAL N0-7 - 5100,424,993.94,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - MF - 4500,2,1940.32,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - MF - 4600,1,1983.44,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70020 - MF - 6300,2,3467.97,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70020 - MF - 6500,2,3578.07,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70009 - MF -6300,2,6618.92,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70009 - MF -6500,3,6829.05,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 20402 - MF - 6000,108,531.93,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501501.5 - MF - 6200,6,1775.60,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-21202110-1013-6500,2,226.75,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-21204520-1013-6500,2,226.75,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-21207020-1013-6500,1,226.75,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-21209820-1013-6500,1,226.75,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-90011100-1013-6500,2,226.75,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-50277440-1013-6500,1,226.75,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-90011503-1013-6500,2,226.75,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-50277541-1013-6500,1,226.75,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-59009100 - 1013 - 6500,2,226.75,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-21209210-1013-6500,3,233.90,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu21209220-1013-6500,1,233.90,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10459430 - 6500,8,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10612082 - 7024SD - 6500,21,959.79,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 14659 -MF- 6500,1,252.85,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,ALU-201-M9984,11,252.85,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-50254830 - 9010SD - 6000,16,204.45,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-50254830 - 9010SD - 6500,3,221.49,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-30529623-6500-7024,30,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 14625 -1013- 6500,10,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 14625 -1013- 6000,8,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 14659 -1013- 6500,5,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 14662 - 1013- 6000,8,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 15078 -1013- 6900,2,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 15182 - 1013 - 6900,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu -9444 -1013- 6500,3,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 14654 - 1013- 6500,10,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-M14655-1013-6500,8,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 14660 - 1013 - 6500,5,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M15076 - 1013 - 6500,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-15143 - 1013 - 6500,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-9311 - 1013 - 6500,3,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-9416 - 1013 - 6500,21,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-941-1013-6500,7,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-945-1013-6500,7,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 994-1013-6500,7,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21009518 - 8040SD - 4600,168,286.36,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21002450 - 8040SD - 5000,32,1280.72,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521111 - 7015SD - 6000,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501001.5 - RAL N0-7 -3900,80,775.28,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,AM50,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,AM54,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,VRF02155,2,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,VRF01150,2,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,VRF0302,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,VRF0305,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,VRF03051,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-10984 -7024 -6000,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - 7024SD - 5400,3,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - 7024SD - 6000,4,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70034 - 7024SD - 5600,11,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30521108 -7024SD - 3250,4,805.67,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30529466 - 7024SD -3250,5,199.34,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 2040 - 7024SD -3000,2,18.75,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,ALU-201-M9984-MF-6500,243,273.92,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,99081650,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10451100 - 8040SD - 6500,13,552.74,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10454112 - 8040SD - 6500,48,737.62,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10616170 - 7024SD - 6500,10,221.49,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-P102 - 9005- 6500,5,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M 9518 -9005 - 6500,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-210-M 9574 - 9005- 6500,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-9507 - 9005 - 6500,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-9311 - 9005 - 6500,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-P100,3,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-P109,2,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-P103,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-P135,2,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10451150 -8040 - 6500,45,817.81,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 501001.5 - NO-7 - 6600,54,1312.01,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,52422115 -6000,13,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,52422115 -6500,57,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-20844130 - 7024SD - 6000,18,709.26,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,ALU-10455020-7024-6500,23,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30629700 - 7024SD - 6500,6,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-10611110-7024SD -6500,20,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 50100 - RAL N0-7 - 6500,104,1266.79,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 50100 - RAL N0-7 - 5200,161,1013.43,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 50100 - RAL N0-7 - 4800,325,935.48,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-20849210 -7024 - 6000,9,207.53,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21009220 - 7024- 6000,15,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-21002450 - 7024SD -5150,4,1305.78,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9003,279,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9423,256,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M945,335,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M952,248,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M992,93,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9599,141,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9000,423,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M954,48,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9574,337,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9021,790,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9000-8040,252,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9574-8040,42,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M954-8040,48,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9599-8040,135,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9003-8040,266,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M952-8040,126,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M945-8040,329,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9423-8040,203,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9416,582,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9311,520,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M14654,138,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9507,15,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9004,150,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M007,62,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9308,3,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M941,148,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M928,345,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30529164 - 7015 - 6000,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30526255 - 7015- 6500,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30526255 - 7015- 6000,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30529466 - 7015 - 6500,1,398.68,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30526111 - 7015- 6000,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10614759 - 7024SD - 6500,11,1679.64,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10459630 - 7024SD - 6500,6,719.85,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9518-9011-6500,6,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M14625-9011-6000,6,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M14661-9011-6000,6,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9308-9011-6500,1,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M941-9011-6500,2,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-947-6000-9011,4,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M14662-9011-6000,6,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M14654-9011-6000,6,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9311-9011-6500,7,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M945-9011-6500,3,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-10453692,9,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M14655-9011-6500,5,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,S 376-9011-6500,3,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M1459-9011-6500,5,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,ALU-L004,8,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,ALU-L005,14,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,ALU-L006,58,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9011-6500,31,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M904-6500,33,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9308-6500,2,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M941-6500,126,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,M9518-6500,24,,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-201-M-70009 - MF -6000,61,6303.74,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-101-30529466 - 7015 -6000,1,368.02,Expected from 2025 store ledger; replace with physical count
+<opening record no.>,Alu-000-Box 1001002 - 9011 - 6000,1,,Expected from 2025 store ledger; replace with physical count

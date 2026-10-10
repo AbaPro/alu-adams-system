@@ -1,0 +1,3 @@
+<?php use App\Core\View;$actions='';if(can('technical.fabrication.import'))$actions.='<a class="btn btn-light" href="'.route('imports.show',['type'=>'fabrication_pieces']).'">'.e(t('Import draft pieces')).'</a>';if(can('technical.fabrication.create'))foreach(['cutting'=>'New cutting list','glass'=>'New glass order'] as $kind=>$label)$actions.='<a class="btn btn-primary" href="'.route('fabrication.create',[],['kind'=>$kind]).'">'.e(t($label)).'</a>'; ?>
+<?= View::partial('partials/page_header',['title'=>$title,'subtitle'=>t('Reviewed cutting instructions and glass specifications for approved work orders.'),'actions'=>$actions]) ?>
+<?= View::partial('partials/list',['list'=>'fabrication_plans']) ?>

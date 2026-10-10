@@ -1,0 +1,2431 @@
+file,record,issue,detail
+03_finishes.csv,SD / SDF / A suffixes,Meaning of colour suffixes unknown (texture? supplier series?),e.g. 7024SD vs 7024SDF vs 7024
+05_warehouses.csv,both,"Two store ledgers exist in the Drive; confirm they are two physical stores, their location and storekeeper",
+07_materials.csv,ALU-L001,"Store code longer than 80 characters; generated code, original kept as description",ACP Cladding Tecnobond Fire rated A2 Quarter Skin .5MM with 4mm thickness RAL120 (1250*3200) pvdf
+07_materials.csv,10101659,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,Alu-801-12304 - 1013 - 6500,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-801-70114 - 1013 - 6500,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-801-70200 - 1013 - 6500,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 501602 - 1013A - 6100,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,10100903,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10101048,Default vendor unknown; set to cash purchases,brand=Alu-101-10451150-6500MM
+07_materials.csv,Alu-000-Box 1001002 - 7016SD - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 501003 - 7016SD - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Angle 20202 - 7021 - 6500,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 1001002 - 7024SD - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 204012 - 7024SD - 6000,Default vendor unknown; set to cash purchases,brand=local
+07_materials.csv,Alu-000-Box 50501.5 - 7024SD- 6500,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 70401 - 7043 - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-601-67105 - 7047SD - 6500,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,Alu-000-Box 1001002 - 8040SD - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,10101079,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10101200,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10101238,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,Alu-000-U 24*10 - 9005 - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-401-SPV001.2962,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,10100617,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10100618,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10100619,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10100620,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10100622,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10100623,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10100624,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10100652,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10100653,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10100668,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10101084,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10101085,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10101086,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10101092,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10101093,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10101099,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10101114,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10101115,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,Alu-601-67105,Default vendor unknown; set to cash purchases,brand=El Saad
+07_materials.csv,10101113,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,Alu-501-PS 4807 - 9006SD - 6500,Default vendor unknown; set to cash purchases,brand=PS
+07_materials.csv,Alu-501-PS 4811 - 9006SD - 6500,Default vendor unknown; set to cash purchases,brand=PS
+07_materials.csv,Alu-501-PS 4815 - 9006SD - 6500,Default vendor unknown; set to cash purchases,brand=PS
+07_materials.csv,Alu-501-PS 4822 - 9006SD - 6500,Default vendor unknown; set to cash purchases,brand=PS
+07_materials.csv,Alu-501-PS 5600 - 9006SD - 6500,Default vendor unknown; set to cash purchases,brand=PS
+07_materials.csv,Alu-501-PS 5602 - 9006SD - 6500,Default vendor unknown; set to cash purchases,brand=PS
+07_materials.csv,Alu-501-PS 5608 - 9006SD - 6500,Default vendor unknown; set to cash purchases,brand=PS
+07_materials.csv,Alu-501-PS 5617 - 9006SD - 6500,Default vendor unknown; set to cash purchases,brand=PS
+07_materials.csv,Alu-501-PS 6602 - 9006SD - 6500,Default vendor unknown; set to cash purchases,brand=PS
+07_materials.csv,Alu-501-PS 6603 - 9006SD - 6500,Default vendor unknown; set to cash purchases,brand=PS
+07_materials.csv,Alu-501-PS 6621 - 9006SD - 6500,Default vendor unknown; set to cash purchases,brand=PS
+07_materials.csv,Alu-501-PS 9606 - 9006SD - 6500,Default vendor unknown; set to cash purchases,brand=PS
+07_materials.csv,Alu-801-24102 - 9006 SDF - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,10101282,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 80802,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,10101641,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10100744,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10100825,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10100979,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10101515,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101517,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101518,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101519,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101521,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101522,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101523,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101525,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101527,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101528,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101530,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101531,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101532,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101533,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101596,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101597,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101603,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101638,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10101655,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,Alu-000-Box 501002 - 9010 - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 50502,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-701-102014 - 9010 - 6500,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,Alu-701-125202 - 9010 - 6000,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,Alu-801-EXH .03 - 9010 - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-801-EXH .05 - 9010 - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,10101616,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 20402 - 9010SD - 6000,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,Alu-000-Box 204012 - 9011 - 6000,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10100073,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10100501,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,10100538,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10100540,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10100542,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10100543,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10100553,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10100554,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10100640,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,10100641,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,10100643,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,10100644,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,10100649,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,10100820,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,10100952,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10101052,Default vendor unknown; set to cash purchases,brand=Alu-000-Angle 20202-6000MM
+07_materials.csv,10101057,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10101095,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10101224,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10101226,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10101228,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10101230,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10101231,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10101322,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,10101423,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,10101450,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,10101520,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101529,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101557,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101558,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101561,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,10101571,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10101644,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Angle 15152 - MF - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Angle 50503 - MF - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 15152 - MF - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 50502 - MF - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 50701 - MF - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-801-25252 - MF - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-801-EXH .05 - MF - 6000,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,Alu-301-034.0130.00,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,Alu-301-034.0138.00,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10101630,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10100548,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10101206,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10100552,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10100621,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10100541,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10101220,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10100981,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10101189,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,10100544,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10100550,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,10100551,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,Alu-000-Box 401003 - MF - 6500,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 401001 - MF - 6500,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-801-EXH .06 - MF - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Angle 30302,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-801-25252 - MF - 6500,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Angle 90902 - 9006-Akzo Nobel - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 501001.2 - 7039 SD -6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,ALU-L002,"Store code longer than 80 characters; generated code, original kept as description",Inner 6mm thk clear tempered glass + 9mm spacer+ Outer 6mm thk clear tempered glass
+07_materials.csv,Alu-000-20202 - 9006 - 6500,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Alu-000-Box 20402,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Alu-000-Angle 20201 - MF - 6500,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Alu-000-Box 50501.5 - MF- 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 501602 - MF - 6500,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Angle 30301.6 - NO-7 - 6000,Default vendor unknown; set to cash purchases,brand=Local
+09_opening_count,PLANILUX single glass 6mm (Annealed FROSTED),Quantity rounded to 3 decimals,0.001999999999999 -> 0.002
+09_opening_count,6mm Solarlite Euro Grey Tempered #2 /21mm A.S/6mm I Plus Solid Tempered #3,Quantity rounded to 3 decimals,0.39600000000001 -> 0.396
+09_opening_count,6mm Solarlite Euro Grey Tempered #2,Quantity rounded to 3 decimals,0.0029999999999900 -> 0.003
+07_materials.csv,Alu-000-Box 50501.6 - NO-7 - 6000,Default vendor unknown; set to cash purchases,brand=Local
+09_opening_count,PLANILUX single glass 6mm - Fully Tempered,Quantity rounded to 3 decimals,69.46499999999999 -> 69.465
+09_opening_count,single Glass 6mm Planilux Sandblasted Annealed Saint Goban,Quantity rounded to 3 decimals,13.828893999999996 -> 13.829
+07_materials.csv,6mm thk sandblasted tempered glass,Default vendor unknown; set to cash purchases,brand=M2
+07_materials.csv,Alu-000-Box 30301.6 - NO-7 - 6000-T4,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 30301.6 - NO-7 - 6000-T6,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 50502 - NO-7 - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 501501.5 - RAL N0-7 - 6200,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 50501.5 - RAL N0-7 - 5900,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 50501.5 - RAL N0-7 - 6100,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 501501.5 - NO-7 -4500,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 501501.5 - NO-7 - 6100,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,ALU-L003,"Store code longer than 80 characters; generated code, original kept as description",( 13.14 laminated glass from 6mm isolite euro grey +1.14PVB+6mm clear (Tempered) )
+07_materials.csv,Alu-000-Box 50502 - NO-7 - 5500,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 501001.6 - 7024SD - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 30301.5 - NO-7 - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-801-11205 - MF - 6000,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Alu-701-125101,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,Steel-000-Angle 30303 - MF - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 50501.2 - 8040 - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-0345206 -5300,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,Alu-000-Box 501501.5 - RAL N0-7 - 6600,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 2040 - 7024SD -3000,Default vendor unknown; set to cash purchases,brand=local
+07_materials.csv,ALU. Angle 20*30* MM,Default vendor unknown; set to cash purchases,brand=local
+07_materials.csv,99081650,Default vendor unknown; set to cash purchases,brand=local
+07_materials.csv,Alu-000-Box 501001.5 - RAL N0-7 -5900,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-301-034.2506.00,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Alu-000-Box 501001.5 - RAL N0-7 - 5000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 8080- MF-6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 1001002 - MF - 6000,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 50501.5 - 7024 - 5900,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Alu-000-Box 50501.5 - RAL N0-7 -2.82,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,CW-50 Transom 034.3529.00 151.35mm,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,ALU-L004,"Store code longer than 80 characters; generated code, original kept as description",ACP Cladding Tecnobond Fire rated A2 Quarter Skin .5MM with 4mm thickness RAL120 (1500*5100) pvdf
+07_materials.csv,ALU-L005,"Store code longer than 80 characters; generated code, original kept as description",ACP Cladding Tecnobond Fire rated A2 Quarter Skin .5MM with 4mm thickness RAL120 (1250*4500) pvdf
+07_materials.csv,ALU-L006,"Store code longer than 80 characters; generated code, original kept as description",ACP Cladding Tecnobond Fire rated A2 Quarter Skin .5MM with 4mm thickness RAL120 (1250*5100) pvdf
+07_materials.csv,Alu-000-Box 2040 - 7024SD -6500,Default vendor unknown; set to cash purchases,brand=local
+07_materials.csv,20604115,Stock unit assumed,PCS
+07_materials.csv,20842082,Stock unit assumed,PCS
+07_materials.csv,20842082,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Alu-000-Box 1001002 - 9011 - 6000,Stock unit assumed,PCS
+07_materials.csv,Alu-000-Box 1001002 - 9011 - 6000,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Alu-000-Box 50100 -7024 -5100,Stock unit assumed,PCS
+07_materials.csv,Alu-000-Box 50100 -7024 -5100,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Alu-000-Box 501501.5 - 7024SD - 6000,Stock unit assumed,PCS
+07_materials.csv,Alu-000-Box 501501.5 - 7024SD - 6000,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,OFF CUT,Stock unit assumed,PCS
+07_materials.csv,OFF CUT,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,رصيد امانات,Stock unit assumed,PCS
+07_materials.csv,رصيد امانات,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,2010001,Stock unit assumed,PCS
+07_materials.csv,2010001,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100012,Stock unit assumed,PCS
+07_materials.csv,20100014,Stock unit assumed,PCS
+07_materials.csv,20100014,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100015,Stock unit assumed,PCS
+07_materials.csv,20100015,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100016,Stock unit assumed,PCS
+07_materials.csv,20100016,Default vendor unknown; set to cash purchases,brand=Ps
+07_materials.csv,20100017,Stock unit assumed,PCS
+07_materials.csv,20100017,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,2010002,Stock unit assumed,PCS
+07_materials.csv,20100020,Stock unit assumed,PCS
+07_materials.csv,20100020,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100021,Stock unit assumed,PCS
+07_materials.csv,20100022,Stock unit assumed,PCS
+07_materials.csv,20100022,Default vendor unknown; set to cash purchases,brand=local
+07_materials.csv,20100025,Stock unit assumed,PCS
+07_materials.csv,20100025,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100026,Stock unit assumed,PCS
+07_materials.csv,20100033,Stock unit assumed,PCS
+07_materials.csv,20100033,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100035,Stock unit assumed,PCS
+07_materials.csv,20100035,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100040,Stock unit assumed,PCS
+07_materials.csv,20100041,Stock unit assumed,PCS
+07_materials.csv,20100043,Stock unit assumed,PCS
+07_materials.csv,20100044,Stock unit assumed,PCS
+07_materials.csv,20100046,Stock unit assumed,PCS
+07_materials.csv,20100047,Stock unit assumed,PCS
+07_materials.csv,20100047,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100048,Stock unit assumed,PCS
+07_materials.csv,20100048,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100049,Stock unit assumed,PCS
+07_materials.csv,20100049,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100050,Stock unit assumed,PCS
+07_materials.csv,20100050,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100052,Stock unit assumed,PCS
+07_materials.csv,20100053,Stock unit assumed,PCS
+07_materials.csv,20100053,Default vendor unknown; set to cash purchases,brand=PS
+07_materials.csv,20100055,Stock unit assumed,L/M
+07_materials.csv,20100056,Stock unit assumed,L/M
+07_materials.csv,20100060,Stock unit assumed,L/M
+07_materials.csv,20100064,Stock unit assumed,PCS
+07_materials.csv,20100064,Default vendor unknown; set to cash purchases,brand=Ahram
+07_materials.csv,20100065,Stock unit assumed,PCS
+07_materials.csv,20100067,Stock unit assumed,PCS
+07_materials.csv,20100069,Stock unit assumed,PCS
+07_materials.csv,20100073,Stock unit assumed,L/M
+07_materials.csv,20100075,Stock unit assumed,PCS
+07_materials.csv,20100079,Stock unit assumed,PCS
+07_materials.csv,20100079,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100081,Stock unit assumed,L/M
+07_materials.csv,20100081,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100086,Stock unit assumed,L/M
+07_materials.csv,20100086,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100089,Stock unit assumed,PCS
+07_materials.csv,20100089,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100097,Stock unit assumed,PCS
+07_materials.csv,20100099,Stock unit assumed,PCS
+07_materials.csv,20100099,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100101,Stock unit assumed,PCS
+07_materials.csv,20100101,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100103,Stock unit assumed,PCS
+07_materials.csv,20100103,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100109,Stock unit assumed,PCS
+07_materials.csv,20100109,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100114,Stock unit assumed,PCS
+07_materials.csv,20100114,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100116,Stock unit assumed,PCS
+07_materials.csv,20100116,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100119,Stock unit assumed,PCS
+07_materials.csv,20100128,Stock unit assumed,PCS
+07_materials.csv,20100128,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100136,Stock unit assumed,PCS
+07_materials.csv,20100136,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100137,Stock unit assumed,PCS
+07_materials.csv,20100143,Stock unit assumed,PCS
+07_materials.csv,20100145,Stock unit assumed,PCS
+07_materials.csv,20100146,Stock unit assumed,PCS
+07_materials.csv,20100147,Stock unit assumed,PCS
+07_materials.csv,20100149,Stock unit assumed,PCS
+07_materials.csv,20100151,Stock unit assumed,PCS
+07_materials.csv,20100151,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100155,Stock unit assumed,PCS
+07_materials.csv,20100157,Stock unit assumed,PCS
+07_materials.csv,20100159,Stock unit assumed,PCS
+07_materials.csv,20100160,Stock unit assumed,PCS
+07_materials.csv,20100162,Stock unit assumed,PCS
+07_materials.csv,20100162,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100166,Stock unit assumed,PCS
+07_materials.csv,20100166,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100168,Stock unit assumed,PCS
+07_materials.csv,20100168,Default vendor unknown; set to cash purchases,brand=Acc-801-2700
+07_materials.csv,20100176,Stock unit assumed,PCS
+07_materials.csv,20100176,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100177,Stock unit assumed,PCS
+07_materials.csv,20100186,Stock unit assumed,PCS
+07_materials.csv,20100188,Stock unit assumed,PCS
+07_materials.csv,20100188,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100189,Stock unit assumed,PCS
+07_materials.csv,20100189,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100193,Stock unit assumed,PCS
+07_materials.csv,20100194,Stock unit assumed,PCS
+07_materials.csv,20100195,Stock unit assumed,L/M
+07_materials.csv,20100197,Stock unit assumed,PCS
+07_materials.csv,20100197,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100201,Stock unit assumed,PCS
+07_materials.csv,20100205,Stock unit assumed,PCS
+07_materials.csv,20100205,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100206,Stock unit assumed,L/M
+07_materials.csv,20100206,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100207,Stock unit assumed,L/M
+07_materials.csv,20100210,Stock unit assumed,PCS
+07_materials.csv,20100214,Stock unit assumed,PCS
+07_materials.csv,20100214,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100217,Stock unit assumed,PCS
+07_materials.csv,20100217,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100219,Stock unit assumed,L/M
+07_materials.csv,20100221,Stock unit assumed,PCS
+07_materials.csv,20100221,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100225,Stock unit assumed,PCS
+07_materials.csv,20100225,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100228,Stock unit assumed,PCS
+07_materials.csv,20100236,Stock unit assumed,PCS
+07_materials.csv,20100236,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100255,Stock unit assumed,PCS
+07_materials.csv,20100255,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100257,Stock unit assumed,PCS
+07_materials.csv,20100259,Stock unit assumed,L/M
+07_materials.csv,20100276,Stock unit assumed,PCS
+07_materials.csv,20100276,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100278,Stock unit assumed,PCS
+07_materials.csv,20100278,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100280,Stock unit assumed,PCS
+07_materials.csv,20100280,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100281,Stock unit assumed,PCS
+07_materials.csv,20100284,Stock unit assumed,L/M
+07_materials.csv,20100285,Stock unit assumed,L/M
+07_materials.csv,20100286,Stock unit assumed,PCS
+07_materials.csv,20100286,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100289,Stock unit assumed,L/M
+07_materials.csv,20100296,Stock unit assumed,PCS
+07_materials.csv,20100296,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100298,Stock unit assumed,L/M
+07_materials.csv,20100301,Stock unit assumed,PCS
+07_materials.csv,20100302,Stock unit assumed,PCS
+07_materials.csv,20100317,Stock unit assumed,PCS
+07_materials.csv,20100317,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100319,Stock unit assumed,PCS
+07_materials.csv,20100321,Stock unit assumed,PCS
+07_materials.csv,20100322,Stock unit assumed,PCS
+07_materials.csv,20100322,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100323,Stock unit assumed,L/M
+07_materials.csv,20100329,Stock unit assumed,PCS
+07_materials.csv,20100346,Stock unit assumed,L/M
+07_materials.csv,20100348,Stock unit assumed,PCS
+07_materials.csv,20100350,Stock unit assumed,PCS
+07_materials.csv,20100350,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100354,Stock unit assumed,PCS
+07_materials.csv,20100354,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100355,Stock unit assumed,PCS
+07_materials.csv,20100415,Stock unit assumed,PCS
+07_materials.csv,20100415,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100425,Stock unit assumed,L/M
+07_materials.csv,20100426,Stock unit assumed,L/M
+07_materials.csv,20100432,Stock unit assumed,PCS
+07_materials.csv,20100432,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100447,Stock unit assumed,PCS
+07_materials.csv,20100451,Stock unit assumed,PCS
+07_materials.csv,20100463,Stock unit assumed,PCS
+07_materials.csv,20100464,Stock unit assumed,PCS
+07_materials.csv,20100464,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100472,Stock unit assumed,PCS
+07_materials.csv,20100486,Stock unit assumed,PCS
+07_materials.csv,20100486,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100487,Stock unit assumed,PCS
+07_materials.csv,20100487,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100489,Stock unit assumed,PCS
+07_materials.csv,20100491,Stock unit assumed,PCS
+07_materials.csv,20100492,Stock unit assumed,PCS
+07_materials.csv,20100507,Stock unit assumed,PCS
+07_materials.csv,20100507,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100510,Stock unit assumed,PCS
+07_materials.csv,20100510,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100511,Stock unit assumed,PCS
+07_materials.csv,20100511,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100516,Stock unit assumed,L/M
+07_materials.csv,20100516,Default vendor unknown; set to cash purchases,brand=local
+07_materials.csv,20100518,Stock unit assumed,PCS
+07_materials.csv,20100521,Stock unit assumed,PCS
+07_materials.csv,20100521,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100522,Stock unit assumed,PCS
+07_materials.csv,20100524,Stock unit assumed,PCS
+07_materials.csv,20100524,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100526,Stock unit assumed,PCS
+07_materials.csv,20100526,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100529,Stock unit assumed,PCS
+07_materials.csv,20100530,Stock unit assumed,PCS
+07_materials.csv,20100530,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100531,Stock unit assumed,PCS
+07_materials.csv,20100531,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100532,Stock unit assumed,PCS
+07_materials.csv,20100532,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100534,Stock unit assumed,PCS
+07_materials.csv,20100535,Stock unit assumed,PCS
+07_materials.csv,20100535,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100538,Stock unit assumed,PCS
+07_materials.csv,20100538,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100541,Stock unit assumed,PCS
+07_materials.csv,20100545,Stock unit assumed,PCS
+07_materials.csv,20100545,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100547,Stock unit assumed,PCS
+07_materials.csv,20100547,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100548,Stock unit assumed,PCS
+07_materials.csv,20100548,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100550,Stock unit assumed,PCS
+07_materials.csv,20100550,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,20100555,Stock unit assumed,PCS
+07_materials.csv,20100559,Stock unit assumed,PCS
+07_materials.csv,20100559,Default vendor unknown; set to cash purchases,brand=Silicon
+07_materials.csv,20100563,Stock unit assumed,PCS
+07_materials.csv,20100563,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100564,Stock unit assumed,PCS
+07_materials.csv,20100565,Stock unit assumed,PCS
+07_materials.csv,20100565,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100566,Stock unit assumed,PCS
+07_materials.csv,20100566,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100569,Stock unit assumed,L/M
+07_materials.csv,20100570,Stock unit assumed,L/M
+07_materials.csv,20100571,Stock unit assumed,PCS
+07_materials.csv,20100573,Stock unit assumed,PCS
+07_materials.csv,20100573,Default vendor unknown; set to cash purchases,brand=SPIT
+07_materials.csv,20100579,Stock unit assumed,PCS
+07_materials.csv,20100579,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100582,Stock unit assumed,PCS
+07_materials.csv,20100582,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100587,Stock unit assumed,PCS
+07_materials.csv,20100587,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100591,Stock unit assumed,PCS
+07_materials.csv,20100591,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100598,Stock unit assumed,PCS
+07_materials.csv,20100600,Stock unit assumed,PCS
+07_materials.csv,20100600,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100601,Stock unit assumed,PCS
+07_materials.csv,20100601,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100602,Stock unit assumed,PCS
+07_materials.csv,20100602,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100603,Stock unit assumed,PCS
+07_materials.csv,20100603,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100604,Stock unit assumed,PCS
+07_materials.csv,20100604,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100605,Stock unit assumed,PCS
+07_materials.csv,20100605,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100606,Stock unit assumed,PCS
+07_materials.csv,20100606,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100607,Stock unit assumed,PCS
+07_materials.csv,20100607,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100608,Stock unit assumed,PCS
+07_materials.csv,20100608,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100609,Stock unit assumed,PCS
+07_materials.csv,20100609,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100610,Stock unit assumed,L/M
+07_materials.csv,20100610,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100611,Stock unit assumed,L/M
+07_materials.csv,20100611,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100612,Stock unit assumed,L/M
+07_materials.csv,20100612,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100613,Stock unit assumed,PCS
+07_materials.csv,20100613,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100614,Stock unit assumed,L/M
+07_materials.csv,20100614,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100615,Stock unit assumed,PCS
+07_materials.csv,20100615,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100616,Stock unit assumed,L/M
+07_materials.csv,20100616,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100617,Stock unit assumed,PCS
+07_materials.csv,20100617,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100618,Stock unit assumed,L/M
+07_materials.csv,20100618,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100619,Stock unit assumed,PCS
+07_materials.csv,20100619,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100625,Stock unit assumed,PCS
+07_materials.csv,20100625,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100629,Stock unit assumed,PCS
+07_materials.csv,20100637,Stock unit assumed,PCS
+07_materials.csv,20100642,Stock unit assumed,PCS
+07_materials.csv,20100642,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100645,Stock unit assumed,PCS
+07_materials.csv,20100652,Stock unit assumed,PCS
+07_materials.csv,20100655,Stock unit assumed,PCS
+07_materials.csv,20100656,Stock unit assumed,PCS
+07_materials.csv,20100659,Stock unit assumed,L/M
+07_materials.csv,20100659,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100662,Stock unit assumed,L/M
+07_materials.csv,20100663,Stock unit assumed,L/M
+07_materials.csv,20100664,Stock unit assumed,L/M
+07_materials.csv,20100665,Stock unit assumed,L/M
+07_materials.csv,20100666,Stock unit assumed,L/M
+07_materials.csv,20100668,Stock unit assumed,PCS
+07_materials.csv,20100668,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100669,Stock unit assumed,PCS
+07_materials.csv,20100669,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100671,Stock unit assumed,PCS
+07_materials.csv,20100674,Stock unit assumed,PCS
+07_materials.csv,20100677,Stock unit assumed,PCS
+07_materials.csv,20100678,Stock unit assumed,PCS
+07_materials.csv,20100678,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,20100679,Stock unit assumed,L/M
+07_materials.csv,20100679,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,20100680,Stock unit assumed,L/M
+07_materials.csv,20100680,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,20100681,Stock unit assumed,L/M
+07_materials.csv,20100681,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,20100682,Stock unit assumed,PCS
+07_materials.csv,20100682,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,20100684,Stock unit assumed,PCS
+07_materials.csv,20100684,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,20100686,Stock unit assumed,PCS
+07_materials.csv,20100686,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,20100687,Stock unit assumed,PCS
+07_materials.csv,20100687,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,20100688,Stock unit assumed,PCS
+07_materials.csv,20100688,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,20100689,Stock unit assumed,PCS
+07_materials.csv,20100689,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,20100693,Stock unit assumed,L/M
+07_materials.csv,20100695,Stock unit assumed,L/M
+07_materials.csv,20100696,Stock unit assumed,L/M
+07_materials.csv,20100698,Stock unit assumed,PCS
+07_materials.csv,20100700,Stock unit assumed,PCS
+07_materials.csv,20100703,Stock unit assumed,L/M
+07_materials.csv,20100703,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100705,Stock unit assumed,L/M
+07_materials.csv,20100707,Stock unit assumed,L/M
+07_materials.csv,20100708,Stock unit assumed,L/M
+07_materials.csv,20100711,Stock unit assumed,L/M
+07_materials.csv,20100711,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100716,Stock unit assumed,L/M
+07_materials.csv,20100716,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100718,Stock unit assumed,L/M
+07_materials.csv,20100718,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100719,Stock unit assumed,L/M
+07_materials.csv,20100719,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100722,Stock unit assumed,PCS
+07_materials.csv,20100722,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100723,Stock unit assumed,PCS
+07_materials.csv,20100723,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100727,Stock unit assumed,PCS
+07_materials.csv,20100727,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100730,Stock unit assumed,PCS
+07_materials.csv,20100730,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100733,Stock unit assumed,PCS
+07_materials.csv,20100735,Stock unit assumed,PCS
+07_materials.csv,20100736,Stock unit assumed,PCS
+07_materials.csv,20100737,Stock unit assumed,PCS
+07_materials.csv,20100738,Stock unit assumed,PCS
+07_materials.csv,20100738,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100740,Stock unit assumed,PCS
+07_materials.csv,20100740,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100743,Stock unit assumed,PCS
+07_materials.csv,20100744,Stock unit assumed,PCS
+07_materials.csv,20100747,Stock unit assumed,PCS
+07_materials.csv,20100749,Stock unit assumed,PCS
+07_materials.csv,20100750,Stock unit assumed,PCS
+07_materials.csv,20100751,Stock unit assumed,PCS
+07_materials.csv,20100752,Stock unit assumed,PCS
+07_materials.csv,20100753,Stock unit assumed,PCS
+07_materials.csv,20100754,Stock unit assumed,PCS
+07_materials.csv,20100756,Stock unit assumed,PCS
+07_materials.csv,20100757,Stock unit assumed,PCS
+07_materials.csv,20100757,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100758,Stock unit assumed,PCS
+07_materials.csv,20100763,Stock unit assumed,PCS
+07_materials.csv,20100766,Stock unit assumed,PCS
+07_materials.csv,20100770,Stock unit assumed,PCS
+07_materials.csv,20100770,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100771,Stock unit assumed,PCS
+07_materials.csv,20100771,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100772,Stock unit assumed,PCS
+07_materials.csv,20100780,Stock unit assumed,PCS
+07_materials.csv,20100781,Stock unit assumed,PCS
+07_materials.csv,20100783,Stock unit assumed,L/M
+07_materials.csv,20100786,Stock unit assumed,PCS
+07_materials.csv,20100786,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100787,Stock unit assumed,PCS
+07_materials.csv,20100787,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100788,Stock unit assumed,PCS
+07_materials.csv,20100788,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100790,Stock unit assumed,PCS
+07_materials.csv,20100790,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100791,Stock unit assumed,PCS
+07_materials.csv,20100791,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100792,Stock unit assumed,PCS
+07_materials.csv,20100793,Stock unit assumed,PCS
+07_materials.csv,20100795,Stock unit assumed,L/M
+07_materials.csv,20100796,Stock unit assumed,PCS
+07_materials.csv,20100796,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100798,Stock unit assumed,PCS
+07_materials.csv,20100798,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100800,Stock unit assumed,PCS
+07_materials.csv,20100800,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100803,Stock unit assumed,PCS
+07_materials.csv,20100803,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100805,Stock unit assumed,PCS
+07_materials.csv,20100806,Stock unit assumed,PCS
+07_materials.csv,20100807,Stock unit assumed,PCS
+07_materials.csv,20100807,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100808,Stock unit assumed,PCS
+07_materials.csv,20100808,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100809,Stock unit assumed,PCS
+07_materials.csv,20100810,Stock unit assumed,PCS
+07_materials.csv,20100811,Stock unit assumed,PCS
+07_materials.csv,20100814,Stock unit assumed,L/M
+07_materials.csv,20100816,Stock unit assumed,PCS
+07_materials.csv,20100817,Stock unit assumed,PCS
+07_materials.csv,20100817,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100820,Stock unit assumed,PCS
+07_materials.csv,20100824,Stock unit assumed,PCS
+07_materials.csv,20100827,Stock unit assumed,PCS
+07_materials.csv,20100828,Stock unit assumed,PCS
+07_materials.csv,20100829,Stock unit assumed,PCS
+07_materials.csv,20100831,Stock unit assumed,PCS
+07_materials.csv,20100843,Stock unit assumed,PCS
+07_materials.csv,20100843,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100844,Stock unit assumed,L/M
+07_materials.csv,20100844,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100845,Stock unit assumed,L/M
+07_materials.csv,20100845,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100846,Stock unit assumed,L/M
+07_materials.csv,20100846,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100847,Stock unit assumed,PCS
+07_materials.csv,20100847,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100848,Stock unit assumed,PCS
+07_materials.csv,20100848,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100849,Stock unit assumed,PCS
+07_materials.csv,20100849,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100850,Stock unit assumed,PCS
+07_materials.csv,20100850,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100851,Stock unit assumed,PCS
+07_materials.csv,20100851,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100852,Stock unit assumed,PCS
+07_materials.csv,20100852,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100853,Stock unit assumed,PCS
+07_materials.csv,20100853,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100854,Stock unit assumed,PCS
+07_materials.csv,20100854,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100855,Stock unit assumed,L/M
+07_materials.csv,20100855,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100856,Stock unit assumed,PCS
+07_materials.csv,20100856,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100857,Stock unit assumed,PCS
+07_materials.csv,20100857,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100858,Stock unit assumed,PCS
+07_materials.csv,20100858,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100859,Stock unit assumed,PCS
+07_materials.csv,20100859,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100860,Stock unit assumed,PCS
+07_materials.csv,20100860,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100861,Stock unit assumed,PCS
+07_materials.csv,20100861,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100862,Stock unit assumed,PCS
+07_materials.csv,20100862,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100863,Stock unit assumed,PCS
+07_materials.csv,20100863,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100864,Stock unit assumed,L/M
+07_materials.csv,20100864,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100866,Stock unit assumed,PCS
+07_materials.csv,20100869,Stock unit assumed,PCS
+07_materials.csv,20100872,Stock unit assumed,L/M
+07_materials.csv,20100872,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100873,Stock unit assumed,PCS
+07_materials.csv,20100876,Stock unit assumed,PCS
+07_materials.csv,20100876,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100885,Stock unit assumed,PCS
+07_materials.csv,20100885,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100886,Stock unit assumed,PCS
+07_materials.csv,20100887,Stock unit assumed,PCS
+07_materials.csv,20100887,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100889,Stock unit assumed,PCS
+07_materials.csv,20100889,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,20100890,Stock unit assumed,PCS
+07_materials.csv,20100891,Stock unit assumed,PCS
+07_materials.csv,20100892,Stock unit assumed,PCS
+07_materials.csv,20100892,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100893,Stock unit assumed,PCS
+07_materials.csv,20100893,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100896,Stock unit assumed,L/M
+07_materials.csv,20100896,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100897,Stock unit assumed,PCS
+07_materials.csv,20100897,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100898,Stock unit assumed,PCS
+07_materials.csv,20100898,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100902,Stock unit assumed,PCS
+07_materials.csv,20100902,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100903,Stock unit assumed,PCS
+07_materials.csv,20100903,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100911,Stock unit assumed,PCS
+07_materials.csv,20100911,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100913,Stock unit assumed,PCS
+07_materials.csv,20100913,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100914,Stock unit assumed,PCS
+07_materials.csv,20100914,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100916,Stock unit assumed,PCS
+07_materials.csv,20100917,Stock unit assumed,PCS
+07_materials.csv,20100917,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100918,Stock unit assumed,PCS
+07_materials.csv,20100919,Stock unit assumed,PCS
+07_materials.csv,20100920,Stock unit assumed,PCS
+07_materials.csv,20100921,Stock unit assumed,PCS
+07_materials.csv,20100921,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100922,Stock unit assumed,PCS
+07_materials.csv,20100927,Stock unit assumed,L/M
+07_materials.csv,20100928,Stock unit assumed,L/M
+07_materials.csv,20100928,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100929,Stock unit assumed,L/M
+07_materials.csv,20100934,Stock unit assumed,PCS
+07_materials.csv,20100934,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100935,Stock unit assumed,PCS
+07_materials.csv,20100935,Default vendor unknown; set to cash purchases,brand=local
+07_materials.csv,20100936,Stock unit assumed,PCS
+07_materials.csv,20100936,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100937,Stock unit assumed,PCS
+07_materials.csv,20100938,Stock unit assumed,PCS
+07_materials.csv,20100939,Stock unit assumed,PCS
+07_materials.csv,20100943,Stock unit assumed,PCS
+07_materials.csv,20100943,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100947,Stock unit assumed,PCS
+07_materials.csv,20100947,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100948,Stock unit assumed,PCS
+07_materials.csv,20100948,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100949,Stock unit assumed,PCS
+07_materials.csv,20100949,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100950,Stock unit assumed,PCS
+07_materials.csv,20100950,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100951,Stock unit assumed,PCS
+07_materials.csv,20100951,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100952,Stock unit assumed,PCS
+07_materials.csv,20100952,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100953,Stock unit assumed,PCS
+07_materials.csv,20100953,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100954,Stock unit assumed,PCS
+07_materials.csv,20100954,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100955,Stock unit assumed,PCS
+07_materials.csv,20100955,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100956,Stock unit assumed,PCS
+07_materials.csv,20100956,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100957,Stock unit assumed,PCS
+07_materials.csv,20100957,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100958,Stock unit assumed,PCS
+07_materials.csv,20100958,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100959,Stock unit assumed,PCS
+07_materials.csv,20100959,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100960,Stock unit assumed,PCS
+07_materials.csv,20100960,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100961,Stock unit assumed,L/M
+07_materials.csv,20100961,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100962,Stock unit assumed,L/M
+07_materials.csv,20100962,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,20100963,Stock unit assumed,L/M
+07_materials.csv,20100963,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100964,Stock unit assumed,L/M
+07_materials.csv,20100964,Default vendor unknown; set to cash purchases,brand=Reynaers
+07_materials.csv,20100966,Stock unit assumed,PCS
+07_materials.csv,20100966,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100970,Stock unit assumed,L/M
+07_materials.csv,20100974,Stock unit assumed,PCS
+07_materials.csv,20100974,Default vendor unknown; set to cash purchases,brand=SPIT
+07_materials.csv,20100975,Stock unit assumed,PCS
+07_materials.csv,20100976,Stock unit assumed,PCS
+07_materials.csv,20100977,Stock unit assumed,PCS
+07_materials.csv,20100979,Stock unit assumed,PCS
+07_materials.csv,20100981,Stock unit assumed,L/M
+07_materials.csv,20100981,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20100986,Stock unit assumed,PCS
+07_materials.csv,20100987,Stock unit assumed,PCS
+07_materials.csv,20100991,Stock unit assumed,PCS
+07_materials.csv,20100997,Stock unit assumed,L/M
+07_materials.csv,20100998,Stock unit assumed,L/M
+07_materials.csv,20100999,Stock unit assumed,L/M
+07_materials.csv,20101001,Stock unit assumed,PCS
+07_materials.csv,20101003,Stock unit assumed,PCS
+07_materials.csv,20101010,Stock unit assumed,L/M
+07_materials.csv,20101011,Stock unit assumed,L/M
+07_materials.csv,20101013,Stock unit assumed,PCS
+07_materials.csv,20101013,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20101014,Stock unit assumed,PCS
+07_materials.csv,20101015,Stock unit assumed,PCS
+07_materials.csv,20101015,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20101016,Stock unit assumed,PCS
+07_materials.csv,20101016,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20101022,Stock unit assumed,PCS
+07_materials.csv,20101022,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20101025,Stock unit assumed,PCS
+07_materials.csv,20101025,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20101027,Stock unit assumed,PCS
+07_materials.csv,20101031,Stock unit assumed,PCS
+07_materials.csv,20101038,Stock unit assumed,PCS
+07_materials.csv,20101039,Stock unit assumed,PCS
+07_materials.csv,20101041,Stock unit assumed,PCS
+07_materials.csv,20101042,Stock unit assumed,PCS
+07_materials.csv,20101043,Stock unit assumed,PCS
+07_materials.csv,20101043,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20101052,Stock unit assumed,PCS
+07_materials.csv,20101052,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20101054,Stock unit assumed,PCS
+07_materials.csv,20101054,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20101060,Stock unit assumed,PCS
+07_materials.csv,20101065,Stock unit assumed,PCS
+07_materials.csv,20101073,Stock unit assumed,PCS
+07_materials.csv,20101074,Stock unit assumed,PCS
+07_materials.csv,20101075,Stock unit assumed,L/M
+07_materials.csv,20101087,Stock unit assumed,PCS
+07_materials.csv,20101087,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20101091,Stock unit assumed,PCS
+07_materials.csv,20101091,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20101093,Stock unit assumed,PCS
+07_materials.csv,20101095,Stock unit assumed,PCS
+07_materials.csv,20101107,Stock unit assumed,PCS
+07_materials.csv,20101107,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20101113,Stock unit assumed,PCS
+07_materials.csv,20101114,Stock unit assumed,PCS
+07_materials.csv,20101115,Stock unit assumed,L/M
+07_materials.csv,20101116,Stock unit assumed,PCS
+07_materials.csv,20101118,Stock unit assumed,PCS
+07_materials.csv,20101118,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20101120,Stock unit assumed,PCS
+07_materials.csv,20101121,Stock unit assumed,PCS
+07_materials.csv,20101122,Stock unit assumed,PCS
+07_materials.csv,20101124,Stock unit assumed,L/M
+07_materials.csv,20101125,Stock unit assumed,L/M
+07_materials.csv,20101126,Stock unit assumed,L/M
+07_materials.csv,20101126,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,20101129,Stock unit assumed,PCS
+07_materials.csv,20101129,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,20101132,Stock unit assumed,PCS
+07_materials.csv,20101133,Stock unit assumed,PCS
+07_materials.csv,20101135,Stock unit assumed,PCS
+07_materials.csv,20101135,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,20101139,Stock unit assumed,PCS
+07_materials.csv,20101139,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,20101140,Stock unit assumed,PCS
+07_materials.csv,20101140,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,20101141,Stock unit assumed,PCS
+07_materials.csv,20101147,Stock unit assumed,PCS
+07_materials.csv,20101147,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,20101148,Stock unit assumed,PCS
+07_materials.csv,20101148,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,20101149,Stock unit assumed,PCS
+07_materials.csv,20101153,Stock unit assumed,PCS
+07_materials.csv,20101153,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,20101154,Stock unit assumed,PCS
+07_materials.csv,20101154,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20101155,Stock unit assumed,PCS
+07_materials.csv,20101155,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20101156,Stock unit assumed,PCS
+07_materials.csv,20101158,Stock unit assumed,PCS
+07_materials.csv,20101161,Stock unit assumed,PCS
+07_materials.csv,20101168,Stock unit assumed,PCS
+07_materials.csv,20101171,Stock unit assumed,PCS
+07_materials.csv,20101177,Stock unit assumed,PCS
+07_materials.csv,20101177,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20101188,Stock unit assumed,PCS
+07_materials.csv,20101190,Stock unit assumed,PCS
+07_materials.csv,20101190,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20101192,Stock unit assumed,PCS
+07_materials.csv,20101192,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,20101193,Stock unit assumed,PCS
+07_materials.csv,20101193,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,2010303,Stock unit assumed,PCS
+07_materials.csv,2010303,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,2010310,Stock unit assumed,PCS
+07_materials.csv,2010310,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,2010313,Stock unit assumed,PCS
+07_materials.csv,2010319,Stock unit assumed,PCS
+07_materials.csv,2010320,Stock unit assumed,PCS
+07_materials.csv,2010320,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,2010321,Stock unit assumed,L/M
+07_materials.csv,2010334,Stock unit assumed,PCS
+07_materials.csv,2010335,Stock unit assumed,PCS
+07_materials.csv,2010335,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,2010336,Stock unit assumed,PCS
+07_materials.csv,2010336,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,2010337,Stock unit assumed,PCS
+07_materials.csv,2010337,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,2010342,Stock unit assumed,L/M
+07_materials.csv,2010346,Stock unit assumed,L/M
+07_materials.csv,2010347,Stock unit assumed,PCS
+07_materials.csv,2010347,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,2010350,Stock unit assumed,PCS
+07_materials.csv,2010350,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,2010352,Stock unit assumed,PCS
+07_materials.csv,2010352,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,2010358,Stock unit assumed,PCS
+07_materials.csv,2010358,Default vendor unknown; set to cash purchases,brand=Ahram
+07_materials.csv,2010359,Stock unit assumed,PCS
+07_materials.csv,2010359,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,2010360,Stock unit assumed,PCS
+07_materials.csv,2010360,Default vendor unknown; set to cash purchases,brand=PS
+07_materials.csv,2010361,Stock unit assumed,PCS
+07_materials.csv,2010361,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,2010365,Stock unit assumed,PCS
+07_materials.csv,2010371,Stock unit assumed,PCS
+07_materials.csv,2010372,Stock unit assumed,PCS
+07_materials.csv,2010395,Stock unit assumed,L/M
+07_materials.csv,2010396,Stock unit assumed,PCS
+07_materials.csv,2010396,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,2010401,Stock unit assumed,PCS
+07_materials.csv,2010401,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,2010404,Stock unit assumed,PCS
+07_materials.csv,2010404,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,2010405,Stock unit assumed,PCS
+07_materials.csv,2010424,Stock unit assumed,PCS
+07_materials.csv,2010424,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,2010425,Stock unit assumed,PCS
+07_materials.csv,2010427,Stock unit assumed,PCS
+07_materials.csv,2010428,Stock unit assumed,PCS
+07_materials.csv,2010428,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,2010431,Stock unit assumed,PCS
+07_materials.csv,20110085,Stock unit assumed,PCS
+07_materials.csv,20110085,Default vendor unknown; set to cash purchases,brand=Hilti
+07_materials.csv,20200086,Stock unit assumed,PCS
+07_materials.csv,20200086,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,ACC-101-0142200,Stock unit assumed,PCS
+07_materials.csv,ACC-101-6214400 -Poly,Stock unit assumed,PCS
+07_materials.csv,ACC-101-6219000,Stock unit assumed,PCS
+07_materials.csv,ACC-101-64111000,Stock unit assumed,PCS
+07_materials.csv,ACC-1301-1115-9010,Stock unit assumed,PCS
+07_materials.csv,ACC-1301-1115-9010,Default vendor unknown; set to cash purchases,brand=SAVIO
+07_materials.csv,ACC-1301-1307.1-stainles steel,Stock unit assumed,PCS
+07_materials.csv,ACC-1301-1307.1-stainles steel,Default vendor unknown; set to cash purchases,brand=SAVIO
+07_materials.csv,ACC-1301-1404-Black galvanized zamak,Stock unit assumed,PCS
+07_materials.csv,ACC-1301-1404-Black galvanized zamak,Default vendor unknown; set to cash purchases,brand=SAVIO
+07_materials.csv,ACC-1301-1465-Black galvanized zamak,Stock unit assumed,PCS
+07_materials.csv,ACC-1301-1465-Black galvanized zamak,Default vendor unknown; set to cash purchases,brand=SAVIO
+07_materials.csv,ACC-1301-1481-Black galvanized zamak,Stock unit assumed,PCS
+07_materials.csv,ACC-1301-1481-Black galvanized zamak,Default vendor unknown; set to cash purchases,brand=SAVIO
+07_materials.csv,ACC-1301-870.7-9010,Stock unit assumed,PCS
+07_materials.csv,ACC-1301-870.7-9010,Default vendor unknown; set to cash purchases,brand=SAVIO
+07_materials.csv,ACC-201-7107000300,Stock unit assumed,PCS
+07_materials.csv,ACC-701-201110,Stock unit assumed,L/M
+07_materials.csv,ACC-701-312010,Stock unit assumed,PCS
+07_materials.csv,ACC-701-312010,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,ACC-701-314010,Stock unit assumed,PCS
+07_materials.csv,ACC-701-314010,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,ACC-701-522019,Stock unit assumed,PCS
+07_materials.csv,ACC-701-522019,Default vendor unknown; set to cash purchases,brand=Rausch
+07_materials.csv,ACC-801-M12X155/80-60 Sp,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0110540,Stock unit assumed,PCS
+07_materials.csv,Acc-101-013601,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0141100-40*18,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0141100-36*14,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0167200,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0177100,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0187550,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0187560,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0510F,Stock unit assumed,L/M
+07_materials.csv,Acc-101-0627000,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0627200 - 9010,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0627200 - 8040SD,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0635100,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0635220,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0637500-8040SD,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0637500-9005,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0647600,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0647605-Black,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0710F,Stock unit assumed,L/M
+07_materials.csv,Acc-101-0819250,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0832300,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0832300-8040SD,Stock unit assumed,PCS
+07_materials.csv,Acc-101-1018601,Stock unit assumed,PCS
+07_materials.csv,Acc-101-1019601,Stock unit assumed,PCS
+07_materials.csv,Acc-101-2026200,Stock unit assumed,PCS
+07_materials.csv,Acc-101-2028300,Stock unit assumed,PCS
+07_materials.csv,Acc-101-2038802,Stock unit assumed,PCS
+07_materials.csv,Acc-101-2218400,Stock unit assumed,PCS
+07_materials.csv,Acc-101-2418000,Stock unit assumed,PCS
+07_materials.csv,Acc-101-2419700,Stock unit assumed,PCS
+07_materials.csv,Acc-101-2603810,Stock unit assumed,PCS
+07_materials.csv,Acc-101-2618200,Stock unit assumed,PCS
+07_materials.csv,Acc-101-2634250,Stock unit assumed,PCS
+07_materials.csv,Acc-101-2638100,Stock unit assumed,PCS
+07_materials.csv,Acc-101-2823000,Stock unit assumed,PCS
+07_materials.csv,Acc-101-3012001-7024SD,Stock unit assumed,PCS
+07_materials.csv,Acc-101-3012001-8040SD,Stock unit assumed,PCS
+07_materials.csv,Acc-101-3027400 Black,Stock unit assumed,PCS
+07_materials.csv,Acc-101-3027400 White,Stock unit assumed,PCS
+07_materials.csv,Acc-101-3424501,Stock unit assumed,PCS
+07_materials.csv,Acc-101-3424601,Stock unit assumed,PCS
+07_materials.csv,Acc-101-4625600,Stock unit assumed,PCS
+07_materials.csv,Acc-101-4625700,Stock unit assumed,PCS
+07_materials.csv,Acc-101-4802160-Black,Stock unit assumed,PCS
+07_materials.csv,Acc-101-5032600,Stock unit assumed,PCS
+07_materials.csv,Acc-101-508800,Stock unit assumed,PCS
+07_materials.csv,Acc-101-5519100,Stock unit assumed,PCS
+07_materials.csv,Acc-101-5810300,Stock unit assumed,PCS
+07_materials.csv,Acc-101-5820700,Stock unit assumed,PCS
+07_materials.csv,Acc-101-6410840,Stock unit assumed,PCS
+07_materials.csv,Acc-101-6645290,Stock unit assumed,PCS
+07_materials.csv,Acc-101-7210140,Stock unit assumed,PCS
+07_materials.csv,Acc-101-7232300,Stock unit assumed,PCS
+07_materials.csv,Acc-101-GT 1112,Stock unit assumed,L/M
+07_materials.csv,Acc-101-GT 1148,Stock unit assumed,L/M
+07_materials.csv,Acc-101-GT 1252,Stock unit assumed,L/M
+07_materials.csv,Acc-101-GT 1287,Stock unit assumed,L/M
+07_materials.csv,Acc-101-GT 1346,Stock unit assumed,L/M
+07_materials.csv,Acc-101-RG1802,Stock unit assumed,PCS
+07_materials.csv,Acc-1101-MSK-N500-1013,Stock unit assumed,PCS
+07_materials.csv,Acc-1101-MSK-N500-1013,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-1101-MSK-N500-9010,Stock unit assumed,PCS
+07_materials.csv,Acc-1101-MSK-N500-9010,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-201-1401129000/00,Stock unit assumed,PCS
+07_materials.csv,Acc-201-1401161000/00,Stock unit assumed,PCS
+07_materials.csv,Acc-201-2301091003/02,Stock unit assumed,L/M
+07_materials.csv,Acc-201-3509730003/00,Stock unit assumed,PCS
+07_materials.csv,Acc-201-3607000202-white,Stock unit assumed,PCS
+07_materials.csv,Acc-201-3800500002,Stock unit assumed,PCS
+07_materials.csv,Acc-201-3800500027,Stock unit assumed,PCS
+07_materials.csv,Acc-201-7216110,Stock unit assumed,PCS
+07_materials.csv,Acc-201-7217200,Stock unit assumed,PCS
+07_materials.csv,Acc-201-arch corner Black,Stock unit assumed,PCS
+07_materials.csv,Acc-401-S203000,Stock unit assumed,PCS
+07_materials.csv,Acc-401-S203000,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S210055,Stock unit assumed,L/M
+07_materials.csv,Acc-401-S210055,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S210429.1620,Stock unit assumed,PCS
+07_materials.csv,Acc-401-S210429.1620,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S212410,Stock unit assumed,PCS
+07_materials.csv,Acc-401-S212410,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S212412,Stock unit assumed,PCS
+07_materials.csv,Acc-401-S212412,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S213005,Stock unit assumed,L/M
+07_materials.csv,Acc-401-S213005,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S213006,Stock unit assumed,L/M
+07_materials.csv,Acc-401-S213006,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S216007,Stock unit assumed,PCS
+07_materials.csv,Acc-401-S216007,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S260129,Stock unit assumed,PCS
+07_materials.csv,Acc-401-S260129,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S52R021,Stock unit assumed,L/M
+07_materials.csv,Acc-401-S52R021,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S52R023,Stock unit assumed,L/M
+07_materials.csv,Acc-401-S52R023,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S52R024,Stock unit assumed,L/M
+07_materials.csv,Acc-401-S52R024,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S52R025,Stock unit assumed,L/M
+07_materials.csv,Acc-401-S52R025,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S52R220,Stock unit assumed,L/M
+07_materials.csv,Acc-401-S52R220,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S52R222,Stock unit assumed,L/M
+07_materials.csv,Acc-401-S52R222,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S52R223,Stock unit assumed,L/M
+07_materials.csv,Acc-401-S52R223,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S52R226,Stock unit assumed,L/M
+07_materials.csv,Acc-401-S52R226,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S71R520,Stock unit assumed,L/M
+07_materials.csv,Acc-401-S71R520,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S71R521,Stock unit assumed,L/M
+07_materials.csv,Acc-401-S71R521,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S730524,Stock unit assumed,L/M
+07_materials.csv,Acc-401-S730524,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S778500,Stock unit assumed,PCS
+07_materials.csv,Acc-401-S778500,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S82K532,Stock unit assumed,PCS
+07_materials.csv,Acc-401-S82K532,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S83K314,Stock unit assumed,PCS
+07_materials.csv,Acc-401-S83K314,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-S92354,Stock unit assumed,PCS
+07_materials.csv,Acc-401-S92354,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SBT6033,Stock unit assumed,PCS
+07_materials.csv,Acc-401-SBT6033,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SCO0058,Stock unit assumed,PCS
+07_materials.csv,Acc-401-SCO0058,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SDF1140.4082,Stock unit assumed,PCS
+07_materials.csv,Acc-401-SDF1140.4082,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SECS014,Stock unit assumed,PCS
+07_materials.csv,Acc-401-SECS014,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SES2045,Stock unit assumed,PCS
+07_materials.csv,Acc-401-SES2045,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SES2046,Stock unit assumed,PCS
+07_materials.csv,Acc-401-SES2046,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SES3122,Stock unit assumed,PCS
+07_materials.csv,Acc-401-SES3122,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SES3141,Stock unit assumed,PCS
+07_materials.csv,Acc-401-SES3141,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,Acc-401-SEUS030,Stock unit assumed,PCS
+07_materials.csv,Acc-401-SEUS030,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SEUS119,Stock unit assumed,PCS
+07_materials.csv,Acc-401-SEUS119,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SHV4K00,Stock unit assumed,PCS
+07_materials.csv,Acc-401-SHV4K00,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SHV4K01,Stock unit assumed,PCS
+07_materials.csv,Acc-401-SHV4K01,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SRU3009,Stock unit assumed,L/M
+07_materials.csv,Acc-401-SRU3009,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SRU4005,Stock unit assumed,L/M
+07_materials.csv,Acc-401-SRU4005,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SSV2004,Stock unit assumed,PCS
+07_materials.csv,Acc-401-SSV2004,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SSV2006.4082,Stock unit assumed,PCS
+07_materials.csv,Acc-401-SSV2006.4082,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SSV2019,Stock unit assumed,PCS
+07_materials.csv,Acc-401-SSV2019,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SVS0100.1620,Stock unit assumed,PCS
+07_materials.csv,Acc-401-SVS0100.1620,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SVS1101,Stock unit assumed,PCS
+07_materials.csv,Acc-401-SVS1101,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SVS5100,Stock unit assumed,PCS
+07_materials.csv,Acc-401-SVS5100,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-401-SVS9100,Stock unit assumed,PCS
+07_materials.csv,Acc-401-SVS9100,Default vendor unknown; set to cash purchases,brand=SAPA
+07_materials.csv,Acc-501-0104,Stock unit assumed,PCS
+07_materials.csv,Acc-501-0104,Default vendor unknown; set to cash purchases,brand=PS
+07_materials.csv,Acc-501-0105,Stock unit assumed,PCS
+07_materials.csv,Acc-501-0105,Default vendor unknown; set to cash purchases,brand=PS
+07_materials.csv,Acc-501-0325,Stock unit assumed,PCS
+07_materials.csv,Acc-501-0325,Default vendor unknown; set to cash purchases,brand=PS
+07_materials.csv,Acc-801- 5.5x5 Gi,Stock unit assumed,PCS
+07_materials.csv,Acc-801- 5.5x5 Gi,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-1095Mungo,Stock unit assumed,PCS
+07_materials.csv,Acc-801-1095Mungo,Default vendor unknown; set to cash purchases,brand=Mungo
+07_materials.csv,Acc-801-10x80-Blong,Stock unit assumed,PCS
+07_materials.csv,Acc-801-10x80-Blong,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-4*42 GI,Stock unit assumed,PCS
+07_materials.csv,Acc-801-4*42 GI,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-4.2x13 SS,Stock unit assumed,PCS
+07_materials.csv,Acc-801-4.2x13 SS,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-4.8x16 -SS,Stock unit assumed,PCS
+07_materials.csv,Acc-801-4.8x16 -SS,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-4.8x19 GI,Stock unit assumed,PCS
+07_materials.csv,Acc-801-4.8x32 -GI,Stock unit assumed,PCS
+07_materials.csv,Acc-801-4.8x38 -SS,Stock unit assumed,PCS
+07_materials.csv,Acc-801-4.8x38 -SS,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,Acc-801-4.8x38 GI,Stock unit assumed,PCS
+07_materials.csv,Acc-801-4.8x38 GI,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-4.8x50 ss,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-4.8x60 SS,Stock unit assumed,PCS
+07_materials.csv,Acc-801-400.001 PA,Stock unit assumed,PCS
+07_materials.csv,Acc-801-400.001 PA,Default vendor unknown; set to cash purchases,brand=Alumeg
+07_materials.csv,Acc-801-4x19 GI,Stock unit assumed,PCS
+07_materials.csv,Acc-801-5.5x16 SS,Stock unit assumed,PCS
+07_materials.csv,Acc-801-5.5x40 SS,Stock unit assumed,PCS
+07_materials.csv,Acc-801-5.5x40 SS,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-6*40GI-SL,Stock unit assumed,PCS
+07_materials.csv,Acc-801-6*40GI-SL,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-6x40 SS,Stock unit assumed,PCS
+07_materials.csv,Acc-801-6x40 SS,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-6x75 SS,Stock unit assumed,PCS
+07_materials.csv,Acc-801-6x75 SS,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-7x92- GI,Stock unit assumed,PCS
+07_materials.csv,Acc-801-7x92- GI,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-8x40- Gi,Stock unit assumed,PCS
+07_materials.csv,Acc-801-8x40- Gi,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-A8122,Stock unit assumed,PCS
+07_materials.csv,Acc-801-A8122,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-Alpha-440-Black,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Alpha-440-Black,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-Anchor 10x120/40 Sp,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Anchor 10x120/40 Sp,Default vendor unknown; set to cash purchases,brand=SPIT
+07_materials.csv,Acc-801-Anchor 16x145/45 Sp,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Anchor 16x234 Sp,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Anchor 16x234 Sp,Default vendor unknown; set to cash purchases,brand=SPIT
+07_materials.csv,Acc-801-Anchor 8x120 Etaco,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Anchor 8x120 Etaco,Default vendor unknown; set to cash purchases,brand=Etaco
+07_materials.csv,Acc-801-Anchor M16x170/75 Sp,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Anchor M8135 fruisider,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Anchor M8135 fruisider,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-Center 10x100 ss,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Center 10x60 ss,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Center 10x60 ss,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-Center 6x100 GI,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Center 6x100 GI,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-Center 8x30 SS,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Center 8x30 SS,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-Center M 10x120-SS,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Center M 10x120-SS,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-D cylinder-30,Stock unit assumed,PCS
+07_materials.csv,Acc-801-DH-6324-Sliding Handle Black Local Open,Stock unit assumed,PCS
+07_materials.csv,Acc-801-DH-6324-Sliding Handle Black Local Open,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-Fisher 12,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Fisher 12,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-Lock-Prime -25mm,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Lock-Prime -25mm,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-M10100 fruisider,Stock unit assumed,PCS
+07_materials.csv,Acc-801-M10100 fruisider,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-M10170 fruisider,Stock unit assumed,PCS
+07_materials.csv,Acc-801-M10170 fruisider,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-Mesh AL 1500-Mf,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Mesh GI 100-B,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Mesh GI 100-B,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-Mesh GI 120-B,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Mesh GI 120-B,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-Mesh Gi 102,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Mesh Gi 102,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-Rivet 4*12 SS,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Rivet 4*12 SS,Default vendor unknown; set to cash purchases,brand=local
+07_materials.csv,Acc-801-Roller lock-Prime -25mm,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Roller lock-Prime -25mm,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-WS5*13,Stock unit assumed,L/M
+07_materials.csv,Acc-801-WS5*13,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-WS5*7,Stock unit assumed,L/M
+07_materials.csv,Acc-801-WS7*10R,Stock unit assumed,L/M
+07_materials.csv,Acc-801-center12x100-ss-A4,Stock unit assumed,PCS
+07_materials.csv,Acc-801-center12x100-ss-A4,Default vendor unknown; set to cash purchases,brand=local
+07_materials.csv,Acc-801-center12x60-ss,Stock unit assumed,PCS
+07_materials.csv,Acc-801-center12x60-ss,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,Acc-801-fisher M10x160,Stock unit assumed,PCS
+07_materials.csv,Acc-801-fisher M10x160,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-locknut M10-SS,Stock unit assumed,PCS
+07_materials.csv,Acc-801-locknut M12-SS,Stock unit assumed,PCS
+07_materials.csv,Acc-801-locknut M12-SS,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-shmise CW50700101,Stock unit assumed,PCS
+07_materials.csv,Acc-801-shmise CW50700101,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-shmise CW50700102,Stock unit assumed,PCS
+07_materials.csv,Acc-801-shmise CW50700102,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-turk-locker-20-with handle,Stock unit assumed,PCS
+07_materials.csv,Acc-801-turk-locker-20-with handle,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-ِAhram-locker-20,Stock unit assumed,PCS
+07_materials.csv,Acc-801-ِAhram-locker-20,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-901-WPMADL0012,Stock unit assumed,PCS
+07_materials.csv,Acc-901-WPMADL0012,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Center Rabbet Plug 6421000,Stock unit assumed,PCS
+07_materials.csv,acc-801-123Gt-Local,Stock unit assumed,L/M
+07_materials.csv,acc-801-123Gt-Local,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-Fisher 10*100 GI,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Fisher 10*100 GI,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-Mungo 8x120 SS,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Mungo 8x120 SS,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,Acc-801-center10x100-GI,Stock unit assumed,PCS
+07_materials.csv,Acc-801-center10x100-GI,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,Acc-801-Fisher 8,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0647605-8040SD,Stock unit assumed,PCS
+07_materials.csv,Acc-201-4743733000/00,Stock unit assumed,PCS
+07_materials.csv,Acc-201-4743734000/00,Stock unit assumed,PCS
+07_materials.csv,50100001,Stock unit assumed,PCS
+07_materials.csv,50100002,Stock unit assumed,PCS
+07_materials.csv,50100028,Stock unit assumed,PCS
+07_materials.csv,50100031,Stock unit assumed,PCS
+07_materials.csv,50100031,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,50100033,Stock unit assumed,PCS
+07_materials.csv,50100033,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,50100034,Stock unit assumed,PCS
+07_materials.csv,50100036,Stock unit assumed,PCS
+07_materials.csv,50100036,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,50100037,Stock unit assumed,PCS
+07_materials.csv,50100040,Stock unit assumed,PCS
+07_materials.csv,50100040,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,50100042,Stock unit assumed,PCS
+07_materials.csv,50100042,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,50100049,Stock unit assumed,PCS
+07_materials.csv,50100051,Stock unit assumed,PCS
+07_materials.csv,50100055,Stock unit assumed,PCS
+07_materials.csv,50100057,Stock unit assumed,PCS
+07_materials.csv,50100059,Stock unit assumed,PCS
+07_materials.csv,50100059,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,50100060,Stock unit assumed,PCS
+07_materials.csv,50100060,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,50100061,Stock unit assumed,PCS
+07_materials.csv,50100064,Stock unit assumed,PCS
+07_materials.csv,50100065,Stock unit assumed,PCS
+07_materials.csv,50100069,Stock unit assumed,PCS
+07_materials.csv,50100077,Stock unit assumed,PCS
+07_materials.csv,50100078,Stock unit assumed,PCS
+07_materials.csv,50100078,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,50100087,Stock unit assumed,PCS
+07_materials.csv,50100087,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,50100116,Stock unit assumed,PCS
+07_materials.csv,50100117,Stock unit assumed,PCS
+07_materials.csv,50100117,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,50100118,Stock unit assumed,PCS
+07_materials.csv,50100130,Stock unit assumed,PCS
+07_materials.csv,50100130,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,50100172,Stock unit assumed,PCS
+07_materials.csv,50100304,Stock unit assumed,PCS
+07_materials.csv,50100304,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,50100312,Stock unit assumed,PCS
+07_materials.csv,50100313,Stock unit assumed,PCS
+07_materials.csv,50100314,Stock unit assumed,PCS
+07_materials.csv,50100314,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,50100316,Stock unit assumed,PCS
+07_materials.csv,50100316,Default vendor unknown; set to cash purchases,brand=Total
+07_materials.csv,50100325,Stock unit assumed,PCS
+07_materials.csv,50100332,Stock unit assumed,PCS
+07_materials.csv,50100333,Stock unit assumed,PCS
+07_materials.csv,50100333,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,50100334,Stock unit assumed,PCS
+07_materials.csv,50100334,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,50100335,Stock unit assumed,PCS
+07_materials.csv,50100335,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,50100336,Stock unit assumed,PCS
+07_materials.csv,50100336,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,50100343,Stock unit assumed,PCS
+07_materials.csv,50100343,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,50100344,Stock unit assumed,PCS
+07_materials.csv,50100344,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,50100348,Stock unit assumed,PCS
+07_materials.csv,50100348,Default vendor unknown; set to cash purchases,brand=Local
+07_materials.csv,71700202040,Stock unit assumed,PCS
+07_materials.csv,71700202040,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,mm17بيبه بيد مقاس,Stock unit assumed,PCS
+07_materials.csv,mm17بيبه بيد مقاس,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,saw blade toolquaz 16,Stock unit assumed,PCS
+07_materials.csv,saw blade toolquaz 18,Stock unit assumed,PCS
+07_materials.csv,saw blade toolquaz 22,Stock unit assumed,PCS
+07_materials.csv,اسطوانه بسكوته 5 بوصة (Industry),Stock unit assumed,PCS
+07_materials.csv,بنطه ازار 3.5,Stock unit assumed,PCS
+07_materials.csv,بنطه ازار 5مم,Stock unit assumed,PCS
+07_materials.csv,بنطه حدادى 10مم,Stock unit assumed,PCS
+07_materials.csv,بنطه حدادى 14م,Stock unit assumed,PCS
+07_materials.csv,بنطه حدادى 14م,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,بنطه حدادى 15م,Stock unit assumed,PCS
+07_materials.csv,بنطه حدادى 15م,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,50100121,Stock unit assumed,PCS
+07_materials.csv,بنطه حدادى 6م,Stock unit assumed,PCS
+07_materials.csv,تيلفون بزاراير,Stock unit assumed,PCS
+07_materials.csv,تيلفون بزاراير,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,حذاء سفتى,Stock unit assumed,PCS
+07_materials.csv,حذاء سفتى,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,سقاله شامله+2شباك+مقص +برنده+لوح بلطى,Stock unit assumed,PCS
+07_materials.csv,سقاله شامله+2شباك+مقص +برنده+لوح بلطى,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,شاكوش 1كيلو,Stock unit assumed,PCS
+07_materials.csv,صاروخ كراون 5بوصه 1010وات ct13023,Stock unit assumed,PCS
+07_materials.csv,طقم الانكيه بدون يد,Stock unit assumed,PCS
+07_materials.csv,طقم الانكيه بدون يد,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,فيست مشرف برتقالى * اصفر (بالجيب),Stock unit assumed,PCS
+07_materials.csv,كرسي مكتب متحرك,Stock unit assumed,PCS
+07_materials.csv,لقم رباط سلف دريل 8 مم,Stock unit assumed,PCS
+07_materials.csv,لقم رباط سلف دريل 8 مم,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,لقمة ربط صليبة (Local),Stock unit assumed,PCS
+07_materials.csv,ماتور كالبيدا 1.5 حصان 220 V / 2021594672,Stock unit assumed,PCS
+07_materials.csv,ماتور كالبيدا 1.5 حصان 220 V / 2021594672,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,متر قياس 5,Stock unit assumed,PCS
+07_materials.csv,مسدس رش دوكو,Stock unit assumed,PCS
+07_materials.csv,مكتب,Stock unit assumed,PCS
+07_materials.csv,مكتب,Default vendor unknown; set to cash purchases,brand=False
+07_materials.csv,بكارة كبيرة,Stock unit assumed,PCS
+07_materials.csv,بكارة كبيرة,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,بكارة وسط,Stock unit assumed,PCS
+07_materials.csv,بكارة وسط,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,فدية قلم تقطيع زجاج,Stock unit assumed,PCS
+07_materials.csv,فدية قلم تقطيع زجاج,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,خوزة لون ازرق,Stock unit assumed,PCS
+07_materials.csv,خوزة لون ازرق,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,برجل خشب,Stock unit assumed,PCS
+07_materials.csv,برجل خشب,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,طقم الانكيه 9 قطع حرف L,Stock unit assumed,PCS
+07_materials.csv,طقم الانكيه 9 قطع حرف L,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,بنطة هيلتى 6 مم × 21 سم,Stock unit assumed,PCS
+07_materials.csv,بنطة هيلتى 6 مم × 21 سم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,بنطة هيلتى 14 مم × 21 سم,Stock unit assumed,PCS
+07_materials.csv,بنطة هيلتى 14 مم × 21 سم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,بنطة هيلتى 14 مم × 45 سم,Stock unit assumed,PCS
+07_materials.csv,بنطة هيلتى 14 مم × 45 سم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,بنطة هيلتى 12 مم × 16 سم,Stock unit assumed,PCS
+07_materials.csv,بنطة هيلتى 12 مم × 16 سم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,بنطة هيلتى 16 مم × 21 سم,Stock unit assumed,PCS
+07_materials.csv,بنطة هيلتى 16 مم × 21 سم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,بنطة هيلتى 16 مم × 30 سم,Stock unit assumed,PCS
+07_materials.csv,بنطة هيلتى 16 مم × 30 سم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,بنطة هيلتى 16 مم × 31 سم,Stock unit assumed,PCS
+07_materials.csv,بنطة هيلتى 16 مم × 31 سم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,بنطة هيلتى 12 مم × 35 سم,Stock unit assumed,PCS
+07_materials.csv,بنطة هيلتى 12 مم × 35 سم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,بنطة هيلتى 12 مم × 31 سم,Stock unit assumed,PCS
+07_materials.csv,بنطة هيلتى 12 مم × 31 سم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,بنطة هيلتى 18 مم × 45 سم,Stock unit assumed,PCS
+07_materials.csv,بنطة هيلتى 8 مم × 16 سم,Stock unit assumed,PCS
+07_materials.csv,بنطة هيلتى 8 مم × 16 سم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,بنطة هيلتى 10 مم × 14 سم,Stock unit assumed,PCS
+07_materials.csv,بنطة هيلتى 10 مم × 14 سم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,بنطة حدادى 12 مم,Stock unit assumed,PCS
+07_materials.csv,بنطة حدادى 4.5 مم - ايزار,Stock unit assumed,PCS
+07_materials.csv,بنطة حدادى 4.5 مم - ايزار,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,بنطة حدادى 4 مم - ايزار,Stock unit assumed,PCS
+07_materials.csv,بنطة حدادى 8 مم - ايزار,Stock unit assumed,PCS
+07_materials.csv,بنطة حدادى 8 مم - ايزار,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,لقمة تفريز كلادينج,Stock unit assumed,PCS
+07_materials.csv,لقمة تفريز كلادينج,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,مفتاح بلدى مشرشر 17,Stock unit assumed,PCS
+07_materials.csv,مفتاح بلدى مشرشر 21,Stock unit assumed,PCS
+07_materials.csv,مفتاح بلدى مشرشر 21,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,مفتاح بلدى مشرشر 19,Stock unit assumed,PCS
+07_materials.csv,مفتاح بلدى مشرشر 19,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,مفتاح بلدى مشرشر 13,Stock unit assumed,PCS
+07_materials.csv,مفتاح بلدى مشرشر 13,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,مفتاح بلدى مشرشر 10,Stock unit assumed,PCS
+07_materials.csv,مفتاح بلدى مشرشر 10,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,مفتاح بلدى مشرشر 28,Stock unit assumed,PCS
+07_materials.csv,مفتاح بلدى مشرشر 28,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,مفتاح بلدى مشرشر 14,Stock unit assumed,PCS
+07_materials.csv,مفتاح بلدى مشرشر 14,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,مفتاح بلدى 12/ 13,Stock unit assumed,PCS
+07_materials.csv,مفتاح بلدى 12/ 13,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,عجل شد سلك خشب,Stock unit assumed,PCS
+07_materials.csv,عجل شد سلك خشب,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,شاكوش خشب,Stock unit assumed,PCS
+07_materials.csv,شاكوش خشب,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,مفتاح عزم KING TONY عدد 19 قطعه NO. 2021MR,Stock unit assumed,PCS
+07_materials.csv,مفتاح عزم KING TONY عدد 19 قطعه NO. 2021MR,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,الانكيه بدون يد 10 مم,Stock unit assumed,PCS
+07_materials.csv,الانكيه بدون يد 10 مم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,50100132,Stock unit assumed,PCS
+07_materials.csv,بنطة حدادى 3.5 مم,Stock unit assumed,PCS
+07_materials.csv,عتلة حديد,Stock unit assumed,PCS
+07_materials.csv,عتلة حديد,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,ميزان قامة Bosch - GOL32D,Stock unit assumed,PCS
+07_materials.csv,ميزان قامة Bosch - GOL32D,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,ميزان قامة Topcon - GK7265,Stock unit assumed,PCS
+07_materials.csv,ميزان قامة Topcon - GK7265,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,ميزان قامة Sokkia - B40A-WS140444,Stock unit assumed,PCS
+07_materials.csv,ميزان قامة Sokkia - B40A-WS140444,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,ميزان قامة Sokkia - B40A-WS167245,Stock unit assumed,PCS
+07_materials.csv,ميزان قامة Sokkia - B40A-WS167245,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,ميزان قامة Sokkia - B40A-WS140483,Stock unit assumed,PCS
+07_materials.csv,ميزان قامة Sokkia - B40A-WS140483,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,ميزان قامة Sokkia - B40A-WS217541,Stock unit assumed,PCS
+07_materials.csv,ميزان قامة Sokkia - B40A-WS217541,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,ميزان قامة Sokkia - B40A-WS217539,Stock unit assumed,PCS
+07_materials.csv,ميزان قامة Sokkia - B40A-WS217539,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,ميزان قامة Sokkia - SDR -BASIC -ZS012033,Stock unit assumed,PCS
+07_materials.csv,ميزان قامة Sokkia - SDR -BASIC -ZS012033,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,ميزان قامة Sokkia - SDR -BASIC -1Z007085,Stock unit assumed,PCS
+07_materials.csv,ميزان قامة Sokkia - SDR -BASIC -1Z007085,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,ميزان قامة Sokkia - IM-50Series-1Z004562,Stock unit assumed,PCS
+07_materials.csv,ميزان قامة Sokkia - IM-50Series-1Z004562,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,ميزان قامة Focus,Stock unit assumed,PCS
+07_materials.csv,ميزان قامة Focus,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,حامل ميزان قامة المونيوم,Stock unit assumed,PCS
+07_materials.csv,حامل ميزان قامة المونيوم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,حامل خشب,Stock unit assumed,PCS
+07_materials.csv,حامل خشب,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,مسطره,Stock unit assumed,PCS
+07_materials.csv,مسطره,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,عدسة MinePrezm,Stock unit assumed,PCS
+07_materials.csv,عدسة MinePrezm,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,هيلتى دقاق كراون - CT 32029,Stock unit assumed,PCS
+07_materials.csv,هيلتى دقاق كراون - CT 32029,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,لقمة رباط سيلف دريل 5مم قصيرة,Stock unit assumed,PCS
+07_materials.csv,لقمة رباط سيلف دريل 5مم قصيرة,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,لقمة رباط سيلف دريل 5مم طويل,Stock unit assumed,PCS
+07_materials.csv,لقمة رباط سيلف دريل 5مم طويل,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,لقمة رباط سيلف دريل4 مم,Stock unit assumed,PCS
+07_materials.csv,لقمة رباط سيلف دريل4 مم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,لقمة رباط سيلف دريل12 مم,Stock unit assumed,PCS
+07_materials.csv,لقمة رباط سيلف دريل12 مم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,لقمة رباط سيلف دريل 6مم قصيرة,Stock unit assumed,PCS
+07_materials.csv,لقمة رباط سيلف دريل 6مم قصيرة,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,لقمة رباط سيلف دريل 17مم طويل,Stock unit assumed,PCS
+07_materials.csv,لقمة رباط سيلف دريل 17مم طويل,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,لقمة رباط طويلة 17 مم,Stock unit assumed,PCS
+07_materials.csv,لقمة مفتاح بيبة 8 مم,Stock unit assumed,PCS
+07_materials.csv,لقمة مفتاح بيبة 8 مم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,لقمة ربط HT طويلة,Stock unit assumed,PCS
+07_materials.csv,لقمة ربط HT طويلة,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,شنيور كراون 10 مم,Stock unit assumed,PCS
+07_materials.csv,هيلتى APT -850 وات,Stock unit assumed,PCS
+07_materials.csv,هيلتى APT -850 وات,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,الانكية بيد 10 مم,Stock unit assumed,PCS
+07_materials.csv,الانكية بيد 10 مم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,20100888,Stock unit assumed,PCS
+07_materials.csv,ورق تصوير A3,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,ورق تصوير A4,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,50100285,Stock unit assumed,PCS
+07_materials.csv,ماكينه تسليب,Stock unit assumed,PCS
+07_materials.csv,سلك لحام 3مم (بالكرتونة) (AS NASSAR),Stock unit assumed,PCS
+07_materials.csv,50100106,Stock unit assumed,PCS
+07_materials.csv,حجر دسك 14 بوصة,Stock unit assumed,PCS
+07_materials.csv,جوانتي محبب,Stock unit assumed,PCS
+07_materials.csv,50100090,Stock unit assumed,PCS
+07_materials.csv,بنطه هيلتى (4*) دى فديا 260*6 35سم,Stock unit assumed,PCS
+07_materials.csv,قلم هاي لايتر,Stock unit assumed,PCS
+07_materials.csv,قلم ماركر ازرق,Stock unit assumed,PCS
+07_materials.csv,شفاط ثلاثي,Stock unit assumed,PCS
+07_materials.csv,عجل عربيات المخزن,Stock unit assumed,PCS
+07_materials.csv,روزمه Paper-A3,Stock unit assumed,PCS
+07_materials.csv,طقم بلاحة سوكيت تركي,Stock unit assumed,PCS
+07_materials.csv,طقم بريزه + فيشه تركي,Stock unit assumed,PCS
+07_materials.csv,كابل كهرباء 100 متر 3طرف سويدى,Stock unit assumed,PCS
+07_materials.csv,كابل كهرباء 2 طرف 100 متر سويدى,Stock unit assumed,PCS
+07_materials.csv,بنطه صلب حدادي هواء 8مم IZAR 1013,Stock unit assumed,PCS
+07_materials.csv,مفك صليبه كبير دقاق,Stock unit assumed,PCS
+07_materials.csv,علبه 10 سن مفك صليبه اتجاهين 150جم,Stock unit assumed,PCS
+07_materials.csv,بنطه هيلتى (4*) دى فديا 260*6,Stock unit assumed,PCS
+07_materials.csv,حجر قطعيه انوكس اكستريم 22.2*125,Stock unit assumed,PCS
+07_materials.csv,قصافه جانبيه يد 2 لون 6بوصه,Stock unit assumed,PCS
+07_materials.csv,20100694,Stock unit assumed,L/M
+07_materials.csv,Acc-101-0627200,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0627300,Stock unit assumed,PCS
+07_materials.csv,cylinder Handle 361220- 8040SD,Stock unit assumed,PCS
+07_materials.csv,20100038,Stock unit assumed,PCS
+07_materials.csv,20100096,Stock unit assumed,PCS
+07_materials.csv,20100059,Stock unit assumed,L/M
+07_materials.csv,20100057,Stock unit assumed,L/M
+07_materials.csv,20100058,Stock unit assumed,L/M
+07_materials.csv,20100061,Stock unit assumed,L/M
+07_materials.csv,مقبض عدل لامع طول 120مم A7430,Stock unit assumed,PCS
+07_materials.csv,Alu-101-RG 1901,Stock unit assumed,PCS
+07_materials.csv,Acc-1101-Dow-791,Stock unit assumed,PCS
+07_materials.csv,Acc-1101-Dow-791,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,ACC-701-522117,Stock unit assumed,PCS
+07_materials.csv,ACC-701-522117,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Acc-201-2301091000,Stock unit assumed,L/M
+07_materials.csv,لفه كارتون,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Threaded-12MM,Stock unit assumed,PCS
+07_materials.csv,20100992,Stock unit assumed,PCS
+07_materials.csv,Dome Nut M12 SS - A2,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0187800,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0187100,Stock unit assumed,PCS
+07_materials.csv,ACC-101-0130190,Stock unit assumed,PCS
+07_materials.csv,Acc-101-7211100,Stock unit assumed,PCS
+07_materials.csv,20101040,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0141700,Stock unit assumed,PCS
+07_materials.csv,20101037,Stock unit assumed,PCS
+07_materials.csv,20100213,Stock unit assumed,PCS
+07_materials.csv,Acc-101-GT 1127,Stock unit assumed,L/M
+07_materials.csv,Acc-101-GT 1138,Stock unit assumed,L/M
+07_materials.csv,Acc-101-GT 1144,Stock unit assumed,L/M
+07_materials.csv,20100636,Stock unit assumed,PCS
+07_materials.csv,20101169,Stock unit assumed,PCS
+07_materials.csv,Acc-701-522203,Stock unit assumed,PCS
+07_materials.csv,Acc-701-522203,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,ACC-701-522202,Stock unit assumed,PCS
+07_materials.csv,Acc-701-522402,Stock unit assumed,PCS
+07_materials.csv,Acc-701-522402,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,20100572,Stock unit assumed,PCS
+07_materials.csv,20101000,Stock unit assumed,PCS
+07_materials.csv,20101064,Stock unit assumed,PCS
+07_materials.csv,20101067,Stock unit assumed,PCS
+07_materials.csv,20101066,Stock unit assumed,PCS
+07_materials.csv,20100709,Stock unit assumed,L/M
+07_materials.csv,50100073,Stock unit assumed,PCS
+07_materials.csv,نيو برافو,Stock unit assumed,PCS
+07_materials.csv,ميزان خيط,Stock unit assumed,PCS
+07_materials.csv,50100015,Stock unit assumed,PCS
+07_materials.csv,ايبوكسى جوتا مستيك(90) رمادى,Stock unit assumed,PCS
+07_materials.csv,50100094,Stock unit assumed,PCS
+07_materials.csv,50100324,Stock unit assumed,PCS
+07_materials.csv,50100083,Stock unit assumed,PCS
+07_materials.csv,فيشه دكر,Stock unit assumed,PCS
+07_materials.csv,فيشه نتاية,Stock unit assumed,PCS
+07_materials.csv,50100052,Stock unit assumed,PCS
+07_materials.csv,50100052,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,50100098,Stock unit assumed,PCS
+07_materials.csv,50100098,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,50100155,Stock unit assumed,PCS
+07_materials.csv,50100337,Stock unit assumed,PCS
+07_materials.csv,50100175,Stock unit assumed,PCS
+07_materials.csv,50100175,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,50100122,Stock unit assumed,PCS
+07_materials.csv,20100203,Stock unit assumed,PCS
+07_materials.csv,Acc-201-630222000,Stock unit assumed,PCS
+07_materials.csv,20100926,Stock unit assumed,PCS
+07_materials.csv,20100813,Stock unit assumed,PCS
+07_materials.csv,20100597,Stock unit assumed,PCS
+07_materials.csv,Safety shoes size-43,Stock unit assumed,PCS
+07_materials.csv,Safety shoes size-44,Stock unit assumed,PCS
+07_materials.csv,Safety shoes size-46,Stock unit assumed,PCS
+07_materials.csv,Safety shoes size-46,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,50100203,Stock unit assumed,PCS
+07_materials.csv,بلجه دكر صغير,Stock unit assumed,PCS
+07_materials.csv,بلجه نتايه صغير,Stock unit assumed,PCS
+07_materials.csv,بلجه نتايه صغير,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,50100131,Stock unit assumed,PCS
+07_materials.csv,50100135,Stock unit assumed,PCS
+07_materials.csv,50100135,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,50100124,Stock unit assumed,PCS
+07_materials.csv,50100123,Stock unit assumed,PCS
+07_materials.csv,50100126,Stock unit assumed,PCS
+07_materials.csv,50100133,Stock unit assumed,PCS
+07_materials.csv,كابل كهرباء 4 ملى,Stock unit assumed,PCS
+07_materials.csv,كابل كهرباء 4 ملى,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,50100128,Stock unit assumed,PCS
+07_materials.csv,ميني بريزم,Stock unit assumed,PCS
+07_materials.csv,ميني بريزم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,50100341,Stock unit assumed,PCS
+07_materials.csv,50100341,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,بطاريه,Stock unit assumed,PCS
+07_materials.csv,بطاريه,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,شاحن,Stock unit assumed,PCS
+07_materials.csv,شاحن,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,قلب كالون كمبيوتر,Stock unit assumed,PCS
+07_materials.csv,قلب كالون كمبيوتر,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Acc-101-GT 1110,Stock unit assumed,L/M
+07_materials.csv,50100096,Stock unit assumed,PCS
+07_materials.csv,50100111,Stock unit assumed,PCS
+07_materials.csv,50100254,Stock unit assumed,PCS
+07_materials.csv,شكارة سوفيتو,Stock unit assumed,PCS
+07_materials.csv,50100125,Stock unit assumed,PCS
+07_materials.csv,50100125,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,50100138,Stock unit assumed,PCS
+07_materials.csv,50100138,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,50100137,Stock unit assumed,PCS
+07_materials.csv,50100137,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,2010349,Stock unit assumed,PCS
+07_materials.csv,20101045,Stock unit assumed,PCS
+07_materials.csv,باكو سلك لحام 2ملى,Stock unit assumed,PCS
+07_materials.csv,سير للدسك (13*975),Stock unit assumed,PCS
+07_materials.csv,Acc-801-R.Cap 02,Stock unit assumed,PCS
+07_materials.csv,Acc-801-R.Cap 02,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,منظم هواء 8ملى زاويه 1/8,Stock unit assumed,PCS
+07_materials.csv,منظم هواء 4ملى زاويه 3/8,Stock unit assumed,PCS
+07_materials.csv,علبة سيكا زنكريتش,Stock unit assumed,PCS
+07_materials.csv,50100079,Stock unit assumed,PCS
+07_materials.csv,50100326,Stock unit assumed,PCS
+07_materials.csv,50100326,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,بويا دوكو,Stock unit assumed,PCS
+07_materials.csv,20100402,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Mesh AL 1200-Mf,Stock unit assumed,PCS
+07_materials.csv,50100189,Stock unit assumed,PCS
+07_materials.csv,وحدة أدراج,Stock unit assumed,PCS
+07_materials.csv,50100197,Stock unit assumed,PCS
+07_materials.csv,علبه اقلام ماركر ازرق و اسود,Stock unit assumed,PCS
+07_materials.csv,شاحن لاب توب,Stock unit assumed,PCS
+07_materials.csv,Safety shoes size-45,Stock unit assumed,PCS
+07_materials.csv,50100191,Stock unit assumed,PCS
+07_materials.csv,50100043,Stock unit assumed,PCS
+07_materials.csv,50100043,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,2010301,Stock unit assumed,PCS
+07_materials.csv,2010301,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,20101023,Stock unit assumed,L/M
+07_materials.csv,20101023,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,20101086,Stock unit assumed,PCS
+07_materials.csv,20101086,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Acc-801-Artelon spacer,Stock unit assumed,PCS
+07_materials.csv,جهاز مساحة,Stock unit assumed,PCS
+07_materials.csv,جهاز مساحة,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,دوسيه بلاستيك اخضر,Stock unit assumed,PCS
+07_materials.csv,دوسيه بلاستيك ازرق,Stock unit assumed,PCS
+07_materials.csv,دوسيه بلاستيك رمادي,Stock unit assumed,PCS
+07_materials.csv,دوسيه بلاستيك اسود,Stock unit assumed,PCS
+07_materials.csv,دوسيه بلاستيك احمر 2.5,Stock unit assumed,PCS
+07_materials.csv,دوسيه بلاستيك احمر 4.5,Stock unit assumed,PCS
+07_materials.csv,نوت بوك,Stock unit assumed,PCS
+07_materials.csv,فرغ سنفره دوكو,Stock unit assumed,PCS
+07_materials.csv,50100253,Stock unit assumed,PCS
+07_materials.csv,باغه,Stock unit assumed,PCS
+07_materials.csv,اقلام دوكو,Stock unit assumed,PCS
+07_materials.csv,بريمر,Stock unit assumed,PCS
+07_materials.csv,كريستال منظف,Stock unit assumed,PCS
+07_materials.csv,ماكسيل تنظيف,Stock unit assumed,PCS
+07_materials.csv,50100209,Stock unit assumed,PCS
+07_materials.csv,50100054,Stock unit assumed,PCS
+07_materials.csv,50100212,Stock unit assumed,PCS
+07_materials.csv,50100212,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,مقشة نظافة,Stock unit assumed,PCS
+07_materials.csv,مقشة نظافة,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,صنفرة زجاج,Stock unit assumed,PCS
+07_materials.csv,روزمه Paper-A4,Stock unit assumed,PCS
+07_materials.csv,صاروخ بوش الماني,Stock unit assumed,PCS
+07_materials.csv,اندميل 5 مم,Stock unit assumed,PCS
+07_materials.csv,اندميل 4 مم,Stock unit assumed,PCS
+07_materials.csv,بنطه حدادى 11م,Stock unit assumed,PCS
+07_materials.csv,20100644,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Fisher 6x80 fruisider(TSS),Stock unit assumed,PCS
+07_materials.csv,Acc-101-5088000,Stock unit assumed,PCS
+07_materials.csv,شنيور 13ملى (APT),Stock unit assumed,PCS
+07_materials.csv,ورنيش,Stock unit assumed,PCS
+07_materials.csv,فرشة دهان 2بوصه,Stock unit assumed,PCS
+07_materials.csv,M-15000 Hinged 360,Stock unit assumed,PCS
+07_materials.csv,M-15000 Hinged 360,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Acc-801-Mesh Fiber 1800,Stock unit assumed,PCS
+07_materials.csv,20100283,Stock unit assumed,L/M
+07_materials.csv,20100676,Stock unit assumed,PCS
+07_materials.csv,Acc-1101-Silicone-White,Stock unit assumed,PCS
+07_materials.csv,20101106,Stock unit assumed,PCS
+07_materials.csv,20100540,Stock unit assumed,PCS
+07_materials.csv,50100089,Stock unit assumed,PCS
+07_materials.csv,50100089,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,50100009,Stock unit assumed,PCS
+07_materials.csv,50100268,Stock unit assumed,PCS
+07_materials.csv,باكت دبوس,Stock unit assumed,PCS
+07_materials.csv,باكت شميز,Stock unit assumed,PCS
+07_materials.csv,خرامة ورق,Stock unit assumed,PCS
+07_materials.csv,قلم فسفوري,Stock unit assumed,PCS
+07_materials.csv,شيك بلف,Stock unit assumed,PCS
+07_materials.csv,نبل نيكل,Stock unit assumed,PCS
+07_materials.csv,جلبة,Stock unit assumed,PCS
+07_materials.csv,بوش 1X1.25,Stock unit assumed,PCS
+07_materials.csv,نبل,Stock unit assumed,PCS
+07_materials.csv,بكرة تيفلون,Stock unit assumed,PCS
+07_materials.csv,لفه خرطوم,Stock unit assumed,PCS
+07_materials.csv,بشبوري مياه,Stock unit assumed,PCS
+07_materials.csv,قفل سباكة,Stock unit assumed,PCS
+07_materials.csv,ماوس,Stock unit assumed,PCS
+07_materials.csv,حبارهHP,Stock unit assumed,PCS
+07_materials.csv,اوتوماتيك WF-10L,Stock unit assumed,PCS
+07_materials.csv,عداد APL10A,Stock unit assumed,PCS
+07_materials.csv,نحاسه,Stock unit assumed,PCS
+07_materials.csv,طبه CTO,Stock unit assumed,PCS
+07_materials.csv,محبس WF,Stock unit assumed,PCS
+07_materials.csv,بليه ASK,Stock unit assumed,PCS
+07_materials.csv,سكينة كهرباء,Stock unit assumed,PCS
+07_materials.csv,فلاشه كينج استون 8 جيجا,Stock unit assumed,PCS
+07_materials.csv,20100971,Stock unit assumed,PCS
+07_materials.csv,20100971,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,20100764,Stock unit assumed,PCS
+07_materials.csv,20100764,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Acc-801-Threaded-10MM,Stock unit assumed,PCS
+07_materials.csv,20100973,Stock unit assumed,L/M
+07_materials.csv,50100102,Stock unit assumed,PCS
+07_materials.csv,50100103,Stock unit assumed,PCS
+07_materials.csv,جركن تينر,Stock unit assumed,PCS
+07_materials.csv,جاوينتي محبب احمر,Stock unit assumed,PCS
+07_materials.csv,بكوليز,Stock unit assumed,PCS
+07_materials.csv,اكره ابيض DCL,Stock unit assumed,PCS
+07_materials.csv,سكاك نوبيا ابيض,Stock unit assumed,PCS
+07_materials.csv,دش,Stock unit assumed,PCS
+07_materials.csv,عصفور ابيض,Stock unit assumed,PCS
+07_materials.csv,Acc-1101-falcon-6003N-Gray,Stock unit assumed,PCS
+07_materials.csv,Acc-1101-falcon-6003N-Gray,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,بنسه لحام,Stock unit assumed,PCS
+07_materials.csv,50100058,Stock unit assumed,PCS
+07_materials.csv,تراند الماني,Stock unit assumed,PCS
+07_materials.csv,غيار الماظه,Stock unit assumed,PCS
+07_materials.csv,برجل تقطيع,Stock unit assumed,PCS
+07_materials.csv,مسمار سلف دريل 10سم,Stock unit assumed,PCS
+07_materials.csv,Acc-801-4x19-SS,Stock unit assumed,PCS
+07_materials.csv,Acc-801-4.8x25 SS,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0627200 - 7024,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0647605,Stock unit assumed,PCS
+07_materials.csv,Acc-101-3012000 - 7024,Stock unit assumed,PCS
+07_materials.csv,3612200,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0627300 - 7024,Stock unit assumed,PCS
+07_materials.csv,IZ0045771 جهاز توتال استيشن,Stock unit assumed,PCS
+07_materials.csv,IZ0045771 جهاز توتال استيشن,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,ZS012033 جهاز توتال استيشن,Stock unit assumed,PCS
+07_materials.csv,ZS012033 جهاز توتال استيشن,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,دسك حديد 7.5 حصان 14 بوصة 3 فاز,Stock unit assumed,PCS
+07_materials.csv,50100113,Stock unit assumed,PCS
+07_materials.csv,حجر قطعيه حديد 14 بوصة,Stock unit assumed,PCS
+07_materials.csv,لاب توب 5570,Stock unit assumed,PCS
+07_materials.csv,شنطة لاب توب,Stock unit assumed,PCS
+07_materials.csv,قناع لحام,Stock unit assumed,PCS
+07_materials.csv,نظارة جوجل عالية,Stock unit assumed,PCS
+07_materials.csv,حجر بطارية ريموت توتال,Stock unit assumed,PCS
+07_materials.csv,نبل 10x0.25,Stock unit assumed,PCS
+07_materials.csv,522003,Stock unit assumed,PCS
+07_materials.csv,بصمة ابيض,Stock unit assumed,PCS
+07_materials.csv,بصمة ابيض,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,مشترك كهرباء لوك 5عين,Stock unit assumed,PCS
+07_materials.csv,كوبس كهرباء 120م,Stock unit assumed,PCS
+07_materials.csv,فيوز,Stock unit assumed,PCS
+07_materials.csv,مفك تيست كهرباء,Stock unit assumed,PCS
+07_materials.csv,لمبة 120 ليد,Stock unit assumed,PCS
+07_materials.csv,بلاطة 60X60 ليد,Stock unit assumed,PCS
+07_materials.csv,باكو شريط لحام,Stock unit assumed,PCS
+07_materials.csv,صينية الماظ حوائط,Stock unit assumed,PCS
+07_materials.csv,ميزان مياه,Stock unit assumed,PCS
+07_materials.csv,متر ليزر,Stock unit assumed,PCS
+07_materials.csv,شاحن لاب توب DELL,Stock unit assumed,PCS
+07_materials.csv,شاحن لاب توب HD,Stock unit assumed,PCS
+07_materials.csv,ادبتور 5 فولت 12 امبير,Stock unit assumed,PCS
+07_materials.csv,ادبتور 12 فولت 13 امبير,Stock unit assumed,PCS
+07_materials.csv,مشترك كهرباء 4 عين تركي,Stock unit assumed,PCS
+07_materials.csv,جركن زيت,Stock unit assumed,PCS
+07_materials.csv,دفتر اذن صرف مواد خام,Stock unit assumed,PCS
+07_materials.csv,دفتر تصريح دخول,Stock unit assumed,PCS
+07_materials.csv,دفتر تصريح خروج,Stock unit assumed,PCS
+07_materials.csv,دفتر طلب أجازة,Stock unit assumed,PCS
+07_materials.csv,دفتر اذن صرف عدة,Stock unit assumed,PCS
+07_materials.csv,مجموعة مفصلة قلاب OBG6- 1013,Stock unit assumed,PCS
+07_materials.csv,جوانتي اسباني,Stock unit assumed,PCS
+07_materials.csv,متر سلك ترموا 2x2,Stock unit assumed,PCS
+07_materials.csv,متر سلك ترموا 2x2,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,لفه سلك فليكسبل 16 م,Stock unit assumed,PCS
+07_materials.csv,كابل printer USB,Stock unit assumed,PCS
+07_materials.csv,Pan Head ST-Screw 4.8x19 ( 2x10 )SS,Stock unit assumed,PCS
+07_materials.csv,Pan Head ST-Screw 4.8x19 ( 2x10 )SS,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,بلور هواء,Stock unit assumed,PCS
+07_materials.csv,بلور هواء,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,قلم تظليل,Stock unit assumed,PCS
+07_materials.csv,قلم تظليل,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,روزمة حافظة بلاستيك,Stock unit assumed,PCS
+07_materials.csv,روزمة حافظة بلاستيك,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,خرطوم مياه 3 وصلات,Stock unit assumed,PCS
+07_materials.csv,خرطوم مياه 3 وصلات,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Acc-801-Spring washer-M10 SS -A2,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Anchor M10x140/60 Sp,Stock unit assumed,PCS
+07_materials.csv,جهاز توتال استيشن IM-55IZ007085,Stock unit assumed,PCS
+07_materials.csv,جهاز توتال استيشن IM-55IZ007085,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Acc-801-4.8x70 GI,Stock unit assumed,PCS
+07_materials.csv,مسمار سنارة,Stock unit assumed,PCS
+07_materials.csv,20100470,Stock unit assumed,L/M
+07_materials.csv,CSK ST-Screw 8x120 With Fisher,Stock unit assumed,PCS
+07_materials.csv,بصمة اسود,Stock unit assumed,PCS
+07_materials.csv,بصمة اسود,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,مسمار سلف دريل 35سم,Stock unit assumed,PCS
+07_materials.csv,مسمار سلف دريل 35سم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,مسمار سلف دريل 3سم,Stock unit assumed,PCS
+07_materials.csv,مسمار سلف دريل 3سم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,لينة جناح الضلفة,Stock unit assumed,PCS
+07_materials.csv,مسمار الانكيه 5.5X25,Stock unit assumed,PCS
+07_materials.csv,Acc-801-WS7*10,Stock unit assumed,L/M
+07_materials.csv,قاعدة زراع الدبل هد شمال,Stock unit assumed,PCS
+07_materials.csv,عصفورة 8x32,Stock unit assumed,PCS
+07_materials.csv,عصفورة منشار فريزة كبير,Stock unit assumed,PCS
+07_materials.csv,رشاش تبريد منشار,Stock unit assumed,PCS
+07_materials.csv,كاوتشة البيستم,Stock unit assumed,PCS
+07_materials.csv,دواسة مكبس هواء,Stock unit assumed,PCS
+07_materials.csv,عصفورة مناجل نص اوتوماتيك,Stock unit assumed,PCS
+07_materials.csv,ممتص صدمات fr223,Stock unit assumed,PCS
+07_materials.csv,كولت فريزة,Stock unit assumed,PCS
+07_materials.csv,عصفورة 50x10,Stock unit assumed,PCS
+07_materials.csv,صامولت كوليت,Stock unit assumed,PCS
+07_materials.csv,كاب بينز,Stock unit assumed,PCS
+07_materials.csv,خرطوم هواء 4ملي,Stock unit assumed,PCS
+07_materials.csv,خرطوم هواء 8ملي,Stock unit assumed,PCS
+07_materials.csv,saw blade toolquaz 14,Stock unit assumed,PCS
+07_materials.csv,اسبراي لحام,Stock unit assumed,PCS
+07_materials.csv,علبة كمامة اسباني,Stock unit assumed,PCS
+07_materials.csv,خرطوم ميزان,Stock unit assumed,PCS
+07_materials.csv,انبوبة امير صغيرة,Stock unit assumed,PCS
+07_materials.csv,CSK ST-Screw 10x115 With Fisher,Stock unit assumed,PCS
+07_materials.csv,منشار صنية,Stock unit assumed,PCS
+07_materials.csv,منشار صنية,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,صنية منشار 14 بوصة,Stock unit assumed,PCS
+07_materials.csv,صنية منشار 14 بوصة,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,قفل الكتروني,Stock unit assumed,PCS
+07_materials.csv,قفل الكتروني,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,50100039,Stock unit assumed,PCS
+07_materials.csv,50100030,Stock unit assumed,PCS
+07_materials.csv,جوانتي قماش علي بلاستيك,Stock unit assumed,PCS
+07_materials.csv,بوجي 1/2 ديور,Stock unit assumed,PCS
+07_materials.csv,طقم ذكر قلوظ 10X1.5 APT,Stock unit assumed,PCS
+07_materials.csv,شنيور زاوية 10مم 500وات APT - DW01520,Stock unit assumed,PCS
+07_materials.csv,شنيور 2 بطارية 18فولت 10مم سرعات 36 نيوتن DW15515,Stock unit assumed,PCS
+07_materials.csv,Acc-1101-falcon-Gray-7012,Stock unit assumed,PCS
+07_materials.csv,مفصلة اكسيدية بدون زر,Stock unit assumed,PCS
+07_materials.csv,20100802,Stock unit assumed,PCS
+07_materials.csv,Acc-101-7236000,Stock unit assumed,PCS
+07_materials.csv,جهاز بصمة,Stock unit assumed,PCS
+07_materials.csv,وصلة هواء 10x1/4,Stock unit assumed,PCS
+07_materials.csv,وصلة هواء 6x1/8,Stock unit assumed,PCS
+07_materials.csv,وصلة هواء 4x1/8,Stock unit assumed,PCS
+07_materials.csv,حجر جلخ,Stock unit assumed,PCS
+07_materials.csv,فرشة دهان 1.5 بوصة,Stock unit assumed,PCS
+07_materials.csv,نظارة حدادة شفافه,Stock unit assumed,PCS
+07_materials.csv,مريلة لحام,Stock unit assumed,PCS
+07_materials.csv,بنطه حدادى 4.5,Stock unit assumed,PCS
+07_materials.csv,بنطه حدادى 4.5,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Allen head -Screw 5.5x25 SS,Stock unit assumed,PCS
+07_materials.csv,شاكوش 1/2ك (APT),Stock unit assumed,PCS
+07_materials.csv,ماتور مياه,Stock unit assumed,PCS
+07_materials.csv,ماتور مياه,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Safety shoes size-42,Stock unit assumed,PCS
+07_materials.csv,بلانشيطه,Stock unit assumed,PCS
+07_materials.csv,بوك فايل,Stock unit assumed,PCS
+07_materials.csv,وش لحام مستورد,Stock unit assumed,PCS
+07_materials.csv,اكره مالتي لوك فضي,Stock unit assumed,PCS
+07_materials.csv,سكاك الوميل فضي,Stock unit assumed,PCS
+07_materials.csv,مجموعة سكاك,Stock unit assumed,PCS
+07_materials.csv,هيلتي جديد,Stock unit assumed,PCS
+07_materials.csv,مسمار مخوش ST,Stock unit assumed,PCS
+07_materials.csv,علبة بيرسول,Stock unit assumed,PCS
+07_materials.csv,شراء 250 قلم + لوجو,Stock unit assumed,PCS
+07_materials.csv,طباعة بلوك نوت,Stock unit assumed,PCS
+07_materials.csv,طباعة كتالوج ديجيتال,Stock unit assumed,PCS
+07_materials.csv,علبة كروت شخصية,Stock unit assumed,PCS
+07_materials.csv,طباعة شنطة قماش,Stock unit assumed,PCS
+07_materials.csv,طباعة رول اب,Stock unit assumed,PCS
+07_materials.csv,Acc-801-M840 fruisider,Stock unit assumed,PCS
+07_materials.csv,20101128,Stock unit assumed,PCS
+07_materials.csv,20101127,Stock unit assumed,L/M
+07_materials.csv,ماكينه ارضي,Stock unit assumed,PCS
+07_materials.csv,مفصلة علوي الماني,Stock unit assumed,PCS
+07_materials.csv,مفصلة سفلي الماني,Stock unit assumed,PCS
+07_materials.csv,دكر كالون الماني,Stock unit assumed,PCS
+07_materials.csv,نتايه كالون الماني,Stock unit assumed,PCS
+07_materials.csv,فلانشة علوي,Stock unit assumed,PCS
+07_materials.csv,مقبض عدل,Stock unit assumed,PCS
+07_materials.csv,20101108,Stock unit assumed,PCS
+07_materials.csv,دكر ترباس تخليع,Stock unit assumed,PCS
+07_materials.csv,582060,Stock unit assumed,PCS
+07_materials.csv,مسمار سلف دريل 3.5سم,Stock unit assumed,PCS
+07_materials.csv,مسمار سلف دريل 3.5سم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,مزيتة,Stock unit assumed,PCS
+07_materials.csv,ماكينة باب,Stock unit assumed,PCS
+07_materials.csv,وصلة كوع 4م,Stock unit assumed,PCS
+07_materials.csv,سير تايلاندي,Stock unit assumed,PCS
+07_materials.csv,لفه كابل كهرباء ترمو 2*2,Stock unit assumed,PCS
+07_materials.csv,كارت بطارية,Stock unit assumed,PCS
+07_materials.csv,شنيور ماكيته APT,Stock unit assumed,PCS
+07_materials.csv,حجر ريموت ايفربدي,Stock unit assumed,PCS
+07_materials.csv,شربون325,Stock unit assumed,PCS
+07_materials.csv,كباستر,Stock unit assumed,PCS
+07_materials.csv,سلم خشب,Stock unit assumed,PCS
+07_materials.csv,كيبورد,Stock unit assumed,PCS
+07_materials.csv,ماوس لاسيلكي,Stock unit assumed,PCS
+07_materials.csv,اله حاسبة,Stock unit assumed,PCS
+07_materials.csv,جرس لاسيلكي,Stock unit assumed,PCS
+07_materials.csv,convert HD,Stock unit assumed,PCS
+07_materials.csv,مخارج USB,Stock unit assumed,PCS
+07_materials.csv,بادة ماوس,Stock unit assumed,PCS
+07_materials.csv,حجر وش لحام,Stock unit assumed,PCS
+07_materials.csv,دفتر اذون اضافة,Stock unit assumed,PCS
+07_materials.csv,دفتر طلب شراء,Stock unit assumed,PCS
+07_materials.csv,كارت صنف,Stock unit assumed,PCS
+07_materials.csv,اسطوانه منشار 22بوصه,Stock unit assumed,PCS
+07_materials.csv,اسطوانه منشار 22بوصه,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,50100144,Stock unit assumed,PCS
+07_materials.csv,50100144,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,شاشة 22 بوصة,Stock unit assumed,PCS
+07_materials.csv,شاشة 22 بوصة,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,20100028,Stock unit assumed,L/M
+07_materials.csv,ميزان مياه 60 سم,Stock unit assumed,PCS
+07_materials.csv,مفك عادة دقاق,Stock unit assumed,PCS
+07_materials.csv,لقمة سلف دريل 10ملي,Stock unit assumed,PCS
+07_materials.csv,لفة خيط,Stock unit assumed,PCS
+07_materials.csv,علبة استوك,Stock unit assumed,PCS
+07_materials.csv,سكينة معجون,Stock unit assumed,PCS
+07_materials.csv,طمبوره 38X17 A2,Stock unit assumed,PCS
+07_materials.csv,سير (13*1725),Stock unit assumed,PCS
+07_materials.csv,50100056,Stock unit assumed,PCS
+07_materials.csv,كارتونه سلك لحام2 ملى,Stock unit assumed,PCS
+07_materials.csv,زجاجه وش لحام,Stock unit assumed,PCS
+07_materials.csv,كالون باب خشب,Stock unit assumed,PCS
+07_materials.csv,Wireless Router Linksys Ac1200(EA6100),Stock unit assumed,PCS
+07_materials.csv,لفه كابل كهرباء 2*4,Stock unit assumed,PCS
+07_materials.csv,محول كهرباء ثلاثي الي ثنائي,Stock unit assumed,PCS
+07_materials.csv,Rapoo N100 USB,Stock unit assumed,PCS
+07_materials.csv,مشترك فورا 4 عين,Stock unit assumed,PCS
+07_materials.csv,1050007,Stock unit assumed,PCS
+07_materials.csv,1050005,Stock unit assumed,PCS
+07_materials.csv,1050006,Stock unit assumed,PCS
+07_materials.csv,1130232,Stock unit assumed,PCS
+07_materials.csv,1200259,Stock unit assumed,PCS
+07_materials.csv,1130088,Stock unit assumed,PCS
+07_materials.csv,1090003,Stock unit assumed,PCS
+07_materials.csv,1060048,Stock unit assumed,PCS
+07_materials.csv,1200042,Stock unit assumed,PCS
+07_materials.csv,1100261,Stock unit assumed,PCS
+07_materials.csv,1200335,Stock unit assumed,PCS
+07_materials.csv,1050277,Stock unit assumed,PCS
+07_materials.csv,1050277,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,1200391,Stock unit assumed,PCS
+07_materials.csv,1200598,Stock unit assumed,PCS
+07_materials.csv,1050067,Stock unit assumed,PCS
+07_materials.csv,1050069,Stock unit assumed,PCS
+07_materials.csv,1210865,Stock unit assumed,PCS
+07_materials.csv,1100189,Stock unit assumed,PCS
+07_materials.csv,1050225,Stock unit assumed,PCS
+07_materials.csv,1050594,Stock unit assumed,PCS
+07_materials.csv,1230039,Stock unit assumed,PCS
+07_materials.csv,50100109,Stock unit assumed,PCS
+07_materials.csv,مجموعة مفصلة قلاب OBG6- 9005,Stock unit assumed,PCS
+07_materials.csv,سلك الومنيوم 1.20,Stock unit assumed,PCS
+07_materials.csv,سلك الومنيوم 1.20,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,2010315,Stock unit assumed,PCS
+07_materials.csv,0101-66-1106-1-0000,Stock unit assumed,PCS
+07_materials.csv,20100170,Stock unit assumed,PCS
+07_materials.csv,Acc-1101-fiex,Stock unit assumed,PCS
+07_materials.csv,Acc-1101-fiex-Gray,Stock unit assumed,PCS
+07_materials.csv,طبه بلاستيك 5*5,Stock unit assumed,PCS
+07_materials.csv,661110,Stock unit assumed,PCS
+07_materials.csv,بنط هيلتي8مم صغيرة,Stock unit assumed,PCS
+07_materials.csv,بنط هيلتي8مم صغيرة,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,2100875,Stock unit assumed,PCS
+07_materials.csv,2100875,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,50100053,Stock unit assumed,PCS
+07_materials.csv,مسدس سخن (هيتر ),Stock unit assumed,PCS
+07_materials.csv,مسدس سخن (هيتر ),Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Acc-801-4x13 GI,Stock unit assumed,PCS
+07_materials.csv,CSK SD-Screw 4*30 GI,Stock unit assumed,PCS
+07_materials.csv,مفصلة سفلى المانى فضى (A211),Stock unit assumed,PCS
+07_materials.csv,مفصلة علوى المانى فضى (A210),Stock unit assumed,PCS
+07_materials.csv,فلانشه المانى بنز 14 مط (A16005),Stock unit assumed,PCS
+07_materials.csv,موديل دورما مقبض عدل لامع (A9008),Stock unit assumed,PCS
+07_materials.csv,مسمار سلف دريل 5سم GI,Stock unit assumed,PCS
+07_materials.csv,مسمار سلف دريل 7سم GI,Stock unit assumed,PCS
+07_materials.csv,مسمار سلف دريل10سم GI,Stock unit assumed,PCS
+07_materials.csv,Acc-Center 17x100 SS,Stock unit assumed,PCS
+07_materials.csv,Acc-30سم SS,Stock unit assumed,PCS
+07_materials.csv,مسمار سن بنطه 2.5سم GI,Stock unit assumed,PCS
+07_materials.csv,EX-230942000,Stock unit assumed,L/M
+07_materials.csv,EX-230995900,Stock unit assumed,L/M
+07_materials.csv,CSK ST-Screw 8x100,Stock unit assumed,PCS
+07_materials.csv,20101026,Stock unit assumed,PCS
+07_materials.csv,مقبض ماسوره اسود,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0637500-7024SD,Stock unit assumed,PCS
+07_materials.csv,قفل كبير,Stock unit assumed,PCS
+07_materials.csv,قفل صغير,Stock unit assumed,PCS
+07_materials.csv,دليل السلاح,Stock unit assumed,PCS
+07_materials.csv,هيتر فك استرتش,Stock unit assumed,PCS
+07_materials.csv,سلم معدن,Stock unit assumed,PCS
+07_materials.csv,كابل كهرباء3م*2طرف,Stock unit assumed,PCS
+07_materials.csv,دقماق عضم,Stock unit assumed,PCS
+07_materials.csv,علبه اسبراي فضي,Stock unit assumed,PCS
+07_materials.csv,مسمار سن بنطه 7سم GI,Stock unit assumed,PCS
+07_materials.csv,Acc-1101-Dow-645,Stock unit assumed,PCS
+07_materials.csv,بك 8 ملي,Stock unit assumed,PCS
+07_materials.csv,20100100,Stock unit assumed,PCS
+07_materials.csv,20100100,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,201102,Stock unit assumed,L/M
+07_materials.csv,201102,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Acc-1101-falcon-Gray-7024,Stock unit assumed,PCS
+07_materials.csv,2010298,Stock unit assumed,PCS
+07_materials.csv,645014604,Stock unit assumed,PCS
+07_materials.csv,645014604,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,50100008,Stock unit assumed,PCS
+07_materials.csv,50100008,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,هيلتي دقاق توتال,Stock unit assumed,PCS
+07_materials.csv,هيلتي دقاق توتال,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,شنيور توتال مستعمل,Stock unit assumed,PCS
+07_materials.csv,شنيور توتال مستعمل,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,23060202685,Stock unit assumed,PCS
+07_materials.csv,23060202685,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,20250301330,Stock unit assumed,PCS
+07_materials.csv,انبوبه امير الصاروخ,Stock unit assumed,PCS
+07_materials.csv,بنطة هيلتى 10 مم ×310 سم,Stock unit assumed,PCS
+07_materials.csv,بنطة هيلتى8 مم ×210 سم,Stock unit assumed,PCS
+07_materials.csv,142410,Stock unit assumed,PCS
+07_materials.csv,6214500,Stock unit assumed,PCS
+07_materials.csv,6214500,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,كاوتش ترينو,Stock unit assumed,L/M
+07_materials.csv,ماكينه قلاب مفصلي برتغالي اسود,Stock unit assumed,PCS
+07_materials.csv,سلك الومنيوم 1.50 متر,Stock unit assumed,PCS
+07_materials.csv,سلك الومنيوم 1.50 متر,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,سلك الومنيوم 1 متر,Stock unit assumed,PCS
+07_materials.csv,سلك الومنيوم 1 متر,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Acc-101-0134510,Stock unit assumed,PCS
+07_materials.csv,Acc-101-5729100,Stock unit assumed,PCS
+07_materials.csv,Hex Head Center Bolt With Nut & Washer 8x80,Stock unit assumed,PCS
+07_materials.csv,20100390,Stock unit assumed,PCS
+07_materials.csv,مسمار سن بنطه 2سم GI,Stock unit assumed,PCS
+07_materials.csv,Acc-801-Anchor 10x100 GI,Stock unit assumed,PCS
+07_materials.csv,20100004,Stock unit assumed,PCS
+07_materials.csv,20100005,Stock unit assumed,PCS
+07_materials.csv,مسمار فيشر رمادي 8*80,Stock unit assumed,PCS
+07_materials.csv,مسمار فيشر رمادي 8*120,Stock unit assumed,PCS
+07_materials.csv,شنيور ماكيته 2 بطايه +شاحن 2022030591,Stock unit assumed,PCS
+07_materials.csv,شنيور ماكيته 2 بطايه +شاحن 2022030708,Stock unit assumed,PCS
+07_materials.csv,حجر قلم اسود,Stock unit assumed,PCS
+07_materials.csv,وصله عده 10/1/4,Stock unit assumed,PCS
+07_materials.csv,Safety shoes size-41,Stock unit assumed,PCS
+07_materials.csv,lan usb9700,Stock unit assumed,PCS
+07_materials.csv,convert hd to vga,Stock unit assumed,PCS
+07_materials.csv,hub usb3 30c,Stock unit assumed,PCS
+07_materials.csv,bad mouse gaming118,Stock unit assumed,PCS
+07_materials.csv,bettary laptop,Stock unit assumed,PCS
+07_materials.csv,ic lap top,Stock unit assumed,PCS
+07_materials.csv,laptop charger asus,Stock unit assumed,PCS
+07_materials.csv,Acc-101-3027400 - 8040,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0635100 -8040,Stock unit assumed,PCS
+07_materials.csv,Acc-101-3012000 -8040,Stock unit assumed,PCS
+07_materials.csv,20101186,Stock unit assumed,L/M
+07_materials.csv,620691000,Stock unit assumed,PCS
+07_materials.csv,CW-62 Glass Gasket GT 347,Stock unit assumed,L/M
+07_materials.csv,مفصله اسود يوناني,Stock unit assumed,PCS
+07_materials.csv,مسمار الانكيه 6X25 GI,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0635100 -9005,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0627300 - 9005,Stock unit assumed,PCS
+07_materials.csv,صانيه تقطيع ايطالي 22 بوصه,Stock unit assumed,PCS
+07_materials.csv,صانيه تقطيع ايطالي 20 بوصه,Stock unit assumed,PCS
+07_materials.csv,صانيه تقطيع ايطالي 18 بوصه,Stock unit assumed,PCS
+07_materials.csv,صانيه تقطيع ايطالي 16بوصه,Stock unit assumed,PCS
+07_materials.csv,صانيه تقطيع ايطالي 14.بوصه,Stock unit assumed,PCS
+07_materials.csv,337 -ماوس لوجي تك,Stock unit assumed,PCS
+07_materials.csv,ماوس رابو- 2167,Stock unit assumed,PCS
+07_materials.csv,محول نت - 1440,Stock unit assumed,PCS
+07_materials.csv,شاحن لاب توب - 1605,Stock unit assumed,PCS
+07_materials.csv,بنطه كوبايه 50ملي,Stock unit assumed,PCS
+07_materials.csv,5036100,Stock unit assumed,PCS
+07_materials.csv,بوكوليز عادي,Stock unit assumed,PCS
+07_materials.csv,بوكوليز ديجتال,Stock unit assumed,PCS
+07_materials.csv,استيكر نوت,Stock unit assumed,PCS
+07_materials.csv,استيكر نوت,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,700lBS320KG- شفاط زجاج كهرباء,Stock unit assumed,PCS
+07_materials.csv,700lBS320KG- شفاط زجاج كهرباء,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,2022030110,Stock unit assumed,PCS
+07_materials.csv,2022030110,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,23060202696,Stock unit assumed,PCS
+07_materials.csv,23060202696,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,قلم كروكتر,Stock unit assumed,PCS
+07_materials.csv,قلم كروكتر,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,صاروخ كهرباء 101010,Stock unit assumed,PCS
+07_materials.csv,صاروخ كهرباء 101010,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,20240400385,Stock unit assumed,PCS
+07_materials.csv,20240400385,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,مفك عاده قصيره,Stock unit assumed,PCS
+07_materials.csv,مفك عاده قصيره,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,25230581957,Stock unit assumed,PCS
+07_materials.csv,25230581957,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,25180340229,Stock unit assumed,PCS
+07_materials.csv,25180340229,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,52235480106,Stock unit assumed,PCS
+07_materials.csv,52235480106,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,25124101424,Stock unit assumed,PCS
+07_materials.csv,25124101424,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,ميزان مياه 40 سم,Stock unit assumed,PCS
+07_materials.csv,25180340241,Stock unit assumed,PCS
+07_materials.csv,25180340241,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,25230580312,Stock unit assumed,PCS
+07_materials.csv,25230580312,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,25235480043,Stock unit assumed,PCS
+07_materials.csv,25235480043,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,25124101420,Stock unit assumed,PCS
+07_materials.csv,25124101420,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,تري مكتب,Stock unit assumed,PCS
+07_materials.csv,تري مكتب,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,قطر بلاستيك,Stock unit assumed,PCS
+07_materials.csv,25124101431,Stock unit assumed,PCS
+07_materials.csv,25124101431,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,25180340064,Stock unit assumed,PCS
+07_materials.csv,25180340064,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,25230580319,Stock unit assumed,PCS
+07_materials.csv,25230580319,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,25235480278,Stock unit assumed,PCS
+07_materials.csv,25235480278,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,23060204418,Stock unit assumed,PCS
+07_materials.csv,23060204418,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,2023080351,Stock unit assumed,PCS
+07_materials.csv,2023080351,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,20240400388,Stock unit assumed,PCS
+07_materials.csv,20240400388,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,20240400381,Stock unit assumed,PCS
+07_materials.csv,20240400381,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Acc-5سم GI,Stock unit assumed,PCS
+07_materials.csv,Acc-7سم GI,Stock unit assumed,PCS
+07_materials.csv,مسمار فيشر 6*60,Stock unit assumed,PCS
+07_materials.csv,Pan Head -ST-Screw 3.5 x 9.5 -3.2x13 ( 1/2x6 ) GI,Stock unit assumed,PCS
+07_materials.csv,Acc-3سم GI,Stock unit assumed,PCS
+07_materials.csv,Acc-101-0829900,Stock unit assumed,PCS
+07_materials.csv,ماكيته + شاحن + 2 بطاريه,Stock unit assumed,PCS
+07_materials.csv,صاروخ كهرباء,Stock unit assumed,PCS
+07_materials.csv,هيلتي كهرباء,Stock unit assumed,PCS
+07_materials.csv,شنيور كهرباء,Stock unit assumed,PCS
+07_materials.csv,متر قياس بلاستيك كروان 5م,Stock unit assumed,PCS
+07_materials.csv,متر قياس بلاستيك ديلو 5م,Stock unit assumed,PCS
+07_materials.csv,متر قياس بلاستيك اتجاهين 5م,Stock unit assumed,PCS
+07_materials.csv,Acc-1101-falcon-6003N-black,Stock unit assumed,PCS
+07_materials.csv,مسمار الانكيه اسود 5*30 GI,Stock unit assumed,PCS
+07_materials.csv,مسمار فيشر رمادي 8*100,Stock unit assumed,PCS
+07_materials.csv,Acc-2سم GI,Stock unit assumed,PCS
+07_materials.csv,مسمار اكمون 10*100,Stock unit assumed,PCS
+07_materials.csv,مسمار سنتر حديد 10*100 GI,Stock unit assumed,PCS
+07_materials.csv,CSK SD-Screw 8*1/2 GI,Stock unit assumed,PCS
+07_materials.csv,مسمار الانكيه 6.3X25,Stock unit assumed,PCS
+07_materials.csv,Acc-5سم SS,Stock unit assumed,PCS
+07_materials.csv,Acc-2.5سم SS,Stock unit assumed,PCS
+07_materials.csv,Acc-6سم SS,Stock unit assumed,PCS
+07_materials.csv,لفه كابل كهرباء ترمو3*2,Stock unit assumed,PCS
+07_materials.csv,لفه كابل كهرباء ترمو3*2,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,جالون ايبوكسي 131 رمادي,Stock unit assumed,PCS
+07_materials.csv,21030201409,Stock unit assumed,PCS
+07_materials.csv,21030201409,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,Acc-2.5سم GI,Stock unit assumed,PCS
+07_materials.csv,Acc-101-GT 1147,Stock unit assumed,L/M
+07_materials.csv,علبة اسبراي امير,Stock unit assumed,PCS
+07_materials.csv,عجل عربيات بفرامل,Stock unit assumed,PCS
+07_materials.csv,عجل عربيات بدون فرامل,Stock unit assumed,PCS
+07_materials.csv,لفه خيط,Stock unit assumed,PCS
+07_materials.csv,لفه خيط بلاستيك,Stock unit assumed,PCS
+07_materials.csv,ماكينه برشام,Stock unit assumed,PCS
+07_materials.csv,laser hp56a,Stock unit assumed,PCS
+07_materials.csv,adapter 12v original,Stock unit assumed,PCS
+07_materials.csv,اكس فريزه,Stock unit assumed,PCS
+07_materials.csv,laser hp85a,Stock unit assumed,PCS
+07_materials.csv,laser hp57a,Stock unit assumed,PCS
+07_materials.csv,وصله خماسي 8ملي,Stock unit assumed,PCS
+07_materials.csv,وصله كوع بالخانق,Stock unit assumed,PCS
+07_materials.csv,وصله كوع,Stock unit assumed,PCS
+07_materials.csv,قلم ماركر اسود,Stock unit assumed,PCS
+07_materials.csv,حزام سياره,Stock unit assumed,PCS
+07_materials.csv,مروحه لاب توب,Stock unit assumed,PCS
+07_materials.csv,لاب توب ic hb,Stock unit assumed,PCS
+07_materials.csv,هارد تيرا,Stock unit assumed,PCS
+07_materials.csv,شاحن لاب توب hp,Stock unit assumed,PCS
+07_materials.csv,23090431,Stock unit assumed,PCS
+07_materials.csv,23090415,Stock unit assumed,PCS
+07_materials.csv,23090417,Stock unit assumed,PCS
+07_materials.csv,1سمsdمسمار مخ طاسه gi,Stock unit assumed,PCS
+07_materials.csv,Acc-1101-falcon- 8040,Stock unit assumed,PCS
+07_materials.csv,لوح صوف صخري بدون طبقه 70سم,Stock unit assumed,PCS
+07_materials.csv,250004,Stock unit assumed,L/M
+07_materials.csv,250004,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,20100512,Stock unit assumed,PCS
+07_materials.csv,20100512,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,CSK ST-Screw 4.2x20 ss,Stock unit assumed,PCS
+07_materials.csv,CSK ST-Screw 4.2x25 ss,Stock unit assumed,PCS
+07_materials.csv,20101110,Stock unit assumed,PCS
+07_materials.csv,كونتا كنور,Stock unit assumed,PCS
+07_materials.csv,اوفر لود,Stock unit assumed,PCS
+07_materials.csv,احاد سندر,Stock unit assumed,PCS
+07_materials.csv,بريزه خارج الحيط,Stock unit assumed,PCS
+07_materials.csv,متر سلك 2*6,Stock unit assumed,PCS
+07_materials.csv,الانكيه بدون يد 1.5 مم,Stock unit assumed,PCS
+07_materials.csv,141050,Stock unit assumed,PCS
+07_materials.csv,دوسيه ايزيس حرف U,Stock unit assumed,PCS
+07_materials.csv,دوسيه ايزيس حرف U,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,2023002521,Stock unit assumed,PCS
+07_materials.csv,2023002521,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,21010500917,Stock unit assumed,PCS
+07_materials.csv,21010500917,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,23060202693,Stock unit assumed,PCS
+07_materials.csv,23060202693,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,20240900397,Stock unit assumed,PCS
+07_materials.csv,20240900397,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,232409004457,Stock unit assumed,PCS
+07_materials.csv,232409004457,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,202409004951,Stock unit assumed,PCS
+07_materials.csv,202409004951,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,35906800,Stock unit assumed,PCS
+07_materials.csv,35906800,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,22122200830,Stock unit assumed,PCS
+07_materials.csv,22122200830,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,2019112600591,Stock unit assumed,PCS
+07_materials.csv,2019112600591,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,427034391,Stock unit assumed,PCS
+07_materials.csv,مفتاح اتوماتيك,Stock unit assumed,PCS
+07_materials.csv,مفتاح اتوماتيك,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,adapter 12v .5A,Stock unit assumed,PCS
+07_materials.csv,adapter 12v .5A,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,صنيه منشار 18,Stock unit assumed,PCS
+07_materials.csv,صنيه منشار 18,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,صنيه منشار 16,Stock unit assumed,PCS
+07_materials.csv,صنيه منشار 16,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,2603,Stock unit assumed,PCS
+07_materials.csv,2603,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,25040201697,Stock unit assumed,PCS
+07_materials.csv,2406280173,Stock unit assumed,PCS
+07_materials.csv,ميزان مياه 1.00 م,Stock unit assumed,PCS
+07_materials.csv,مطرقه 2ك,Stock unit assumed,PCS
+07_materials.csv,لفه كابل كهرباء ترمو 3*1,Stock unit assumed,PCS
+07_materials.csv,عجل كاوتش الومنيوم,Stock unit assumed,PCS
+07_materials.csv,خلاعه,Stock unit assumed,PCS
+07_materials.csv,خلاعه,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,اكلاسير توادي,Stock unit assumed,PCS
+07_materials.csv,اكلاسير توادي,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,253396077,Stock unit assumed,PCS
+07_materials.csv,202505001160,Stock unit assumed,PCS
+07_materials.csv,25339690763,Stock unit assumed,PCS
+07_materials.csv,وصله عدله 1/4*8,Stock unit assumed,PCS
+07_materials.csv,محبس دفن 3/4,Stock unit assumed,PCS
+07_materials.csv,كوع بسن داخلي 3/4*1/2,Stock unit assumed,PCS
+07_materials.csv,تي بسن3/4*1/2,Stock unit assumed,PCS
+07_materials.csv,كوع لحام 3/4,Stock unit assumed,PCS
+07_materials.csv,تي لحام 3/4,Stock unit assumed,PCS
+07_materials.csv,كرنك قصير 3/4,Stock unit assumed,PCS
+07_materials.csv,كوع لحام مفتوح 3/4,Stock unit assumed,PCS
+07_materials.csv,جلبه لحام 3/4,Stock unit assumed,PCS
+07_materials.csv,طبه اختبار 1/2,Stock unit assumed,PCS
+07_materials.csv,نبل ستانلس 1/2,Stock unit assumed,PCS
+07_materials.csv,وصله 40 سم,Stock unit assumed,PCS
+07_materials.csv,تفلون دبل,Stock unit assumed,PCS
+07_materials.csv,شيكرتون تايواني,Stock unit assumed,PCS
+07_materials.csv,متر مواسير بولي,Stock unit assumed,PCS
+07_materials.csv,سلك رباط,Stock unit assumed,PCS
+07_materials.csv,سلك رباط,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,مسمار صلب,Stock unit assumed,PCS
+07_materials.csv,افيز مجوز,Stock unit assumed,PCS
+07_materials.csv,بيبه بجوان,Stock unit assumed,PCS
+07_materials.csv,كوع مفتوح,Stock unit assumed,PCS
+07_materials.csv,كوع عاده 50 بجوان,Stock unit assumed,PCS
+07_materials.csv,جلبه 50 بجوان,Stock unit assumed,PCS
+07_materials.csv,متر 50مم فيتو,Stock unit assumed,PCS
+07_materials.csv,متر مواسير75 بجوان,Stock unit assumed,PCS
+07_materials.csv,كوع مفتوح بجوان,Stock unit assumed,PCS
+07_materials.csv,جلبه 75 بجوان,Stock unit assumed,PCS
+07_materials.csv,مشترك واي 3 كيسيل,Stock unit assumed,PCS
+07_materials.csv,مجري مائي متعدده,Stock unit assumed,PCS
+07_materials.csv,بدايه ونهايه مجري متعدده,Stock unit assumed,PCS
+07_materials.csv,شحم نباتي 250 سمارت,Stock unit assumed,PCS
+07_materials.csv,محبس 2 لاكوار,Stock unit assumed,PCS
+07_materials.csv,خرطوشه سيكا اسود,Stock unit assumed,PCS
+07_materials.csv,خرطوشه سيكا اسود,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,CSK SD-Screw 3.9x19 ss,Stock unit assumed,PCS
+07_materials.csv,Pan Head ST-Screw 2x12 SS,Stock unit assumed,PCS
+07_materials.csv,CSK SD-Screw 3.9x19 GI,Stock unit assumed,PCS
+07_materials.csv,CSK SD-Screw 3.9x32 GI,Stock unit assumed,PCS
+07_materials.csv,Anchor bolt HST3 M8*115-/50 hef2-TECFI,Stock unit assumed,PCS
+07_materials.csv,Anchor bolt HST3 M8*115-/50 hef2-TECFI,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,واي 50م,Stock unit assumed,PCS
+07_materials.csv,سيفون 4 كيسيل,Stock unit assumed,PCS
+07_materials.csv,جلبه 110 بجوان,Stock unit assumed,PCS
+07_materials.csv,كوع مفتوح 110,Stock unit assumed,PCS
+07_materials.csv,مسلوب ستندور,Stock unit assumed,PCS
+07_materials.csv,جلبه لاكور,Stock unit assumed,PCS
+07_materials.csv,نبل حديد,Stock unit assumed,PCS
+07_materials.csv,متر مواسير110,Stock unit assumed,PCS
+07_materials.csv,محبس 2 لاكور,Stock unit assumed,PCS
+07_materials.csv,محبس بيه فيتو,Stock unit assumed,PCS
+07_materials.csv,تلفون دوبل,Stock unit assumed,PCS
+07_materials.csv,قاعده بلدي,Stock unit assumed,PCS
+07_materials.csv,سيفون 110 كيسيل,Stock unit assumed,PCS
+07_materials.csv,كوع 75 م,Stock unit assumed,PCS
+07_materials.csv,مسلوبه 50*75,Stock unit assumed,PCS
+07_materials.csv,علبه ماجيك,Stock unit assumed,PCS
+07_materials.csv,علبه ماجيك,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,خرطوم سوسته 16م,Stock unit assumed,PCS
+07_materials.csv,خرطوم سوسته 16م,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,لفه خرطوم مسمط 16,Stock unit assumed,PCS
+07_materials.csv,لفه خرطوم مسمط 16,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,25368800763,Stock unit assumed,PCS
+07_materials.csv,2536880079,Stock unit assumed,PCS
+07_materials.csv,25368800731,Stock unit assumed,PCS
+07_materials.csv,24443810010,Stock unit assumed,PCS
+07_materials.csv,24443810101,Stock unit assumed,PCS
+07_materials.csv,24443810003,Stock unit assumed,PCS
+07_materials.csv,24443810213,Stock unit assumed,PCS
+07_materials.csv,25362230728,Stock unit assumed,PCS
+07_materials.csv,25362230733,Stock unit assumed,PCS
+07_materials.csv,25362230718,Stock unit assumed,PCS
+07_materials.csv,25362230723,Stock unit assumed,PCS
+07_materials.csv,25362230745,Stock unit assumed,PCS
+07_materials.csv,25300190583,Stock unit assumed,PCS
+07_materials.csv,25300190584,Stock unit assumed,PCS
+07_materials.csv,25300190449,Stock unit assumed,PCS
+07_materials.csv,25300190587,Stock unit assumed,PCS
+07_materials.csv,25300190448,Stock unit assumed,PCS
+07_materials.csv,keybord,Stock unit assumed,PCS
+07_materials.csv,mouse,Stock unit assumed,PCS
+07_materials.csv,كرسي ظهر عالي ماش,Stock unit assumed,PCS
+07_materials.csv,كرسي انتظار ماش,Stock unit assumed,PCS
+07_materials.csv,ختم باسم الشركه,Stock unit assumed,PCS
+07_materials.csv,ميداليا,Stock unit assumed,PCS
+07_materials.csv,كارت ساعه,Stock unit assumed,PCS
+07_materials.csv,مكثف 35,Stock unit assumed,PCS
+07_materials.csv,اسبراي جلفنه,Stock unit assumed,PCS
+07_materials.csv,بلاجه دكر,Stock unit assumed,PCS
+07_materials.csv,بلاجه نتايه,Stock unit assumed,PCS
+07_materials.csv,قفل وسط,Stock unit assumed,PCS
+07_materials.csv,جونتي ضد القطع,Stock unit assumed,PCS
+07_materials.csv,اسطوانه مروحه,Stock unit assumed,PCS
+07_materials.csv,66206911203,Stock unit assumed,PCS
+07_materials.csv,2006832,Stock unit assumed,PCS
+07_materials.csv,كرسي مكتب,Stock unit assumed,PCS
+07_materials.csv,زاويه علام 30 سم,Stock unit assumed,PCS
+07_materials.csv,كابل كهرباء 100 متر,Stock unit assumed,PCS
+07_materials.csv,انبوبه سيليكون رمادي,Stock unit assumed,PCS
+07_materials.csv,انبوبه سيليكون رمادي,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,100589005,Stock unit assumed,PCS
+07_materials.csv,100589005,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,صنفره مروحيه,Stock unit assumed,PCS
+07_materials.csv,لون دهان مط 8040,Stock unit assumed,PCS
+07_materials.csv,لون دهان مط 8040,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,الانكيه يد 4 مم,Stock unit assumed,PCS
+07_materials.csv,الانكيه يد 4 مم,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,دوفمافة,Stock unit assumed,PCS
+07_materials.csv,دوفمافة,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,لقمة رباط صليبه,Stock unit assumed,PCS
+07_materials.csv,لقمة رباط صليبه,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,مع مجدي,Stock unit assumed,PCS
+07_materials.csv,مع مجدي,Default vendor unknown; set to cash purchases,brand=
+07_materials.csv,ملغي,Stock unit assumed,PCS
+07_materials.csv,ملغي,Default vendor unknown; set to cash purchases,brand=
+06_vendors.csv,Sherif Ali Hassan (El Sherif Aluminium & Accessories),Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Alumil Misr,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,DPG,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Delmar,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Delmar Paints,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Hydro Metal Industries,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Egypt UAE,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Arab Mechanical Engineering Company,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,ALU KING,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,ALU MISR,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Ultra Metal,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Futal,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Techno Bond,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Khan for International Trade (Alcobond),Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Roya for Aluminium Trade,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Egypt's Minerals,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Cash purchases (unnamed shop),Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,El Ameer,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Middle East Company,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Kayan Commercial Supplies,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Nashaat Fekry,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Al Nour Company,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Yassin Trading and Supplies,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,El Desouky Trading Est.,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Cairo Machinery,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,ETACO,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,ITACO,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Y Double M (YMM for Trade),Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,El Islamia Plast,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Falcon (Falcon Silent),Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Hi Fixing,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Top Fixing,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,El Hasan,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Alpha Tech,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,ACT,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Egyptian Supplies Est.,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,F-S,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Elements,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Arab Trading Company,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Synergy,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Misr Nails Company,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Al Rowan Est.,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Lab Toby,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Swedex,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Office Kit,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Al Haramain Adhesives Est.,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Rockal,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,El Fagala Supplies,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,El Sheikh Showroom,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Trust Supplies,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,United Electric,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,El Sewedy,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Egyptian Life Decor,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Hanotex Rubber,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Furniture Office Supplies,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Mega,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Calminti,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Future,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Geko,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Petco,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Al Mona Company,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Taiba Import & Trade,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Engineering Est.,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Al Baraka Est.,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Al Tawheed Trading Est.,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Al Fath Est.,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Abu Zaabal external processing,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Saint-Gobain,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Sphinx Glass,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,AGC,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,Silicon SGS,Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,"SG (glass supplier, to confirm)",Commercial register / tax card / payment terms not in Drive,optional until supplier approval
+06_vendors.csv,VAYRO,Commercial register / tax card / payment terms not in Drive,optional until supplier approval

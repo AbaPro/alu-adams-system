@@ -1,0 +1,47 @@
+CREATE TABLE IF NOT EXISTS project_budgets (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, project_id INT UNSIGNED NOT NULL, version INT UNSIGNED NOT NULL DEFAULT 1,
+ notes TEXT NULL, status VARCHAR(30) NOT NULL DEFAULT 'draft', total DECIMAL(15,2) NOT NULL DEFAULT 0,
+ approval_id BIGINT UNSIGNED NULL, approved_by INT UNSIGNED NULL, approved_at DATETIME NULL,
+ created_by INT UNSIGNED NULL, updated_by INT UNSIGNED NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP, deleted_at DATETIME NULL,
+ active_project INT UNSIGNED GENERATED ALWAYS AS (CASE WHEN deleted_at IS NULL THEN project_id ELSE NULL END) STORED,
+ UNIQUE KEY uq_budget_project (active_project),
+ CONSTRAINT fk_budget_project FOREIGN KEY (project_id) REFERENCES projects(id),
+ CONSTRAINT fk_budget_approval FOREIGN KEY (approval_id) REFERENCES approvals(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS budget_lines (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, budget_id INT UNSIGNED NOT NULL, category VARCHAR(60) NOT NULL,
+ material_id INT UNSIGNED NULL, description VARCHAR(2000) NOT NULL, qty DECIMAL(14,3) NOT NULL DEFAULT 0,
+ unit VARCHAR(30) NOT NULL, weight_kg DECIMAL(14,3) NULL, amount DECIMAL(15,2) NOT NULL DEFAULT 0, warn_pct DECIMAL(5,2) NOT NULL DEFAULT 80,
+ created_by INT UNSIGNED NULL, updated_by INT UNSIGNED NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP, deleted_at DATETIME NULL,
+ CONSTRAINT fk_bline_budget FOREIGN KEY (budget_id) REFERENCES project_budgets(id),
+ CONSTRAINT fk_bline_material FOREIGN KEY (material_id) REFERENCES materials(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS budget_extensions (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, budget_line_id INT UNSIGNED NOT NULL,
+ extra_qty DECIMAL(14,3) NOT NULL DEFAULT 0, extra_amount DECIMAL(15,2) NOT NULL DEFAULT 0,
+ old_qty DECIMAL(14,3) NOT NULL, old_amount DECIMAL(15,2) NOT NULL, reason VARCHAR(1000) NOT NULL,
+ status VARCHAR(30) NOT NULL DEFAULT 'draft', approval_id BIGINT UNSIGNED NULL,
+ created_by INT UNSIGNED NULL, updated_by INT UNSIGNED NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP, deleted_at DATETIME NULL,
+ CONSTRAINT fk_bext_line FOREIGN KEY (budget_line_id) REFERENCES budget_lines(id),
+ CONSTRAINT fk_bext_approval FOREIGN KEY (approval_id) REFERENCES approvals(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS budget_consumption (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, budget_line_id INT UNSIGNED NOT NULL,
+ source_type VARCHAR(20) NOT NULL, source_id BIGINT UNSIGNED NOT NULL, source_line VARCHAR(60) NOT NULL,
+ committed_qty DECIMAL(14,3) NOT NULL DEFAULT 0, committed_amount DECIMAL(15,2) NOT NULL DEFAULT 0,
+ actual_qty DECIMAL(14,3) NOT NULL DEFAULT 0, actual_amount DECIMAL(15,2) NOT NULL DEFAULT 0,
+ created_by INT UNSIGNED NULL, updated_by INT UNSIGNED NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP, deleted_at DATETIME NULL,
+ UNIQUE KEY uq_consumption_source (source_type, source_id, source_line),
+ CONSTRAINT fk_consumption_line FOREIGN KEY (budget_line_id) REFERENCES budget_lines(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS budget_blocks (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, budget_line_id INT UNSIGNED NOT NULL,
+ proposal_json LONGTEXT NOT NULL, proposal_hash CHAR(64) NOT NULL, resolved_at DATETIME NULL,
+ created_by INT UNSIGNED NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE KEY uq_budget_block (budget_line_id, proposal_hash),
+ CONSTRAINT fk_block_line FOREIGN KEY (budget_line_id) REFERENCES budget_lines(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

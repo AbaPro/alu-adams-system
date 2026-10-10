@@ -1,0 +1,6 @@
+<?php use App\Core\{View,Form}; ?>
+<?= View::partial('partials/page_header',['title'=>$title,'subtitle'=>t(ucfirst($record['status']))]) ?>
+<div class="panel"><div class="panel-body"><dl class="dl-grid"><?php foreach(['warehouse'=>'Warehouse','code'=>'Material code','name'=>'Material','unit'=>'Stock unit','qty'=>'Reserved quantity','mto_number'=>'MTO number','revision'=>'MTO revision','reason'=>'Allocation reason'] as $k=>$label): ?><dt><?= e(t($label)) ?></dt><dd><?= e($record[$k]??'—') ?></dd><?php endforeach; ?></dl></div></div>
+<?php if($purchaseLocked): ?><div class="panel"><div class="panel-body"><p><?= e(t('A stock-checked purchase request holds this allocation. Recheck or cancel the request before changing its reservation.')) ?></p></div></div><?php endif; ?>
+<?php if($canRelease && $record['status']==='active'): ?><form class="panel" method="post" action="<?= route('inventory.reservations.release',['id'=>$record['id']]) ?>"><?= csrf_field() ?><div class="panel-body"><?= Form::textarea('reason',t('Reason for releasing stock'),null,['required'=>true]) ?><button class="btn btn-primary"><?= e(t('Release reservation')) ?></button></div></form><?php endif; ?>
+<?= View::partial('partials/record_history',['entity'=>'stock_reservation','id'=>(int)$record['id']]) ?>

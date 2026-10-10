@@ -1,0 +1,3 @@
+<?php use App\Core\View; ?>
+<?= View::partial('partials/page_header',['title'=>$title]) ?>
+<form class="panel" method="post" action="<?= route('inventory.reservations.store') ?>"><?= csrf_field() ?><div class="panel-body"><p><?= e(t('Reserve available stock for the current approved MTO line. Repeating the same line/warehouse sets its total reserved quantity; it does not add a duplicate.')) ?></p><div class="row g-3"><?= View::partial('partials/directory_fields',['fields'=>$fields,'record'=>[]]) ?></div></div><div class="panel-foot"><button class="btn btn-primary"><?= e(t('Reserve stock')) ?></button></div></form>

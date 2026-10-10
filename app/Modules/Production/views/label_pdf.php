@@ -1,0 +1,4 @@
+<?php $qr=(new \Endroid\QrCode\Writer\PngWriter())->write(new \Endroid\QrCode\QrCode($record['unit_code'],size:240,margin:12))->getDataUri(); ?>
+<table width="100%"><tr><td width="72%"><strong><?= e(setting('company.name','ALU ADAMS')) ?></strong><br><?= e($record['project_code'].' · '.$record['project_name']) ?><br><strong><?= e($record['item_code']) ?></strong><br><?= e($record['description']) ?><br><?= e($record['width_mm'].' × '.$record['height_mm'].' mm') ?><br><?= e($record['work_order'].' · Rev '.$record['revision'].' · '.$record['discipline']) ?></td><td width="28%"><img src="<?= e($qr) ?>" width="22mm" height="22mm"></td></tr></table>
+<p style="font-size:10pt;font-weight:bold;word-wrap:break-word;"><?= e($record['unit_code']) ?></p>
+<p style="font-size:6pt;"><?= e(t('Batch').' #'.$batch['id'].' · '.t('Copy').' '.$copy.'/'.$batch['copies'].' · '.$batch['created_at']) ?></p>

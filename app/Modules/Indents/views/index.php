@@ -1,0 +1,3 @@
+<?php use App\Core\View;$actions='';if(can('technical.indents.import'))$actions.='<a class="btn btn-light" href="'.route('imports.show',['type'=>'indent_quantities']).'">'.e(t('Import draft quantities')).'</a>';if(can('technical.indents.create'))$actions.='<a class="btn btn-primary" href="'.route('indents.create').'">'.e(t('New material indent')).'</a>'; ?>
+<?= View::partial('partials/page_header',['title'=>$title,'subtitle'=>t('Material requests to factory or site. Stock moves only through approved store vouchers.'),'actions'=>$actions]) ?>
+<?= View::partial('partials/list',['list'=>'material_indents']) ?>

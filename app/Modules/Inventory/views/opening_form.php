@@ -1,0 +1,3 @@
+<?php use App\Core\{View,Form};$editing=!empty($record['id']); ?>
+<?= View::partial('partials/page_header',['title'=>$title]) ?>
+<form class="panel" method="post" action="<?= $editing?route('inventory.openings.update',['id'=>$record['id']]):route('inventory.openings.store') ?>"><?= csrf_field() ?><div class="panel-body"><div class="row g-3"><?= View::partial('partials/directory_fields',['fields'=>$fields,'record'=>$record]) ?></div><?php if($editing): ?><?= Form::textarea('reason',t('Reason for change'),null,['required'=>true]) ?><?php endif; ?></div><div class="panel-foot"><button class="btn btn-primary"><?= e(t('Save count')) ?></button></div></form>

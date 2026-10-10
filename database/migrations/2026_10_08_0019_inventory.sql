@@ -1,0 +1,41 @@
+CREATE TABLE stock_openings (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, warehouse_id INT UNSIGNED NOT NULL, date DATE NOT NULL, reference VARCHAR(190) NOT NULL,
+ notes TEXT NULL, status VARCHAR(20) NOT NULL DEFAULT 'draft', approval_id BIGINT UNSIGNED NULL, posted_at DATETIME NULL,
+ created_by INT UNSIGNED NULL, updated_by INT UNSIGNED NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP, deleted_at DATETIME NULL,
+ FOREIGN KEY (warehouse_id) REFERENCES warehouses(id), FOREIGN KEY (approval_id) REFERENCES approvals(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE stock_opening_items (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, opening_id INT UNSIGNED NOT NULL, material_id INT UNSIGNED NOT NULL,
+ qty DECIMAL(14,3) NOT NULL, unit_cost DECIMAL(15,2) NULL, notes VARCHAR(1000) NULL,
+ created_by INT UNSIGNED NULL, updated_by INT UNSIGNED NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP, deleted_at DATETIME NULL,
+ active_material INT UNSIGNED GENERATED ALWAYS AS (CASE WHEN deleted_at IS NULL THEN material_id ELSE NULL END) STORED,
+ UNIQUE (opening_id,active_material), FOREIGN KEY (opening_id) REFERENCES stock_openings(id), FOREIGN KEY (material_id) REFERENCES materials(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE stock_balances (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, material_id INT UNSIGNED NOT NULL, warehouse_id INT UNSIGNED NOT NULL,
+ on_hand DECIMAL(14,3) NOT NULL DEFAULT 0, reserved DECIMAL(14,3) NOT NULL DEFAULT 0,
+ available DECIMAL(14,3) GENERATED ALWAYS AS (on_hand-reserved) STORED, avg_cost DECIMAL(15,2) NULL,
+ opening_id INT UNSIGNED NULL, updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE (material_id,warehouse_id), FOREIGN KEY (material_id) REFERENCES materials(id), FOREIGN KEY (warehouse_id) REFERENCES warehouses(id),
+ FOREIGN KEY (opening_id) REFERENCES stock_openings(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE stock_reservations (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, material_id INT UNSIGNED NOT NULL, warehouse_id INT UNSIGNED NOT NULL,
+ project_id INT UNSIGNED NOT NULL, mto_item_id INT UNSIGNED NOT NULL, qty DECIMAL(14,3) NOT NULL DEFAULT 0,
+ status VARCHAR(20) NOT NULL DEFAULT 'active', version INT UNSIGNED NOT NULL DEFAULT 1, reason TEXT NOT NULL,
+ created_by INT UNSIGNED NULL, updated_by INT UNSIGNED NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP, deleted_at DATETIME NULL,
+ UNIQUE (mto_item_id,warehouse_id), FOREIGN KEY (mto_item_id) REFERENCES mto_items(id), FOREIGN KEY (project_id) REFERENCES projects(id),
+ FOREIGN KEY (material_id) REFERENCES materials(id), FOREIGN KEY (warehouse_id) REFERENCES warehouses(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE stock_movements (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, material_id INT UNSIGNED NOT NULL, warehouse_id INT UNSIGNED NOT NULL,
+ project_id INT UNSIGNED NULL, type VARCHAR(30) NOT NULL, qty DECIMAL(14,3) NOT NULL DEFAULT 0,
+ reserved_delta DECIMAL(14,3) NOT NULL DEFAULT 0, unit_cost DECIMAL(15,2) NULL,
+ source_type VARCHAR(30) NOT NULL, source_id INT UNSIGNED NOT NULL, source_line INT UNSIGNED NOT NULL DEFAULT 0,
+ event_no INT UNSIGNED NOT NULL DEFAULT 1, moved_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, moved_by INT UNSIGNED NULL,
+ UNIQUE (source_type,source_id,source_line,event_no),
+ FOREIGN KEY (material_id) REFERENCES materials(id), FOREIGN KEY (warehouse_id) REFERENCES warehouses(id), FOREIGN KEY (project_id) REFERENCES projects(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

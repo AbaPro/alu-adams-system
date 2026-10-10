@@ -1,0 +1,55 @@
+CREATE TABLE rfqs (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, number VARCHAR(100) NOT NULL UNIQUE,
+ pr_id INT UNSIGNED NOT NULL, project_id INT UNSIGNED NOT NULL, date DATE NOT NULL,
+ response_due_at DATE NOT NULL, currency CHAR(3) NOT NULL, notes TEXT NULL,
+ status VARCHAR(20) NOT NULL DEFAULT 'draft', sent_at DATETIME NULL,
+ selected_quote_id INT UNSIGNED NULL, selected_by INT UNSIGNED NULL, selected_at DATETIME NULL,
+ selection_reason TEXT NULL, closed_at DATETIME NULL,
+ created_by INT UNSIGNED NULL, updated_by INT UNSIGNED NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP, deleted_at DATETIME NULL,
+ active_pr INT UNSIGNED GENERATED ALWAYS AS (CASE WHEN deleted_at IS NULL AND status IN ('draft','open','selected') THEN pr_id ELSE NULL END) STORED,
+ UNIQUE(active_pr), FOREIGN KEY(pr_id) REFERENCES purchase_requests(id), FOREIGN KEY(project_id) REFERENCES projects(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE rfq_items (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, rfq_id INT UNSIGNED NOT NULL,
+ pr_item_id INT UNSIGNED NOT NULL, material_id INT UNSIGNED NOT NULL, line_no INT UNSIGNED NOT NULL,
+ description VARCHAR(2000) NOT NULL, unit VARCHAR(30) NOT NULL, qty DECIMAL(14,3) NOT NULL,
+ required_date DATE NOT NULL, created_by INT UNSIGNED NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE(rfq_id,pr_item_id), FOREIGN KEY(rfq_id) REFERENCES rfqs(id),
+ FOREIGN KEY(pr_item_id) REFERENCES purchase_request_items(id), FOREIGN KEY(material_id) REFERENCES materials(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE rfq_vendors (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, rfq_id INT UNSIGNED NOT NULL, vendor_id INT UNSIGNED NOT NULL,
+ sent_at DATETIME NULL, responded_at DATETIME NULL, declined_at DATETIME NULL, decline_reason TEXT NULL,
+ created_by INT UNSIGNED NULL, updated_by INT UNSIGNED NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP, deleted_at DATETIME NULL,
+ active_vendor INT UNSIGNED GENERATED ALWAYS AS (CASE WHEN deleted_at IS NULL THEN vendor_id ELSE NULL END) STORED,
+ UNIQUE(rfq_id,active_vendor), FOREIGN KEY(rfq_id) REFERENCES rfqs(id), FOREIGN KEY(vendor_id) REFERENCES vendors(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE vendor_quotations (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, rfq_id INT UNSIGNED NOT NULL,
+ invitation_id INT UNSIGNED NOT NULL, vendor_id INT UNSIGNED NOT NULL,
+ number VARCHAR(100) NOT NULL, revision INT UNSIGNED NOT NULL DEFAULT 0, is_current TINYINT NOT NULL DEFAULT 1,
+ date DATE NOT NULL, valid_until DATE NOT NULL, delivery_days INT UNSIGNED NOT NULL,
+ payment_terms VARCHAR(2000) NULL, notes TEXT NULL,
+ discount DECIMAL(15,2) NOT NULL DEFAULT 0, vat_rate DECIMAL(5,2) NOT NULL DEFAULT 0,
+ subtotal DECIMAL(15,2) NOT NULL DEFAULT 0, vat_amount DECIMAL(15,2) NOT NULL DEFAULT 0, total DECIMAL(15,2) NOT NULL DEFAULT 0,
+ status VARCHAR(20) NOT NULL DEFAULT 'draft', received_at DATETIME NULL, response_requested_at DATETIME NULL,
+ late_approval_id BIGINT UNSIGNED NULL, received_by INT UNSIGNED NULL,
+ supersedes_id INT UNSIGNED NULL, created_by INT UNSIGNED NULL, updated_by INT UNSIGNED NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP, deleted_at DATETIME NULL,
+ current_invitation INT UNSIGNED GENERATED ALWAYS AS (CASE WHEN deleted_at IS NULL AND is_current=1 THEN invitation_id ELSE NULL END) STORED,
+ UNIQUE(current_invitation), UNIQUE(invitation_id,revision), FOREIGN KEY(rfq_id) REFERENCES rfqs(id),
+ FOREIGN KEY(invitation_id) REFERENCES rfq_vendors(id), FOREIGN KEY(vendor_id) REFERENCES vendors(id),
+ FOREIGN KEY(late_approval_id) REFERENCES approvals(id), FOREIGN KEY(supersedes_id) REFERENCES vendor_quotations(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+ALTER TABLE rfqs ADD FOREIGN KEY(selected_quote_id) REFERENCES vendor_quotations(id);
+CREATE TABLE vendor_quotation_items (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, vq_id INT UNSIGNED NOT NULL, rfq_item_id INT UNSIGNED NOT NULL,
+ qty DECIMAL(14,3) NOT NULL, unit_price DECIMAL(15,2) NOT NULL, total DECIMAL(15,2) NOT NULL, notes VARCHAR(2000) NULL,
+ created_by INT UNSIGNED NULL, updated_by INT UNSIGNED NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP, deleted_at DATETIME NULL,
+ active_line INT UNSIGNED GENERATED ALWAYS AS (CASE WHEN deleted_at IS NULL THEN rfq_item_id ELSE NULL END) STORED,
+ UNIQUE(vq_id,active_line), FOREIGN KEY(vq_id) REFERENCES vendor_quotations(id), FOREIGN KEY(rfq_item_id) REFERENCES rfq_items(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

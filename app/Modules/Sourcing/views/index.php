@@ -1,0 +1,3 @@
+<?php use App\Core\View;use App\Modules\Sourcing\RfqRepository as R;$actions='';if(can('purchases.po.view'))$actions.='<a class="btn btn-light" href="'.route('purchase_orders.index').'">'.e(t('Purchase orders')).'</a>';if(can(R::PREFIX.'create'))$actions.='<a class="btn btn-primary" href="'.route('rfqs.create').'">'.e(t('New RFQ')).'</a>';if(can(R::PREFIX.'import') && can(R::PREFIX.'view_prices'))$actions.='<a class="btn btn-light" href="'.route('imports.show',['type'=>'supplier_quote_lines']).'">'.e(t('Import draft offer lines')).'</a>'; ?>
+<?= View::partial('partials/page_header',['title'=>$title,'subtitle'=>t('Invite approved suppliers, record offers and compare purchasing options.'),'actions'=>$actions]) ?>
+<?= View::partial('partials/list',['list'=>'rfqs']) ?>

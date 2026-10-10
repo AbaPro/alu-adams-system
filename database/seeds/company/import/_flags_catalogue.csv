@@ -1,0 +1,86 @@
+file,record,issue,detail
+07c_materials_glass.csv,GLASS-001,Generated code for a glass price-list line,SINGLE STRUCTURE
+07c_materials_glass.csv,GLASS-002,Generated code for a glass price-list line,LAMINATION (8MM CLEAR TEMPERED+1.52 PVB+8MM CLEAR TEMPERED
+07c_materials_glass.csv,GLASS-003,Generated code for a glass price-list line,GEORGIAN BAR WHITE 2 CM
+07c_materials_glass.csv,GLASS-004,Generated code for a glass price-list line,GEORGIAN BAR
+07c_materials_glass.csv,GLASS-005,Generated code for a glass price-list line,9MM NORMAL DOUBLE
+07c_materials_glass.csv,GLASS-006,Generated code for a glass price-list line,8MM PLANILUX CLEAR TEMPERED+SANDBLASTED PLAIN
+07c_materials_glass.csv,GLASS-007,Generated code for a glass price-list line,8MM PLANILUX CLEAR TEMP.
+07c_materials_glass.csv,GLASS-008,Generated code for a glass price-list line,8MM PLANILUX CLEAR BLACK PAINT+TEMPERED
+07c_materials_glass.csv,GLASS-009,Generated code for a glass price-list line,8MM PLANILUX CLEAR ANNEALED
+07c_materials_glass.csv,GLASS-010,Generated code for a glass price-list line,8MM PLANILUX CLEAR 0.
+07c_materials_glass.csv,GLASS-011,Generated code for a glass price-list line,6MM TRULITE CLEAR TEMPERED
+07c_materials_glass.csv,GLASS-012,Generated code for a glass price-list line,6MM TRULITE CLEAR ANNEALED
+07c_materials_glass.csv,GLASS-013,Generated code for a glass price-list line,6MM SOLARLITE EURO GRAY TEMPERED+#2
+07c_materials_glass.csv,GLASS-014,Generated code for a glass price-list line,6MM SOLARLITE EURO GRAY 0
+07c_materials_glass.csv,GLASS-015,Generated code for a glass price-list line,6MM SOLARLITE CLEAR ANNEALED+2#
+07c_materials_glass.csv,GLASS-016,Generated code for a glass price-list line,6MM PLANILUX CLEAR TEMP.
+07c_materials_glass.csv,GLASS-017,Generated code for a glass price-list line,6MM PLANILUX CLEAR S.BLAST+TEMP
+07c_materials_glass.csv,GLASS-018,Generated code for a glass price-list line,6MM PLANILUX CLEAR S.BLAST
+07c_materials_glass.csv,GLASS-019,Generated code for a glass price-list line,6MM PLANILUX CLEAR PAINT BLACK +TEMP
+07c_materials_glass.csv,GLASS-020,Generated code for a glass price-list line,6MM PLANILUX CLEAR ANNEALED+SANDBLASRED PLAIN
+07c_materials_glass.csv,GLASS-021,Generated code for a glass price-list line,6MM PLANILUX CLEAR 0
+07c_materials_glass.csv,GLASS-022,Generated code for a glass price-list line,6MM PARSOL GRAY TEMPERED
+07c_materials_glass.csv,GLASS-023,Generated code for a glass price-list line,6MM PARSOL BLUE TEMP.
+07c_materials_glass.csv,GLASS-024,Generated code for a glass price-list line,6MM NORMAL DOUBLE
+07c_materials_glass.csv,GLASS-025,Generated code for a glass price-list line,6MM I PLUS SOLID CLEAR TEMPERED+#3
+07c_materials_glass.csv,GLASS-026,Generated code for a glass price-list line,6MM CLEAR TEMPERED
+07c_materials_glass.csv,GLASS-027,Generated code for a glass price-list line,5MM REFLECTASOL BLUE TEMPERED
+07c_materials_glass.csv,GLASS-028,Generated code for a glass price-list line,22MM STRUCTURE DOUBLE TOP HUNG
+07c_materials_glass.csv,GLASS-029,Generated code for a glass price-list line,22 MM STRUCTURE DOUBLE OVERLAP (WITH VEC FROM OUR SAID)
+07c_materials_glass.csv,GLASS-030,Generated code for a glass price-list line,22 MM STRUCTURE DOUBLE OVERLAP
+07c_materials_glass.csv,GLASS-031,Generated code for a glass price-list line,22 MM STRUCTURE DOUBLE
+07c_materials_glass.csv,GLASS-032,Generated code for a glass price-list line,20MM STRUCTURE DOUBLE
+07c_materials_glass.csv,GLASS-033,Generated code for a glass price-list line,18MM NORMAL DOUBLE OVERLAP
+07c_materials_glass.csv,GLASS-034,Generated code for a glass price-list line,16MM STRUCTURE DOUBLE TOP HUNG
+07c_materials_glass.csv,GLASS-035,Generated code for a glass price-list line,16MM STRUCTURE DOUBLE
+07c_materials_glass.csv,GLASS-036,Generated code for a glass price-list line,16MM NORMAL DOUBLE
+07c_materials_glass.csv,GLASS-037,Generated code for a glass price-list line,12MM STRUCTURE DOUBLE TOP HUNG
+07c_materials_glass.csv,GLASS-038,Generated code for a glass price-list line,10MM PLANILUX CLEAR TEMPERED+SANDBLASTED PLAIN
+07c_materials_glass.csv,GLASS-039,Generated code for a glass price-list line,10MM PLANILUX CLEAR TEMPERED
+11_product_bom.csv,JUNE-W10,Cutting-list accessory not matched to a material,RG 1902 .TRAC COVER
+11_product_bom.csv,JUNE-W10,Cutting-list accessory not matched to a material,فورش 10X7 عادي WEATHER STRIP10X7
+11_product_bom.csv,JUNE-W10,Cutting-list accessory not matched to a material,فورش 5X10 عادي WEATHER STRIP 5X10
+11_product_bom.csv,JUNE-W12,Cutting-list accessory not matched to a material,RG 1902 .TRAC COVER
+11_product_bom.csv,JUNE-W12,Cutting-list accessory not matched to a material,فورش 10X7 عادي WEATHER STRIP10X7
+11_product_bom.csv,JUNE-W12,Cutting-list accessory not matched to a material,فورش 5X10 عادي WEATHER STRIP 5X10
+11_product_bom.csv,JUNE-W02,Cutting-list accessory not matched to a material,RG 1902 .TRAC COVER
+11_product_bom.csv,JUNE-W02,Cutting-list accessory not matched to a material,فورش 10X7 عادي WEATHER STRIP10X7
+11_product_bom.csv,JUNE-W02,Cutting-list accessory not matched to a material,فورش 5X10 عادي WEATHER STRIP 5X10
+11_product_bom.csv,JUNE-W03,Cutting-list accessory not matched to a material,RG 1902 .TRAC COVER
+11_product_bom.csv,JUNE-W03,Cutting-list accessory not matched to a material,فورش 10X7 عادي WEATHER STRIP10X7
+11_product_bom.csv,JUNE-W03,Cutting-list accessory not matched to a material,فورش 5X10 عادي WEATHER STRIP 5X10
+11_product_bom.csv,JUNE-W04,Cutting-list accessory not matched to a material,RG 1902 .TRAC COVER
+11_product_bom.csv,JUNE-W04,Cutting-list accessory not matched to a material,فورش 10X7 عادي WEATHER STRIP10X7
+11_product_bom.csv,JUNE-W04,Cutting-list accessory not matched to a material,فورش 5X10 عادي WEATHER STRIP 5X10
+11_product_bom.csv,JUNE-W06,Cutting-list accessory not matched to a material,RG 1902 .TRAC COVER
+11_product_bom.csv,JUNE-W06,Cutting-list accessory not matched to a material,فورش 10X7 عادي WEATHER STRIP10X7
+11_product_bom.csv,JUNE-W06,Cutting-list accessory not matched to a material,فورش 5X10 عادي WEATHER STRIP 5X10
+11_product_bom.csv,JUNE-W08,Cutting-list accessory not matched to a material,RG 1902 .TRAC COVER
+11_product_bom.csv,JUNE-W08,Cutting-list accessory not matched to a material,فورش 10X7 عادي WEATHER STRIP10X7
+11_product_bom.csv,JUNE-W08,Cutting-list accessory not matched to a material,فورش 5X10 عادي WEATHER STRIP 5X10
+11_product_bom.csv,JUNE-W11,Cutting-list accessory not matched to a material,CO 1582 (0186100) ALIGNMENT ANGLE
+11_product_bom.csv,MOB-TH-01,Cutting-list accessory not matched to a material,ACC-201- 415529000 Corner Transmision
+11_product_bom.csv,MOB-TH-01A,Cutting-list accessory not matched to a material,ACC-201- 415529000 Corner Transmision
+14_project_items.csv,P1-Ang-1,Output without usable size/quantity skipped,1144×0 ×219
+14_project_items.csv,ST-Sleve,Output without usable size/quantity skipped,0×1000 ×15
+14_project_items.csv,ST-BOX*,Output without usable size/quantity skipped,45×0 ×2
+14_project_items.csv,ST-BOX 2,Output without usable size/quantity skipped,1546×0 ×2
+14_project_items.csv,ST-BOX- angle,Output without usable size/quantity skipped,40×0 ×26
+14_project_items.csv,P1-Ang-1,Output without usable size/quantity skipped,1144×0 ×219
+14_project_items.csv,BR-01,Output without usable size/quantity skipped,0×0 ×18
+14_project_items.csv,BR-02,Output without usable size/quantity skipped,0×0 ×6
+14_project_items.csv,BR-03,Output without usable size/quantity skipped,0×0 ×79
+14_project_items.csv,BR-04,Output without usable size/quantity skipped,0×0 ×4
+14_project_items.csv,BR-05,Output without usable size/quantity skipped,0×0 ×78
+14_project_items.csv,BR-06,Output without usable size/quantity skipped,0×0 ×21
+14_project_items.csv,BR-07,Output without usable size/quantity skipped,0×0 ×26
+14_project_items.csv,BR-08,Output without usable size/quantity skipped,0×0 ×32
+14_project_items.csv,BR-09,Output without usable size/quantity skipped,0×0 ×116
+14_project_items.csv,BR-10,Output without usable size/quantity skipped,0×0 ×107
+14_project_items.csv,BR-11,Output without usable size/quantity skipped,0×0 ×13
+14_project_items.csv,BR-12,Output without usable size/quantity skipped,0×0 ×48
+14_project_items.csv,BR-13,Output without usable size/quantity skipped,0×0 ×44
+14_project_items.csv,BR-14,Output without usable size/quantity skipped,0×0 ×105
+14_project_items.csv,SW01,Output without usable size/quantity skipped,0×0 ×1394
+16_files.csv,M9400-part2.pdf,Catalogue part still above 20 MB; not attached,

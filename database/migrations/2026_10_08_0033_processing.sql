@@ -1,0 +1,28 @@
+CREATE TABLE processing_orders (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, number VARCHAR(100) NOT NULL UNIQUE,
+ warehouse_id INT UNSIGNED NOT NULL, vendor_id INT UNSIGNED NOT NULL, process VARCHAR(30) NOT NULL,
+ date DATE NOT NULL, due_at DATE NOT NULL, currency CHAR(3) NOT NULL, reference VARCHAR(190) NULL,
+ notes VARCHAR(2000) NOT NULL, status VARCHAR(20) NOT NULL DEFAULT 'draft', approval_id BIGINT UNSIGNED NULL,
+ sent_at DATETIME NULL, completed_at DATETIME NULL, created_by INT UNSIGNED NULL, updated_by INT UNSIGNED NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP, deleted_at DATETIME NULL,
+ FOREIGN KEY(warehouse_id) REFERENCES warehouses(id), FOREIGN KEY(vendor_id) REFERENCES vendors(id),
+ FOREIGN KEY(approval_id) REFERENCES approvals(id), INDEX(status,due_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE processing_order_lines (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, order_id INT UNSIGNED NOT NULL,
+ material_id INT UNSIGNED NOT NULL, target_material_id INT UNSIGNED NOT NULL, unit VARCHAR(30) NOT NULL,
+ qty DECIMAL(14,3) NOT NULL, cost_limit DECIMAL(15,2) NOT NULL, unit_cost DECIMAL(15,2) NULL,
+ created_by INT UNSIGNED NULL, updated_by INT UNSIGNED NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP, deleted_at DATETIME NULL,
+ FOREIGN KEY(order_id) REFERENCES processing_orders(id), FOREIGN KEY(material_id) REFERENCES materials(id),
+ FOREIGN KEY(target_material_id) REFERENCES materials(id), UNIQUE(order_id,material_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE processing_receipts (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, number VARCHAR(100) NOT NULL UNIQUE,
+ line_id INT UNSIGNED NOT NULL, date DATE NOT NULL, qty DECIMAL(14,3) NOT NULL, scrap_qty DECIMAL(14,3) NOT NULL DEFAULT 0,
+ cost DECIMAL(15,2) NOT NULL, unit_cost DECIMAL(15,2) NULL, scrap_value DECIMAL(15,2) NULL,
+ notes VARCHAR(2000) NOT NULL, status VARCHAR(20) NOT NULL DEFAULT 'draft', approval_id BIGINT UNSIGNED NULL,
+ posted_at DATETIME NULL, created_by INT UNSIGNED NULL, updated_by INT UNSIGNED NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at DATETIME NULL ON UPDATE CURRENT_TIMESTAMP, deleted_at DATETIME NULL,
+ FOREIGN KEY(line_id) REFERENCES processing_order_lines(id), FOREIGN KEY(approval_id) REFERENCES approvals(id), INDEX(line_id,status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

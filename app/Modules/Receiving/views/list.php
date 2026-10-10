@@ -1,0 +1,3 @@
+<?php use App\Core\View;$receipt=$kind==='receipt';$p=$receipt?'inventory.grn.':'inventory.adjustment.';$prefix=$receipt?'receipts':'adjustments';$actions='';if(can($p.'create'))$actions.='<a class="btn btn-primary" href="'.route($prefix.'.create').'">'.e(t($receipt?'New goods receipt':'New stock correction')).'</a>';if($receipt && can($p.'import'))$actions.='<a class="btn btn-light" href="'.route('imports.show',['type'=>'goods_receipt_items']).'">'.e(t('Import draft received quantities')).'</a>'; ?>
+<?= View::partial('partials/page_header',['title'=>$title,'actions'=>$actions]) ?>
+<?= View::partial('partials/list',['list'=>$list]) ?>

@@ -1,0 +1,84 @@
+/* ALU ADAMS design tokens — colours sampled from the logo. See docs/03-DESIGN-SYSTEM.md */
+:root {
+  /* Brand (crimson) */
+  --brand-50:  #FBF3F4;
+  --brand-100: #F4E1E3;
+  --brand-300: #D58F97;
+  --brand-500: #972832; /* "ALU" wordmark — primary */
+  --brand-600: #7E2029;
+  --brand-700: #5E1A1C; /* shadow facet */
+  --brand-accent: #C2182F; /* logo/print only — too close to --danger for UI */
+
+  /* Ink (warm charcoal) */
+  --ink-900: #1E1E1D;
+  --ink-800: #2B2B2B; /* sidebar */
+  --ink-700: #3A3A39;
+  --ink-600: #464644; /* "ADAMS" wordmark */
+  --ink-500: #6B6B68;
+  --ink-400: #9A9A96;
+  --ink-300: #CACAC5;
+  --ink-200: #E3E3DF;
+  --ink-100: #EFEFEB;
+  --ink-50:  #F7F7F4;
+  --white:   #FFFFFF;
+
+  /* Status */
+  --success: #1F7A4D; --success-bg: #E7F3EC;
+  --warning: #B26B00; --warning-bg: #FBF0DD;
+  --danger:  #D92D20; --danger-bg:  #FDE9E7;
+  --info:    #2E6A98; --info-bg:    #E6EFF6;
+
+  /* Semantic */
+  --bg-page: var(--ink-50);
+  --bg-surface: var(--white);
+  --bg-sidebar: var(--ink-800);
+  --text: var(--ink-900);
+  --text-muted: var(--ink-500);
+  --border: var(--ink-200);
+  --primary: var(--brand-500);
+  --primary-hover: var(--brand-600);
+  --focus-ring: 0 0 0 2px var(--white), 0 0 0 4px var(--brand-500);
+
+  /* Type */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --fs-xs: .75rem; --fs-sm: .8125rem; --fs-base: .875rem; --fs-md: 1rem;
+  --fs-lg: 1.25rem; --fs-xl: 1.5rem; --fs-2xl: 1.875rem;
+
+  /* Shape & space */
+  --radius: 4px;
+  --cut: 14px; /* signature 45° corner */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px;
+  --row-h: 36px;
+  --shadow-pop: 0 8px 24px rgba(30, 30, 29, .14);
+}
+
+/* Bootstrap 5.3 bridge */
+:root {
+  --bs-primary: var(--brand-500);
+  --bs-primary-rgb: 151, 40, 50;
+  --bs-link-color: var(--brand-500);
+  --bs-link-hover-color: var(--brand-700);
+  --bs-body-font-family: var(--font-sans);
+  --bs-body-font-size: var(--fs-base);
+  --bs-body-color: var(--text);
+  --bs-body-bg: var(--bg-page);
+  --bs-border-color: var(--border);
+  --bs-border-radius: var(--radius);
+  --bs-success: var(--success);
+  --bs-warning: var(--warning);
+  --bs-danger: var(--danger);
+  --bs-info: var(--info);
+}
+
+/* Signature cut corner (page headers, KPI cards, document headers) */
+.cut-corner {
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+[dir="rtl"] .cut-corner {
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+}
+
+.code { font-family: var(--font-mono); font-weight: 500; letter-spacing: .01em; }
+.num  { font-variant-numeric: tabular-nums; text-align: end; }
