@@ -85,6 +85,25 @@ h1, h2, h3, h4, h5, h6 { font-weight: 600; color: var(--ink-900); }
 .dl-grid dt { color: var(--text-muted); font-weight: 400; }
 .dl-grid dd { margin: 0; }
 
+/* ---------- Detail tabs ---------- */
+.detail-tabs { min-width: 0; }
+.detail-tab-nav { display: flex; overflow-x: auto; gap: var(--space-1); padding: var(--space-2); margin-bottom: var(--space-4); background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); scrollbar-width: thin; }
+.detail-tab-nav[hidden], .detail-tab-panel[hidden] { display: none; }
+.detail-tab { flex-shrink: 0; display: inline-flex; align-items: center; gap: var(--space-2); padding: 10px 12px; border: 0; border-radius: var(--radius); background: transparent; color: var(--text-muted); font: inherit; font-weight: 500; }
+.detail-tab:hover { background: var(--ink-50); color: var(--text); }
+.detail-tab[aria-selected="true"] { color: var(--info); background: var(--info-bg); box-shadow: inset 0 -2px var(--info); }
+.detail-tab-count { padding: 0 6px; border-radius: 9px; background: var(--ink-100); color: var(--ink-600); font-size: var(--fs-xs); }
+.detail-tab-panel { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.detail-tab-panel + .detail-tab-panel { margin-top: var(--space-4); }
+.detail-tabs.is-enhanced .detail-tab-panel { margin-top: 0; }
+.detail-tab-panel .panel-body > h3 { font-size: var(--fs-md); margin: var(--space-5) 0 var(--space-3); }
+.detail-tab-panel .panel-body > h3:first-child { margin-top: 0; }
+@media print {
+  .detail-tab-nav { display: none; }
+  .detail-tab-panel[hidden] { display: flex !important; }
+  .detail-tabs.is-enhanced .detail-tab-panel { margin-top: var(--space-4); }
+}
+
 /* ---------- Forms ---------- */
 .form-label { font-weight: 500; font-size: var(--fs-sm); color: var(--ink-700); margin-bottom: 4px; }
 .form-control, .form-select { font-size: var(--fs-base); border-color: var(--ink-300); border-radius: var(--radius); background-color: var(--white); }
@@ -123,7 +142,8 @@ div.dt-processing > div:last-child > div { background: var(--brand-500); }
 .chip-danger  { color: var(--danger);  background: var(--danger-bg); font-weight: 600; }
 .chip-info    { color: var(--info);    background: var(--info-bg); }
 .chip-neutral { color: var(--ink-600); background: var(--ink-100); }
-.chip-brand   { color: var(--brand-700); background: var(--brand-50); }
+.chip-purple,
+.chip-brand   { color: var(--purple); background: var(--purple-bg); }
 
 /* ---------- Alerts ---------- */
 .alert { border-radius: var(--radius); border: 0; border-inline-start: 4px solid; margin: 0; }

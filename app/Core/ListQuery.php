@@ -97,7 +97,7 @@ final class ListQuery
         if (isset($col['map'])) {
             $entry = $col['map'][(string) $value] ?? null;
             if ($entry) {
-                [$label, $tone] = is_array($entry) ? $entry : [$entry, 'neutral'];
+                [$label, $tone] = is_array($entry) ? $entry : [$entry, self::chipTone((string) $value)];
                 return '<span class="chip chip-' . e($tone) . '">' . e($label) . '</span>';
             }
         }
@@ -110,6 +110,26 @@ final class ListQuery
             'bool' => $value ? icon('check', 'text-success') : '<span class="text-muted">—</span>',
             'email' => $value ? '<a href="mailto:' . e($value) . '">' . e($value) . '</a>' : '',
             default => e($value),
+        };
+    }
+
+    /** Shared colours for mapped workflow values; explicit column tones take precedence. */
+    private static function chipTone(string $value): string
+    {
+        if (str_starts_with($value, 'pending') || str_starts_with($value, 'partially_')) {
+            return 'warning';
+        }
+        return match ($value) {
+            'draft', 'new', 'planned', 'blank' => 'purple',
+            'signed', 'approved', 'approved_as_noted', 'accepted', 'active', 'won',
+            'completed', 'ready', 'paid', 'posted', 'cleared', 'resolved', 'settled',
+            'certified', 'received', 'received_on_site', 'installed', 'handed_over', 'selected' => 'success',
+            'on_hold', 'maintenance', 'resubmit' => 'warning',
+            'rejected', 'lost', 'bounced', 'disputed', 'overdue', 'failed' => 'danger',
+            'open', 'in_progress', 'estimating', 'quoted', 'checked', 'sent', 'submitted',
+            'issued', 'delivered', 'deposited', 'dispatched', 'shipped', 'cutting',
+            'fabricated', 'assembled' => 'info',
+            default => 'neutral',
         };
     }
 

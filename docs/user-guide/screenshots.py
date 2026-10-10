@@ -46,6 +46,10 @@ def settle(page):
 def main(only: str = ""):
     OUT.mkdir(parents=True, exist_ok=True)
     ids = {
+        "client_leaf": sql("SELECT id FROM clients WHERE name='Eng. Tarek Fouad' AND deleted_at IS NULL"),
+        "workflow_estimator": sql("SELECT id FROM users WHERE username='wf.estimation' AND deleted_at IS NULL"),
+        "workflow_mto": sql("SELECT id FROM mtos WHERE boq_ref='Fictional linked workflow draft — training' AND deleted_at IS NULL"),
+        "pickup_order": sql("SELECT po_id FROM purchase_order_collections WHERE reference='Fictional supplier pickup — training' AND deleted_at IS NULL"),
         "activity_finance": sql("SELECT id FROM users WHERE username='demo.exit.finance'"),
         "exit_draft": sql("SELECT id FROM resignations WHERE employee_code='DEMO-EXIT-DRAFT' AND deleted_at IS NULL"),
         "exit_pending": sql("SELECT id FROM resignations WHERE employee_code='DEMO-EXIT-PENDING' AND deleted_at IS NULL"),
@@ -189,6 +193,10 @@ def main(only: str = ""):
         assert not page.locator('[name=to_account_id]').is_visible()
 
     shots = [
+        ("232-client-without-subclients", f"/clients/{ids['client_leaf']}", ADMIN, None, True),
+        ("231-workflow-sales-handoff", "/leads/create", ("wf.sales@aluadams.local", "Workflow#2026test"), lambda page: (page.fill("input[name=name]", "Fictional Sales to Estimation handoff"), page.fill("input[name=client_snapshot]", "Fictional workflow client"), page.eval_on_selector("select[name=estimator_user_id]", "(el, value) => el.tomselect.setValue(value)", ids["workflow_estimator"])), True),
+        ("229-workflow-mto-links", f"/material-takeoffs/{ids['workflow_mto']}", ADMIN, None, True),
+        ("230-workflow-pickup", f"/purchase-orders/{ids['pickup_order']}", ADMIN, None, True),
         ("212-employee-register", "/employees", ADMIN, None, True),
         ("213-employee-create", "/employees/create", ADMIN, None, True),
         ("214-employee-detail", f"/employees/{ids['employee']}", ADMIN, None, True),

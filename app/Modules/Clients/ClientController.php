@@ -30,7 +30,7 @@ final class ClientController extends Controller
         $record = $this->find($id);
         $this->view('clients::show', ['title' => $record['name'], 'record' => $record,
             'fields' => ClientRepository::fields(), 'parent' => $record['parent_client_id'] ? ClientRepository::find((int) $record['parent_client_id']) : null,
-            'children' => ClientRepository::children($id),
+            'children' => ClientRepository::children($id), 'hasTotal' => count(ClientRepository::family($id)) > 1,
             'contacts' => can('contacts.view') ? \App\Modules\Contacts\ContactRepository::forOwner('client', $id) : [],
             'canEdit' => ClientRepository::find($id, 'clients.edit') !== null,
             'canDelete' => ClientRepository::find($id, 'clients.delete') !== null]);
@@ -40,6 +40,7 @@ final class ClientController extends Controller
     {
         $record = $this->find($id);
         $family = ClientRepository::family($id);
+        if (count($family) < 2) { $this->redirect(route('clients.show', ['id' => $id])); return; }
         $this->view('clients::total', ['title' => $record['name'], 'record' => $record,
             'family' => $family, 'contacts' => ClientRepository::familyContacts($family)]);
     }

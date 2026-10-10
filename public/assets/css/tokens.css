@@ -27,6 +27,7 @@
   --warning: #B26B00; --warning-bg: #FBF0DD;
   --danger:  #D92D20; --danger-bg:  #FDE9E7;
   --info:    #2E6A98; --info-bg:    #E6EFF6;
+  --purple:  #6941A5; --purple-bg:  #F0EAF8;
 
   /* Semantic */
   --bg-page: var(--ink-50);

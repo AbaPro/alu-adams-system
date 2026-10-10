@@ -3,6 +3,7 @@ declare(strict_types=1);
 // Local Docker only: docker compose exec -T --user www-data app php tests/production.php
 require dirname(__DIR__) . '/app/bootstrap.php';
 ob_start();
+require __DIR__.'/workflow_fixtures.php';
 use App\Core\{App, DB, HttpException, Menu, Router, Storage};
 use App\Modules\Clients\ClientRepository;
 function check(bool $ok, string $message): void
@@ -84,14 +85,14 @@ try {
  DB::pdo()->beginTransaction();
  $base=DB::one("SELECT * FROM work_orders WHERE notes='Fictional production work order — training' AND deleted_at IS NULL");$bl=W::lines((int)$base['id'])[0];
  $wo=W::save(['project_id'=>$base['project_id'],'zone_id'=>$base['zone_id'],'discipline'=>'BR','location_ref'=>'Fictional delivery fixture','date'=>date('Y-m-d'),'repeat_count'=>1,'order_type'=>'sample','routes'=>['assembly'],'deliver_to'=>'site','expected_delivery'=>date('Y-m-d',strtotime('+7 days')),'mto_ids'=>array_column(W::mtos((int)$base['id']),'mto_id')]);$line=W::saveLine($wo,['project_item_id'=>$bl['project_item_id'],'qty_per_location'=>3],$reason);$a=W::submit($wo);$act($ops);Approval::decide($a,'approve');Approval::decide($a,'approve');$act($admin);
- $units=array_slice(P::eligible($wo,$line),0,3);$uids=array_column($units,'id');$assign=P::assign($wo,$line,$uids,$reason);$dn=$make($wo);$other=$make($wo);
+ WorkflowFixtures::handover($wo);$units=array_slice(P::eligible($wo,$line),0,3);$uids=array_column($units,'id');$assign=P::assign($wo,$line,$uids,$reason);$dn=$make($wo);$other=$make($wo);
  rejects(fn()=>R::add($dn,[$uids[0]],$reason),409,'Unfinished physical unit cannot ship');
  foreach($assign as $id)foreach(array_keys(P::STAGES) as $stage){$log=P::start($id,$stage,'Fictional delivery bench','',$reason);P::complete($id,$log,$reason);}
  // A stale global cache cannot bypass an unfinished parallel discipline.
  $parallel=DB::one('SELECT pu.*,u.status AS unit_status FROM production_units pu JOIN project_item_units u ON u.id=pu.project_item_unit_id WHERE pu.project_item_unit_id IN ('.implode(',',array_fill(0,count($uids),'?')).") AND pu.deleted_at IS NULL AND pu.status<>'ready' LIMIT 1",$uids);
  check($parallel!==null,'Fixture includes an unfinished parallel discipline');DB::update('project_item_units',['status'=>'ready'],'id=?',[$parallel['project_item_unit_id']]);rejects(fn()=>R::add($dn,[$parallel['project_item_unit_id']],$reason),409,'Ready cache cannot hide unfinished parallel discipline');DB::update('project_item_units',['status'=>$parallel['unit_status']],'id=?',[$parallel['project_item_unit_id']]);
  // Complete the planned parallel discipline too.
- foreach(DB::all('SELECT * FROM production_units WHERE project_item_unit_id IN ('.implode(',',array_fill(0,count($uids),'?')).') AND deleted_at IS NULL AND status<>\'ready\'', $uids) as $pu){$w=DB::one('SELECT * FROM work_orders WHERE id=?',[$pu['work_order_id']]);DB::update('work_orders',['expected_delivery'=>date('Y-m-d',strtotime('+7 days'))],'id=?',[$w['id']]);foreach(array_keys(P::STAGES) as $stage){$log=P::start((int)$pu['id'],$stage,'Fictional second discipline','',$reason);P::complete((int)$pu['id'],$log,$reason);}}
+ foreach(DB::all('SELECT * FROM production_units WHERE project_item_unit_id IN ('.implode(',',array_fill(0,count($uids),'?')).') AND deleted_at IS NULL AND status<>\'ready\'', $uids) as $pu){$w=DB::one('SELECT * FROM work_orders WHERE id=?',[$pu['work_order_id']]);DB::update('work_orders',['expected_delivery'=>date('Y-m-d',strtotime('+7 days'))],'id=?',[$w['id']]);WorkflowFixtures::handover((int)$pu['work_order_id']);foreach(array_keys(P::STAGES) as $stage){$log=P::start((int)$pu['id'],$stage,'Fictional second discipline','',$reason);P::complete((int)$pu['id'],$log,$reason);}}
  $counts=DB::one('SELECT (SELECT COUNT(*) FROM stock_movements) AS stock,(SELECT COUNT(*) FROM budget_consumption) AS budget');
  rejects(fn()=>R::add($dn,[$uids[0],$uids[0]],$reason),422,'Duplicate submitted identities rejected');
  rejects(fn()=>R::add($dn,[$uids[1],99999999],$reason),422,'Later invalid identity rolls back earlier hold');check(R::items($dn)===[],'Failed unit batch leaves no holds');

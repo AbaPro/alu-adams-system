@@ -30,6 +30,7 @@ return [
     ['group' => 'commercial', 'label' => 'Quotations', 'icon' => 'file-invoice', 'route' => 'quotations.index', 'permission' => 'quotations.view', 'parent_routes' => ['leads.index'], 'order' => 2]],
  'permissions' => [
     'leads.view' => ['View leads', 'roles' => $leadView, 'role_scopes' => $scopes], 'leads.create' => ['Create leads', 'roles' => ['system_admin','commercial_director','sales','data_entry'], 'role_scopes' => ['sales' => 'own']],
+    'leads.assign_estimator' => ['Assign an estimator to accessible leads', 'roles' => ['system_admin','commercial_director','sales'], 'role_scopes' => ['sales'=>'own'], 'sensitive' => true],
     'leads.edit' => ['Edit leads and assignments', 'roles' => $leadEdit, 'role_scopes' => $scopes], 'leads.delete' => ['Delete unused leads', 'roles' => ['system_admin','commercial_director'], 'sensitive' => true],
     'leads.export' => ['Export leads', 'roles' => array_values(array_diff($leadView, ['data_entry'])), 'role_scopes' => $scopes], 'leads.import' => ['Import leads', 'roles' => ['system_admin','commercial_director','data_entry'], 'sensitive' => true],
     'quotations.view' => ['View quotations and prices', 'roles' => $quoteView, 'role_scopes' => $scopes], 'quotations.create' => ['Create quotations and revisions', 'roles' => $quoteEdit, 'role_scopes' => ['estimation' => 'assigned']],

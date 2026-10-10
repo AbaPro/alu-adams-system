@@ -76,3 +76,6 @@ Guide §9.17/screenshots 184–193 use isolated fictional WO, approved cutting i
 Phase 5.5 Delivery now links finished permanent units from Work orders/Production, retaining unit identity and
 independent source scopes. Signed dispatch sets shipped, signed accepted site reports set received_on_site;
 disputes stay shipped. All live disciplines must be ready before dispatch. See ../Delivery/README.md and guide §9.18.
+
+## Posted factory handover before physical start
+Every new cutting start requires at least one active approved factory indent on its WO and full net posted issue coverage for every positive line of every active factory indent. Pending issues/reservations are insufficient; posted original-source returns reduce coverage. Project/current-WO locking serializes handover and returns with start. The first cutting log retains material_indent_id as release evidence (migration 0043). This checks the declared engineering batch's material handover, not a new BOM-to-physical-unit allocation engine. Later stages preserve already-started history and do not recalculate consumed material. Prepare later batches on separate WOs. Existing history is not backfilled.

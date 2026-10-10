@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace App\Modules\Commercial;
-use App\Core\{Auth, CatalogRepository, DB, HttpException, Permission};
+use App\Core\{Auth, CatalogRepository, DB, HttpException, Notify, Permission};
 use App\Modules\Clients\ClientRepository;
 final class LeadRepository extends CatalogRepository
 {
@@ -38,16 +38,51 @@ final class LeadRepository extends CatalogRepository
         }
         return parent::scope($permission, $alias);
     }
+    private static function unrestrictedAssignments(?int $id): bool
+    {
+        return Permission::isSuper() || Permission::scope($id ? 'leads.edit' : 'leads.create') === 'all';
+    }
+    private static function canAssignEstimator(?int $id): bool
+    {
+        return Permission::can('leads.assign_estimator') && (!$id || self::raw($id, 'leads.assign_estimator') !== null);
+    }
+    public static function estimatorOptions(): array
+    {
+        $eligible = array_intersect(Notify::usersWithPermission('quotations.create'), Notify::usersWithPermission('quotations.view'));
+        if (!$eligible) { return []; }
+        return array_column(DB::all('SELECT id,name FROM users WHERE id IN (' . implode(',', array_fill(0, count($eligible), '?')) . ') AND is_active=1 AND deleted_at IS NULL ORDER BY name', array_values($eligible)), 'name', 'id');
+    }
+    public static function formFields(array $record): array
+    {
+        $fields = self::detailFields($record);
+        $id = !empty($record['id']) ? (int) $record['id'] : null;
+        if (!self::unrestrictedAssignments($id)) {
+            $owner = (int) ($record['sales_user_id'] ?? Auth::id());
+            $fields['sales_user_id']['options'] = [$owner => $fields['sales_user_id']['options'][$owner] ?? 'Restricted'];
+            $fields['sales_user_id']['help'] = 'The sales owner stays unchanged. Assign an estimator to hand this lead to Estimation.';
+            $estimator = (int) ($record['estimator_user_id'] ?? 0);
+            $options = self::canAssignEstimator($id) ? self::estimatorOptions() : [];
+            if ($estimator) { $options[$estimator] = $fields['estimator_user_id']['options'][$estimator] ?? 'Restricted'; }
+            $fields['estimator_user_id']['options'] = $options;
+        }
+        return $fields;
+    }
     public static function validate(array $input, ?int $id = null): array
     {
         [$data, $errors] = parent::validate($input, $id);
         $before = $id ? self::raw($id, 'leads.edit') : null;
         if (empty($data['client_id']) && empty($data['client_snapshot'])) { $errors['client_snapshot'] = 'Select a client or enter the prospective client name.'; }
         if (!empty($data['client_id']) && (int) $data['client_id'] !== (int) ($before['client_id'] ?? 0) && !ClientRepository::find($data['client_id'])) { $errors['client_id'] = 'Choose an accessible client.'; }
-        if (!Permission::isSuper() && Permission::scope('leads.edit') !== 'all' && Permission::scope('leads.create') !== 'all') {
-            foreach (['sales_user_id', 'estimator_user_id'] as $key) {
-                $value = $data[$key] ?? null;
-                if ((int) $value !== (int) ($before[$key] ?? ($key === 'sales_user_id' ? Auth::id() : 0))) { $errors[$key] = 'Only an unrestricted lead editor can change assignments.'; }
+        if (!self::unrestrictedAssignments($id)) {
+            if ((int) ($data['sales_user_id'] ?? 0) !== (int) ($before['sales_user_id'] ?? Auth::id())) {
+                $errors['sales_user_id'] = 'Only an unrestricted lead editor can change the sales owner.';
+            }
+            if ((int) ($data['estimator_user_id'] ?? 0) !== (int) ($before['estimator_user_id'] ?? 0)) {
+                if (!self::canAssignEstimator($id)) {
+                    $errors['estimator_user_id'] = 'You do not have permission to assign an estimator to this lead.';
+                } elseif (!empty($data['estimator_user_id']) && !isset(self::estimatorOptions()[(int) $data['estimator_user_id']])) {
+                    $errors['estimator_user_id'] = 'Choose an active user who can view and prepare quotations.';
+                }
             }
         }
         if ($before && $data['client_id'] !== $before['client_id'] && DB::value('SELECT id FROM quotations WHERE lead_id=? AND deleted_at IS NULL LIMIT 1', [$id])) { $errors['client_id'] = 'Client cannot change after a quotation exists.'; }

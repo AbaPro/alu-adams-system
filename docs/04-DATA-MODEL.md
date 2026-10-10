@@ -704,3 +704,8 @@ history. Fourteen operational counts derive existing scoped source list definiti
 DISTINCT source IDs. No snapshot/cache writes, payroll, financial/stock posting, employee scoring or attendance.
 Production counts unit+discipline assignments; revisions count separately. Finance counts overdue positive
 current outstanding records without adding currencies. See Dashboard/README.md for exact units and scopes.
+
+## Workflow prerequisites — migration 0043
+- mto_submittals: immutable-at-review MTO → consultant revision links, unique mto_id/submittal_id, created_by/time; draft changes and revision copying audited.
+- production_logs.material_indent_id: nullable FK retaining the factory release evidence on new cutting starts; historic logs stay nullable.
+- purchase_order_collections: PO, representative user, paper reference, notes, draft/collected, actual collected_at/by, creator/time and soft deletion. Its own polymorphic attachments and audit history remain retained.

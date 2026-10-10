@@ -6,6 +6,7 @@ final class MtoController extends Controller
 {
  private function reason(): string {return $this->validate(['reason'=>'required|string|min:'.(int)setting('justification.min_length',15).'|max:1000'])['reason'];}
  public function index(): void {$this->view('mto::index',['title'=>t('Material takeoffs')]);}
+ public function submittals(int $id): void {MtoPrerequisiteRepository::save($id,(array)($_POST['submittals']??[]),$this->reason());$this->redirect(route('mto.show',['id'=>$id]));}
  private function form(array $r): void {$f=MtoRepository::fields(true);$project=(int)($r['project_id']??0);$f['zone_id']['options']=\App\Modules\Outputs\OutputRepository::zones($project);if(!empty($r['id']))unset($f['project_id']);$this->view('mto::form',['title'=>t(empty($r['id'])?'New MTO':'Edit MTO'),'record'=>$r,'fields'=>$f]);}
  public function create(): void {$this->form(['project_id'=>(int)($_GET['project_id']??0)]);}
  public function edit(int $id): void {$this->form(MtoRepository::editable($id)??throw new HttpException(409,'MTO is locked.'));}

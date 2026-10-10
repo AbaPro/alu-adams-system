@@ -7,6 +7,9 @@ final class PurchaseOrderController extends Controller
  private function reason(): string {return $this->validate(['reason'=>'required|string|min:'.(int)setting('justification.min_length',15).'|max:1000'])['reason'];}
  private function orderBack(int $id): void {$this->redirect(route('purchase_orders.show',['id'=>$id]));}
  public function index(): void {$this->view('orders::index',['title'=>t('Purchase orders')]);}
+ public function assignPickup(int $id): void {CollectionRepository::create($id,(int)($_POST['representative_id']??0),(string)($_POST['reference']??''),(string)($_POST['notes']??''),$this->reason());$this->orderBack($id);}
+ public function collectPickup(int $id,int $collection): void {$r=CollectionRepository::find($collection,true)??throw new HttpException(404,'Pickup unavailable.');if((int)$r['po_id']!==$id)throw new HttpException(404,'Pickup unavailable.');CollectionRepository::collect($collection,$this->reason());$this->orderBack($id);}
+ public function deletePickup(int $id,int $collection): void {$r=CollectionRepository::find($collection,true)??throw new HttpException(404,'Pickup unavailable.');if((int)$r['po_id']!==$id)throw new HttpException(404,'Pickup unavailable.');CollectionRepository::delete($collection,$this->reason());$this->orderBack($id);}
  public function create(): void {$this->view('orders::form',['title'=>t('New purchase order'),'record'=>['rfq_source'=>(int)($_GET['rfq_id']??0)],'fields'=>PurchaseOrderRepository::fields(true)]);}
  public function store(): void {$this->orderBack(PurchaseOrderRepository::create($_POST));}
  public function edit(int $id): void {if(!PurchaseOrderRepository::editable($id))throw new HttpException(409,'Order locked.');$f=PurchaseOrderRepository::fields(true);unset($f['rfq_source']);$this->view('orders::form',['title'=>t('Edit purchase order'),'record'=>PurchaseOrderRepository::find($id),'fields'=>$f]);}

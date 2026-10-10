@@ -5,6 +5,13 @@ use App\Core\{Auth, DB, HttpException, Permission};
 use App\Modules\Projects\ProjectRepository as P;
 final class TechnicalRepository
 {
+    /** Caller holds the project lock; inspect authority without exposing contract values. */
+    public static function requireSignedContract(int $project): void
+    {
+        if (!DB::one("SELECT id FROM contracts WHERE project_id=? AND status='signed' AND deleted_at IS NULL FOR UPDATE",[$project])) {
+            throw new HttpException(409,'Record the signed project contract before releasing technical work.');
+        }
+    }
     public static function scope(string $permission, string $alias = 'r'): array
     {
         if (Permission::scope($permission)==='assigned') { [$q,$p]=P::scope($permission,'tp'); return ["EXISTS(SELECT 1 FROM projects tp WHERE tp.id=$alias.project_id AND tp.deleted_at IS NULL AND ($q))",$p]; }

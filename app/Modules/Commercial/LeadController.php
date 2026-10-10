@@ -78,7 +78,7 @@ final class LeadController extends Controller
     private function form(array $record): void
     {
         $this->view('commercial::lead_form', ['title' => t(empty($record['id']) ? 'New lead' : 'Edit lead'),
-            'record' => $record, 'fields' => LeadRepository::detailFields($record)]);
+            'record' => $record, 'fields' => LeadRepository::formFields($record)]);
     }
 
     public function lost(int $id): void

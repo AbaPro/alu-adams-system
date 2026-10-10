@@ -90,6 +90,14 @@ try {
     foreach (['/clients', '/clients/' . $root, '/clients/' . $root . '/total', '/clients/' . $root . '/edit', '/clients/create', '/import/clients'] as $path) {
         [$status, $body] = http($path, $adminSid); check($status === 200 && !str_contains($body, 'Warning:'), 'Page loads ' . $path);
     }
+    [$status, $body] = http('/clients/' . $grand, $adminSid);
+    check($status === 200 && !str_contains($body, '/clients/' . $grand . '/total'), 'Leaf client hides the redundant Total view');
+    [$status, $body, $headers] = http('/clients/' . $grand . '/total', $adminSid);
+    check($status === 302 && str_ends_with($headers['location'] ?? '', '/clients/' . $grand), 'Leaf client Total URL redirects to client details');
+    [$status, $body] = http('/clients/' . $root, $adminSid);
+    check($status === 200 && str_contains($body, '/clients/' . $root . '/total'), 'Client with descendants retains Total view');
+    [$status, $body] = http('/clients/' . $root, $actors['own'][0]);
+    check($status === 200 && str_contains($body, '/clients/' . $root . '/total'), 'Visible nested descendants retain Total even below a restricted intermediate');
     [$status] = http('/clients/' . $child, $actors['own'][0]); check($status === 404, 'Own scope blocks foreign detail');
     [$status] = http('/clients/' . $child . '/edit', $actors['own'][0]); check($status === 404, 'Own scope blocks foreign edit');
     [$status] = http('/clients/' . $child, $actors['own'][0], array_replace($base, ['_token' => $actors['own'][1]])); check($status === 404, 'Own scope blocks foreign update');

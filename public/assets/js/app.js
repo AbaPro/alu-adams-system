@@ -71,6 +71,72 @@
   if (badge) { refreshBadge(); setInterval(refreshBadge, 60000); }
 })();
 
+/* Detail tabs: keyboard navigation, shareable hashes and return to the last section. */
+(function () {
+  'use strict';
+  document.querySelectorAll('[data-detail-tabs]').forEach(function (root) {
+    const nav = root.querySelector('[role=tablist]');
+    const tabs = Array.from(nav.querySelectorAll('[role=tab]'));
+    const panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute('aria-controls')); });
+    const storageKey = 'aa.detail-tab.' + location.pathname + '.' + root.dataset.detailTabs;
+    if (!tabs.length) return;
+
+    function activate(index, updateUrl) {
+      tabs.forEach(function (tab, i) {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
+      });
+      try { sessionStorage.setItem(storageKey, panels[index].id); } catch (e) { /* Storage may be disabled. */ }
+      if (updateUrl) {
+        history.pushState(null, '', location.pathname + location.search + '#' + panels[index].id);
+      }
+      // Tables may have initialized while their section was hidden.
+      if (window.jQuery && jQuery.fn.dataTable) jQuery.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
+    }
+    function hashIndex() {
+      let id;
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return -1; }
+      const target = document.getElementById(id);
+      return panels.findIndex(function (panel) { return target && (panel === target || panel.contains(target)); });
+    }
+    let initial = hashIndex();
+    if (initial < 0) {
+      let saved;
+      try { saved = sessionStorage.getItem(storageKey); } catch (e) { /* Use overview. */ }
+      initial = panels.findIndex(function (panel) { return panel.id === saved; });
+    }
+    root.classList.add('is-enhanced');
+    nav.hidden = false;
+    activate(initial < 0 ? 0 : initial, false);
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () { activate(index, true); });
+      tab.addEventListener('keydown', function (e) {
+        let next = index;
+        const rtl = getComputedStyle(nav).direction === 'rtl';
+        if (e.key === 'ArrowRight') next += rtl ? -1 : 1;
+        else if (e.key === 'ArrowLeft') next += rtl ? 1 : -1;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        else return;
+        e.preventDefault();
+        next = (next + tabs.length) % tabs.length;
+        activate(next, true);
+        tabs[next].focus();
+        tabs[next].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      });
+    });
+    window.addEventListener('hashchange', function () {
+      const index = hashIndex();
+      activate(index < 0 ? 0 : index, false);
+    });
+    root.addEventListener('invalid', function (e) {
+      const index = panels.findIndex(function (panel) { return panel.contains(e.target); });
+      if (index >= 0) activate(index, true);
+    }, true);
+  });
+})();
+
 /* File drop zones (partials/attachments.php) */
 (function () {
   'use strict';

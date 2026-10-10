@@ -3,6 +3,7 @@ declare(strict_types=1);
 // Local Docker only: docker compose exec -T --user www-data app php tests/technical.php
 require dirname(__DIR__) . '/app/bootstrap.php';
 ob_start();
+require __DIR__.'/workflow_fixtures.php';
 use App\Core\{App, DB, HttpException, Menu, Router, Storage};
 use App\Modules\Clients\ClientRepository;
 function check(bool $ok, string $message): void
@@ -84,7 +85,7 @@ try {
         $u=DB::insert('users',['name'=>'Technical test ' . $kind,'username'=>'technical-test-' . $kind . '-' . $stamp,'password_hash'=>password_hash($stamp,PASSWORD_DEFAULT),'role_id'=>$role,'is_active'=>1,'ip_exempt'=>1]); $users[]=$u; [$s,$t]=sessionFor($u); $sessions[]=$s; $actors[$kind]=[$s,$t,$u];
     }
     $_SESSION=['user_id'=>$admin]; $client=ClientRepository::save(['code'=>'TE-C-' . $stamp,'name'=>'Technical client ' . $stamp,'type'=>'contractor']); $clients[]=$client;
-    $base=['code'=>'TE-P-' . $stamp,'name'=>'Technical project ' . $stamp,'client_id'=>$client,'project_manager_id'=>$actors['pm'][2],'stage'=>'estimation','status'=>'active']; $project=P::save($base); $projects[]=$project;
+    $base=['code'=>'TE-P-' . $stamp,'name'=>'Technical project ' . $stamp,'client_id'=>$client,'project_manager_id'=>$actors['pm'][2],'stage'=>'estimation','status'=>'active']; $project=P::save($base); $projects[]=$project; WorkflowFixtures::contract($project);
     $other=P::save(array_replace($base,['code'=>'TE-OTHER-' . $stamp,'project_manager_id'=>$admin])); $projects[]=$other; $zone=P::saveChild($project,'zones',['code'=>'B01','name'=>'Building 1']); $otherZone=P::saveChild($other,'zones',['code'=>'B02','name'=>'Other building']); P::saveChild($project,'members',['user_id'=>$actors['no_late'][2],'role_in_project'=>'Consultant recorder']);
     $system=LookupRepository::save('systems',['name'=>'Technical system ' . $stamp]); $lookups[]=['systems',$system]; $product=ProductRepository::save(['code'=>'TE-T-' . $stamp,'name'=>'Technical test product','category'=>'window','system_id'=>$system]); $products[]=$product;
     $outputBase=['project_id'=>$project,'zone_id'=>$zone,'product_id'=>$product,'item_code'=>'TYPE 101','description'=>'Measured output fixture','width_mm'=>'1200','height_mm'=>'1500','qty'=>2]; $output=O::save($outputBase); $otherOutput=O::save(array_replace($outputBase,['project_id'=>$other,'zone_id'=>$otherZone]));
@@ -151,7 +152,7 @@ try {
     echo "All technical checks passed.\n";
 } finally {
     if (DB::pdo()->inTransaction()) { DB::pdo()->rollBack(); }
-    foreach ($projects as $p) {
+    foreach ($projects as $p) { WorkflowFixtures::cleanProject((int)$p);
         foreach (DB::all('SELECT id FROM submittals WHERE project_id=?',[$p]) as $s) {
             DB::update('submittals',['approval_id'=>null,'late_approval_id'=>null,'supersedes_id'=>null],'id=?',[$s['id']]);
             foreach (DB::all('SELECT id,title FROM approvals WHERE entity_type=? AND entity_id=?',['submittal',$s['id']]) as $a) { DB::run('DELETE FROM mail_queue WHERE sent_at IS NULL AND subject LIKE ?',['%' . $a['title'] . '%']); DB::run('DELETE FROM notifications WHERE title LIKE ?',['%' . $a['title'] . '%']); DB::run('DELETE FROM approval_steps WHERE approval_id=?',[$a['id']]); DB::run('DELETE FROM approvals WHERE id=?',[$a['id']]); }

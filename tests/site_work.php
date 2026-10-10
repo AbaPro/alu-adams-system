@@ -3,6 +3,7 @@ declare(strict_types=1);
 // Local Docker only: docker compose exec -T --user www-data app php tests/site_work.php
 require dirname(__DIR__) . '/app/bootstrap.php';
 ob_start();
+require __DIR__.'/workflow_fixtures.php';
 use App\Core\{App, DB, HttpException, Menu, Router, Storage};
 use App\Modules\Clients\ClientRepository;
 function check(bool $ok, string $message): void
@@ -86,7 +87,7 @@ try {
  $baseOutput=DB::one('SELECT * FROM project_items WHERE project_id=? AND deleted_at IS NULL ORDER BY id LIMIT 1',[$base['id']]);$in=array_intersect_key($baseOutput,O::fields());$in['project_id']=$project;$in['zone_id']=null;$in['item_code']='SITE-FIXTURE';$in['qty']=2;$output=O::save($in);$units=O::units($output);$uids=array_column($units,'id');
  $wb=DB::one("SELECT * FROM work_orders WHERE notes='Fictional production work order — training' AND deleted_at IS NULL");foreach(['id','created_at','updated_at','deleted_at','approval_id','previous_id'] as $k)unset($wb[$k]);$wb['project_id']=$project;$wb['zone_id']=null;$wb['number']='SITE-WO-'.bin2hex(random_bytes(5));$wb['expected_delivery']=date('Y-m-d',strtotime('+7 days'));$wb['expected_installation']=date('Y-m-d',strtotime('+2 days'));$wo=DB::insert('work_orders',$wb);
  $line=DB::insert('work_order_items',['work_order_id'=>$wo,'project_item_id'=>$output,'item_code'=>'SITE-FIXTURE','item_type'=>'Fictional unit','description'=>$baseOutput['description'],'width_mm'=>$baseOutput['width_mm'],'height_mm'=>$baseOutput['height_mm'],'qty_per_location'=>2,'qty'=>'2.000','area_m2'=>'1.000','created_by'=>$admin]);
- $assigned=PR::assign($wo,$line,$uids,$reason);foreach($assigned as $pu)foreach(array_keys(PR::STAGES) as $stage){$log=PR::start($pu,$stage,'Fictional site dispatch bench','',$reason);PR::complete($pu,$log,$reason);}
+ WorkflowFixtures::handover($wo);$assigned=PR::assign($wo,$line,$uids,$reason);foreach($assigned as $pu)foreach(array_keys(PR::STAGES) as $stage){$log=PR::start($pu,$stage,'Fictional site dispatch bench','',$reason);PR::complete($pu,$log,$reason);}
  $dn=D::create(['work_order_id'=>$wo,'date'=>date('Y-m-d'),'expected_at'=>date('Y-m-d H:i:s',strtotime('+1 day')),'destination'=>'Fictional isolated site','vehicle'=>'DEMO-SITE','driver_name'=>'Fictional driver'],$reason);D::add($dn,$uids,$reason);$proof('delivery_note',$dn);$a=D::submit($dn,$reason);$act($ops);Approval::decide($a,'approve');$act($admin);
  $install=R::save($header($project),$reason);rejects(fn()=>R::add($install,[$uids[0]],$reason),409,'Shipped but unaccepted units cannot be installed');$lines=D::items($dn);$accepted=D::createReceipt($dn,array_column($lines,'id'),'accepted','Fictional receiver','Received intact',$reason);$proof('delivery_receipt',$accepted);$a=D::submitReceipt($accepted,$reason);$act($ops);Approval::decide($a,'approve');$act($admin);
  check(count(array_filter(R::deadlineRows(),fn($d)=>$d['key']==='site_unplanned:'.$uids[0]))===1,'Accepted unit without installation plan appears under WO deadline');

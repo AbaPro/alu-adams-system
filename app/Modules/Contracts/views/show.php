@@ -4,7 +4,9 @@
 <?php foreach (R::partyNames($record) as $label=>$name): ?><dt><?= e(t($label)) ?></dt><dd><?= e($name) ?></dd><?php endforeach; ?>
 <?php foreach (['signed_date'=>'Signing date','original_value'=>'Original signed value','original_end_date'=>'Original signed end date','original_scope'=>'Original signed scope'] as $k=>$label): if ($record[$k]!==null): ?><dt><?= e(t($label)) ?></dt><dd><?= e($k==='original_value' ? money($record[$k]) : $record[$k]) ?></dd><?php endif; endforeach; ?></dl>
 <?php if (\App\Modules\Projects\ProjectRepository::find($record['project_id'])): ?><a href="<?= route('projects.show',['id'=>$record['project_id']]) ?>"><?= e(t('Open project')) ?></a><?php endif; ?>
-<?php if ($record['quotation_id'] && \App\Modules\Commercial\QuotationRepository::find($record['quotation_id'])): ?><a href="<?= route('quotations.show',['id'=>$record['quotation_id']]) ?>"><?= e(t('Open accepted quotation')) ?></a><?php endif; ?>
+<?php if ($record['quotation_id'] && \App\Modules\Commercial\QuotationRepository::find($record['quotation_id'])): ?>
+    <br />
+    <a href="<?= route('quotations.show',['id'=>$record['quotation_id']]) ?>"><?= e(t('Open accepted quotation')) ?></a><?php endif; ?>
 </div></div>
 <?= View::partial('partials/attachments',['entity'=>'contract','id'=>(int)$id,'title'=>t('Signed contract, drawings, BOQ and specifications')]) ?>
 <?php if ($record['status']==='draft' && $canSign): ?><form class="panel" method="post" action="<?= route('contracts.sign',['id'=>$id]) ?>"><?= csrf_field() ?><div class="panel-body">

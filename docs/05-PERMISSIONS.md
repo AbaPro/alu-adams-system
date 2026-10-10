@@ -206,7 +206,7 @@ labels are descriptive and do not modify security roles. Child imports require i
 ## Commercial permissions (Phase 2.2)
 
 Leads registers view/create/edit/delete/export/import. Sales defaults to own (creator or sales owner), estimation
-to assigned (also assigned estimator). Only unrestricted editors may change assignments. Quotes registers
+to assigned (also assigned estimator). Only unrestricted editors may change the sales owner. The separate `leads.assign_estimator` permission defaults to Sales (`own`), Commercial Director and System Admin (`all`); it permits estimator handoff within its own action scope to active users with effective quotation view/create access. Editors without it preserve the assigned estimator. Quotes registers
 view/create/edit/submit/approve/send/export/import. Own includes quote creator or lead sales owner; assigned
 also includes estimator. Department falls back to own. View grants quotation prices; material prices remain
 separately protected and are not fetched into quotes. Exports intersect view/export independently; draft-only
@@ -629,3 +629,6 @@ creator except HR uses employee login; unsupported department/assignment relatio
 owner. Finance indicators require source view, reports view and balance rights; source export separately required.
 Explicit denies and expired overrides remain enforced. No salary/money values in cards/report/export.
 Both pages open from Dashboard; Employees also links activity. No new sidebar entry, approval or mutation endpoint.
+
+## Workflow review additions (10 October 2026)
+purchases.po.collect defaults to system_admin, supply_chain_manager and purchasing; action scope intersects ordinary PO view scope. It grants pickup assignment/collection/unused-draft deletion and management of draft pickup evidence, without granting PO prices. Pickup evidence reads follow scoped PO view. MTO approval links use technical.mto.edit plus scoped technical.submittals.view for selections; restricted existing links remain preserved and their titles stay hidden. Signed-contract/material-handover eligibility checks expose no contract values, stock costs or unrelated source documents.

@@ -10,6 +10,7 @@ declare(strict_types=1);
  * Every demo user's password is printed at the end; they are not asked to change it.
  */
 require dirname(__DIR__) . '/app/bootstrap.php';
+require __DIR__.'/demo-workflow.php';
 
 use App\Core\{Alarms, Approval, Attachments, Auth, DB, Permission, Router, Search};
 use App\Modules\Assets\AssetRepository;
@@ -61,6 +62,7 @@ if (DB::value("SELECT id FROM vendors WHERE code = 'V-DEMO-01' AND deleted_at IS
     seedEmployeeDemo();
     seedResignationDemo();
     seedDashboardDemo();
+    seedWorkflowDemo();
     echo "Demo data already loaded; current project and technical examples verified.\n";
     exit(0);
 }
@@ -168,7 +170,7 @@ function seedMtoDemo(): void
         if($output)\App\Modules\Mto\MtoRepository::fromOutput($id,(int)$output,day(21),'Fictional takeoff from the training output BOM');
         \App\Modules\Mto\MtoRepository::saveLine($id,['section'=>'ACC','description'=>'Fictional installation accessory allowance','art_no'=>'TRAIN-ACC','unit'=>'pc','qty'=>'24','unit_price'=>'12.50','required_date'=>day(21),'remarks'=>'Training allowance only; no stock or budget posting.']);
         $paper=demoPdf('Fictional material takeoff supporting sheet');Attachments::store($paper,'mto',$id,'document');unlink($paper['tmp_name']);
-        $a=\App\Modules\Mto\MtoRepository::submit($id);actAs($ops);Approval::decide($a,'approve','Training quantities and stock units checked');Approval::decide($a,'approve','Fictional MTO approved for staff demonstration');actAs($admin);
+        $a=demoSubmitMto($id);actAs($ops);Approval::decide($a,'approve','Training quantities and stock units checked');Approval::decide($a,'approve','Fictional MTO approved for staff demonstration');actAs($admin);
     });
     echo "fictional MTO snapshot and approvals example ok\n";
 }
@@ -236,7 +238,7 @@ function seedPurchaseRequestDraftDemo(): void
         $m=\App\Modules\Mto\MtoRepository::save(['project_id'=>$p['id'],'date'=>day(0),'vat_rate'=>'14','boq_ref'=>'Fictional purchasing stock check — training','notes'=>'Fictional demand for practising the stock-check form.']);
         \App\Modules\Mto\MtoRepository::saveLine($m,['section'=>'ALU','material_id'=>$material['id'],'budget_line_id'=>$bl['id'],'description'=>'Fictional additional mullion demand for stock-check practice','unit'=>$material['unit'],'qty'=>'10','required_date'=>day(21)]);
         $paper=demoPdf('Fictional stock-check practice takeoff');Attachments::store($paper,'mto',$m,'document');unlink($paper['tmp_name']);
-        $a=\App\Modules\Mto\MtoRepository::submit($m);actAs($ops);Approval::decide($a,'approve','Fictional practice quantities checked');Approval::decide($a,'approve','Fictional practice takeoff approved');actAs($admin);
+        $a=demoSubmitMto($m);actAs($ops);Approval::decide($a,'approve','Fictional practice quantities checked');Approval::decide($a,'approve','Fictional practice takeoff approved');actAs($admin);
         $id=\App\Modules\Purchasing\PurchaseRequestRepository::create(['mto_id'=>$m,'date'=>day(0),'notes'=>'Fictional stock-check practice request — training']);
         $l=\App\Modules\Purchasing\PurchaseRequestRepository::rawLines($id)[0];\App\Modules\Purchasing\PurchaseRequestRepository::updateLine($id,(int)$l['id'],['requested_qty'=>'10','budget_line_id'=>$bl['id'],'estimated_unit_cost'=>'100'],'Fictional reviewed costing for stock-check practice');
         $paper=demoPdf('Fictional stock-check practice request');Attachments::store($paper,'purchase_request',$id,'document');unlink($paper['tmp_name']);
@@ -295,7 +297,7 @@ function seedPurchaseOrderDemo(): void
             $m=\App\Modules\Mto\MtoRepository::save(['project_id'=>$p['id'],'date'=>day(0),'boq_ref'=>$ref,'vat_rate'=>'14']);
             \App\Modules\Mto\MtoRepository::saveLine($m,['section'=>'ALU','material_id'=>$material['id'],'budget_line_id'=>$line['id'],'description'=>'Fictional mullion supply for purchase order '.$kind.' practice','unit'=>$material['unit'],'qty'=>$qty,'required_date'=>day(21)]);
             $paper=demoPdf('Fictional order source takeoff '.$kind);Attachments::store($paper,'mto',$m,'document');unlink($paper['tmp_name']);
-            $a=\App\Modules\Mto\MtoRepository::submit($m);actAs($ops);Approval::decide($a,'approve','Fictional order source checked');Approval::decide($a,'approve','Fictional order source approved');actAs($admin);
+            $a=demoSubmitMto($m);actAs($ops);Approval::decide($a,'approve','Fictional order source checked');Approval::decide($a,'approve','Fictional order source approved');actAs($admin);
             $pr=\App\Modules\Purchasing\PurchaseRequestRepository::create(['mto_id'=>$m,'date'=>day(0),'notes'=>$ref]);
             $l=\App\Modules\Purchasing\PurchaseRequestRepository::rawLines($pr)[0];\App\Modules\Purchasing\PurchaseRequestRepository::updateLine($pr,(int)$l['id'],['requested_qty'=>$qty,'budget_line_id'=>$line['id'],'estimated_unit_cost'=>'100'],'Fictional request estimate for purchase-order practice');
             \App\Modules\Purchasing\PurchaseRequestRepository::checkStock($pr,(int)$warehouse['id'],[$l['id']=>'0'],'Fictional order practice requires new material supply');
@@ -624,6 +626,7 @@ seedProcessingDemo();
     seedEmployeeDemo();
     seedResignationDemo();
     seedDashboardDemo();
+    seedWorkflowDemo();
 
 // --- Alarms, notifications and search ------------------------------------------------------------
 Alarms::scan();
@@ -941,10 +944,10 @@ function seedProductionDemo(): void
  if(!$base||DB::value("SELECT id FROM work_orders WHERE notes='Fictional production work order — training' AND deleted_at IS NULL"))return;
  $admin=(int)DB::value('SELECT u.id FROM users u JOIN roles r ON r.id=u.role_id WHERE r.is_super=1 AND u.is_active=1 LIMIT 1');$ops=(int)DB::value("SELECT id FROM users WHERE username='m.adel' AND name='Mina Adel'");if(!$admin||!$ops)return;
  DB::transaction(function()use($base,$admin,$ops){actAs($admin);$w=\App\Modules\WorkOrders\WorkOrderRepository::class;$r=\App\Modules\Production\ProductionRepository::class;$f=\App\Modules\Fabrication\FabricationRepository::class;$line=$w::lines((int)$base['id'])[0];
-  $id=$w::save(['project_id'=>$base['project_id'],'zone_id'=>$base['zone_id'],'discipline'=>'ST','date'=>day(0),'location_ref'=>'Fictional factory training bench','repeat_count'=>1,'order_type'=>'sample','routes'=>['fab_steel_sheet','assembly'],'deliver_to'=>'factory','expected_delivery'=>day(14),'notes'=>'Fictional production work order — training','mto_ids'=>array_column($w::mtos((int)$base['id']),'mto_id')]);
+  $id=$w::save(['project_id'=>$base['project_id'],'zone_id'=>$base['zone_id'],'discipline'=>'ST','date'=>day(0),'location_ref'=>'Fictional factory training bench','repeat_count'=>1,'order_type'=>'sample','routes'=>['fab_steel_sheet','assembly'],'deliver_to'=>'factory','expected_delivery'=>day(14),'notes'=>'Fictional production work order — training','mto_ids'=>demoProductionMtos(array_column($w::mtos((int)$base['id']),'mto_id'))]);
   $wl=$w::saveLine($id,['project_item_id'=>$line['project_item_id'],'qty_per_location'=>3,'notes'=>'Fictional workflow sample; engineering specification must be reviewed before manufacture.'],'Fictional training allocation');$a=$w::submit($id);actAs($ops);Approval::decide($a,'approve','Fictional production output reviewed');Approval::decide($a,'approve','Fictional production work order approved');actAs($admin);
   $cut=$f::save('cutting',['work_order_id'=>$id,'work_order_item_id'=>$wl,'date'=>day(0),'finish'=>'Fictional training finish','actual_width_mm'=>$line['width_mm'],'actual_height_mm'=>$line['height_mm'],'kerf_mm'=>'3','trim_mm'=>'10','notes'=>'Fictional production cutting instructions — training']);$f::generate($cut,'Fictional explicit engineering instructions');$a=$f::submit($cut);actAs($ops);Approval::decide($a,'approve','Fictional cutting instructions reviewed');Approval::decide($a,'approve','Fictional cutting instructions approved');actAs($admin);
-  $units=array_column(array_slice($r::eligible($id,$wl),0,3),'id');$assigned=$r::assign($id,$wl,$units,'Fictional physical units assigned for training');
+  demoFactoryHandover($id);$units=array_column(array_slice($r::eligible($id,$wl),0,3),'id');$assigned=$r::assign($id,$wl,$units,'Fictional physical units assigned for training');
   foreach(array_keys($r::STAGES) as $stage){$log=$r::start($assigned[0],$stage,'Fictional factory bench A','Fictional completed stage for staff training','Fictional production start recorded');$r::complete($assigned[0],$log,'Fictional production completion recorded');}
   $r::start($assigned[1],'cutting','Fictional factory bench B','Fictional active cutting example','Fictional production start recorded');
   $r::labelBatch($id,[$assigned[0],$assigned[1]],1,'Fictional initial unit labels — training');
@@ -957,9 +960,9 @@ function seedDeliveryDemo(): void
  if(!$base||DB::value("SELECT id FROM delivery_notes WHERE notes='Fictional delivery dispatch — training' AND deleted_at IS NULL"))return;
  $admin=(int)DB::value('SELECT u.id FROM users u JOIN roles r ON r.id=u.role_id WHERE r.is_super=1 AND u.is_active=1 LIMIT 1');$ops=(int)DB::value("SELECT id FROM users WHERE username='m.adel' AND name='Mina Adel'");if(!$admin||!$ops)return;
  DB::transaction(function()use($base,$admin,$ops){actAs($admin);$w=\App\Modules\WorkOrders\WorkOrderRepository::class;$p=\App\Modules\Production\ProductionRepository::class;$r=\App\Modules\Delivery\DeliveryRepository::class;$line=$w::lines((int)$base['id'])[0];
-  $wo=$w::save(['project_id'=>$base['project_id'],'zone_id'=>$base['zone_id'],'discipline'=>'SP','date'=>day(0),'location_ref'=>'Fictional tower delivery training','repeat_count'=>1,'order_type'=>'sample','routes'=>['assembly'],'deliver_to'=>'site','expected_delivery'=>day(14),'notes'=>'Fictional delivery work order — training','mto_ids'=>array_column($w::mtos((int)$base['id']),'mto_id')]);
+  $wo=$w::save(['project_id'=>$base['project_id'],'zone_id'=>$base['zone_id'],'discipline'=>'SP','date'=>day(0),'location_ref'=>'Fictional tower delivery training','repeat_count'=>1,'order_type'=>'sample','routes'=>['assembly'],'deliver_to'=>'site','expected_delivery'=>day(14),'notes'=>'Fictional delivery work order — training','mto_ids'=>demoProductionMtos(array_column($w::mtos((int)$base['id']),'mto_id'))]);
   $wl=$w::saveLine($wo,['project_item_id'=>$line['project_item_id'],'qty_per_location'=>4,'notes'=>'Fictional finished unit delivery examples'],'Fictional delivery training allocation');$a=$w::submit($wo);actAs($ops);Approval::decide($a,'approve','Fictional delivery outputs reviewed');Approval::decide($a,'approve','Fictional delivery work order approved');actAs($admin);
-  $eligible=array_filter($p::eligible($wo,$wl),fn($u)=>!DB::value('SELECT id FROM production_units WHERE project_item_unit_id=? AND deleted_at IS NULL',[$u['id']]));$uids=array_column(array_slice(array_values($eligible),0,4),'id');if(count($uids)!==4)throw new RuntimeException('Four unassigned fictional units required for delivery training.');$assign=$p::assign($wo,$wl,$uids,'Fictional delivery production allocation');
+  demoFactoryHandover($wo);$eligible=array_filter($p::eligible($wo,$wl),fn($u)=>!DB::value('SELECT id FROM production_units WHERE project_item_unit_id=? AND deleted_at IS NULL',[$u['id']]));$uids=array_column(array_slice(array_values($eligible),0,4),'id');if(count($uids)!==4)throw new RuntimeException('Four unassigned fictional units required for delivery training.');$assign=$p::assign($wo,$wl,$uids,'Fictional delivery production allocation');
   foreach($assign as $id)foreach(array_keys($p::STAGES) as $stage){$log=$p::start($id,$stage,'Fictional dispatch staging area','Fictional finished-unit training stage','Fictional delivery production stage started');$p::complete($id,$log,'Fictional delivery production stage completed');}
   $paper=function(string $entity,int $id,string $title){$file=demoPdf($title);Attachments::store($file,$entity,$id,'scan');unlink($file['tmp_name']);};
   $header=['work_order_id'=>$wo,'date'=>day(0),'expected_at'=>day(1).' 12:00:00','destination'=>'Fictional Capital Towers — east site gate','vehicle'=>'DEMO-46','driver_name'=>'Fictional training driver','driver_phone'=>'00000000000'];
@@ -976,8 +979,8 @@ function seedSiteWorkDemo(): void
  if(!$base||DB::value("SELECT id FROM site_work_records WHERE notes='Fictional approved installation — training' AND deleted_at IS NULL"))return;
  $admin=(int)DB::value('SELECT u.id FROM users u JOIN roles r ON r.id=u.role_id WHERE r.is_super=1 AND u.is_active=1 LIMIT 1');$ops=(int)DB::value("SELECT id FROM users WHERE username='m.adel' AND name='Mina Adel'");if(!$admin||!$ops)return;
  DB::transaction(function()use($base,$admin,$ops){actAs($admin);$w=\App\Modules\WorkOrders\WorkOrderRepository::class;$p=\App\Modules\Production\ProductionRepository::class;$d=\App\Modules\Delivery\DeliveryRepository::class;$r=\App\Modules\SiteWorks\SiteWorkRepository::class;$o=\App\Modules\Outputs\OutputRepository::class;$source=$w::lines((int)$base['id'])[0];$original=$o::find((int)$source['project_item_id']);$input=array_intersect_key($original,$o::fields());$input['item_code']='SITE-DEMO';$input['qty']=3;$input['notes']='Fictional site installation units — training';$output=$o::save($input);$uids=array_column($o::units($output),'id');
-  $wo=$w::save(['project_id'=>$base['project_id'],'zone_id'=>$base['zone_id'],'discipline'=>'BR','date'=>day(0),'location_ref'=>'Fictional site training elevation','repeat_count'=>1,'order_type'=>'sample','routes'=>['assembly'],'deliver_to'=>'site','expected_delivery'=>day(14),'expected_installation'=>day(21),'notes'=>'Fictional site installation work order — training','mto_ids'=>array_column($w::mtos((int)$base['id']),'mto_id')]);$wl=$w::saveLine($wo,['project_item_id'=>$output,'qty_per_location'=>3],'Fictional site training output allocation');$a=$w::submit($wo);actAs($ops);Approval::decide($a,'approve','Fictional site outputs reviewed');Approval::decide($a,'approve','Fictional site work order approved');actAs($admin);
-  $assigned=$p::assign($wo,$wl,$uids,'Fictional site physical identities assigned');foreach($assigned as $id)foreach(array_keys($p::STAGES) as $stage){$log=$p::start($id,$stage,'Fictional site training factory bench','Fictional completed training stage','Fictional site production started');$p::complete($id,$log,'Fictional site production stage complete');}
+  $wo=$w::save(['project_id'=>$base['project_id'],'zone_id'=>$base['zone_id'],'discipline'=>'BR','date'=>day(0),'location_ref'=>'Fictional site training elevation','repeat_count'=>1,'order_type'=>'sample','routes'=>['assembly'],'deliver_to'=>'site','expected_delivery'=>day(14),'expected_installation'=>day(21),'notes'=>'Fictional site installation work order — training','mto_ids'=>demoProductionMtos(array_column($w::mtos((int)$base['id']),'mto_id'))]);$wl=$w::saveLine($wo,['project_item_id'=>$output,'qty_per_location'=>3],'Fictional site training output allocation');$a=$w::submit($wo);actAs($ops);Approval::decide($a,'approve','Fictional site outputs reviewed');Approval::decide($a,'approve','Fictional site work order approved');actAs($admin);
+  demoFactoryHandover($wo);$assigned=$p::assign($wo,$wl,$uids,'Fictional site physical identities assigned');foreach($assigned as $id)foreach(array_keys($p::STAGES) as $stage){$log=$p::start($id,$stage,'Fictional site training factory bench','Fictional completed training stage','Fictional site production started');$p::complete($id,$log,'Fictional site production stage complete');}
   $paper=function(string $entity,int $id,string $title){$file=demoPdf($title);Attachments::store($file,$entity,$id,'scan');unlink($file['tmp_name']);};$review=function(int $a)use($admin,$ops){actAs($ops);Approval::decide($a,'approve','Fictional independent site review');actAs($admin);};
   $dn=$d::create(['work_order_id'=>$wo,'date'=>day(0),'expected_at'=>day(1).' 12:00:00','destination'=>'Fictional Capital Towers — site training elevation','vehicle'=>'DEMO-SITE','driver_name'=>'Fictional training driver','notes'=>'Fictional installation delivery — training'],'Fictional installation units delivered');$d::add($dn,$uids,'Fictional site training shipment identities');$paper('delivery_note',$dn,'Fictional signed installation delivery');$review($d::submit($dn,'Fictional site training dispatch submitted'));$c=$d::createReceipt($dn,array_column($d::items($dn),'id'),'accepted','Fictional site receiver','Fictional units received intact for installation training','Fictional site training acceptance recorded');$paper('delivery_receipt',$c,'Fictional signed installation site acceptance');$review($d::submitReceipt($c,'Fictional signed installation site receipt submitted'));
   $header=['project_id'=>$base['project_id'],'kind'=>'installation','handover_type'=>'partial','due_at'=>day(14),'team'=>'Fictional installation team A','client_rep'=>'Fictional client representative'];

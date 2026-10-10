@@ -71,10 +71,10 @@ grow as new parts of the system are finished.
 | Master data | Departments, units, finishes, systems, categories, warehouses, vendors, contacts, clients and sub-clients, materials, products with BOM, company assets |
 | Commercial | Leads (enquiries), estimation, quotations with revisions and approval |
 | Projects | Project register, zones, team, documents, stage plans with late approval, output items, permanent physical piece identities and material estimates |
-| Production | Physical-unit assignments, ordered stage progress, late completion approval, retained histories, QR labels, signed dispatch, partial site receiving, installation inspection and partial/final handover |
-| Technical office | Site visits, measured openings, submittal packages, internal review, consultant responses, revisions, overdue reminders, approved MTOs, work orders, linked output lists, factory/site indents, cutting lists, bar proposals and glass orders |
+| Production | Posted factory-handover checks before cutting, physical-unit assignments, ordered stage progress, late completion approval, retained histories, QR labels, signed dispatch, partial site receiving, installation inspection and partial/final handover |
+| Technical office | Signed-contract release controls, explicit consultant approval links on MTOs, site visits, measured openings, submittal packages, internal review, consultant responses, revisions, overdue reminders, approved MTOs, work orders, linked output lists, factory/site indents, cutting lists, bar proposals and glass orders |
 | Warehouse stock | Opening counts, partial goods receipts, stock balances and reservations, approved project/department/sample issues, returns to store and supplier, external processing with SKU conversion and partial returns, count corrections, reconciliation and minimum-stock reminders |
-| Purchasing | Purchase requests, warehouse stock checks, budget commitments, RFQs, supplier comparison, purchase orders and approval |
+| Purchasing | Purchase requests, warehouse stock checks, budget commitments, RFQs, supplier comparison, purchase orders and approval, representative pickup assignments and signed collection records |
 | Contracts | Project contracts, signing, time/value/scope extensions with approval |
 | Budgets | Project budgets with finance approval and approved increases |
 | Finance accounts | Safes, bank accounts, approved opening balances and adjustments, account ledgers, cheque books, issued/received cheques, clearance, bounce reversals, due reminders, beneficiaries, approved transfers, vendor bills, payment vouchers, employee advances, receipt settlements, cash returns, budget actuals, progress billings, client invoices, collections, aging reports and ledger reconciliation |
@@ -85,7 +85,15 @@ grow as new parts of the system are finished.
 
 ```
 Lead (enquiry) → Quotation → Commercial approval → Sent to client → Client accepts
-      → Project → Contract → Contract signed → Budget → Finance approval
+      → Project → Contract signed → Budget approved / Output items / Team
+      → Site visit / Shop drawings and submittals → Consultant approval
+      → MTO with approved links → Technical check and Operations approval
+      ├─ Purchase request → Stock check → Approval → RFQ → Supplier selection
+      │      → PO approval → Supplier pickup/delivery → Goods receipt / Payment
+      └─ Work order approval → Cutting/glass instructions → Factory indent
+             → Signed store issue posted → Production → Assembly → Quality
+             → Signed dispatch → Accepted site receipt → Installation inspection
+             → Handover → Certified billing / Client invoice → Collection
 ```
 
 ---
@@ -358,10 +366,14 @@ A client can have **sub-clients**, for example a developer with several compound
 
 On a client page:
 - **Separate** shows only this client.
-- **Total (with sub-clients)** shows the client together with all its sub-clients and their contacts.
+- **Total (with sub-clients)** appears only when the client has accessible sub-clients, including nested descendants, and shows their combined details and contacts. A client without accessible sub-clients opens directly to its details; an old Total link redirects there.
 - **Add sub-client** creates a sub-client already linked to this client.
 
 ![Client detail](user-guide/img/09-client-detail.png)
+
+A client without sub-clients has no Separate/Total switch:
+
+![Client without sub-clients](user-guide/img/232-client-without-subclients.png)
 
 A client with sub-clients, contacts or projects can't be deleted.
 
@@ -584,6 +596,18 @@ sidebar provides **Technical office** directly.
 ---
 
 ### 9.6 Material takeoffs (MTO)
+
+Before releasing technical packages, record the project's signed contract. Draft preparation can start earlier,
+but requesting submittal review, sending it to the consultant and final internal approval all require signing.
+
+On an editable MTO, open **Approved drawings and submittals**. Select **Current approved drawings and submittals**,
+enter **Reason for updating approval links**, and click **Save approved submittal links**. Include the shop drawings
+and every other applicable package. **Approved as noted** is accepted; review the consultant's notes before release.
+The system checks the signed contract and each linked current approval both when you request MTO approval and
+when the last approver signs off. A later drawing revision can block a pending MTO: withdraw it and update its links.
+New MTO revisions copy the links for review. Only people who can view a submittal can see its details.
+
+![Draft MTO with consultant approval links](user-guide/img/229-workflow-mto-links.png)
 
 An MTO records the quantities needed for a project and keeps an approved copy for purchasing. Open
 **Technical office → Material takeoffs** or **MTO list** on the project page.
@@ -885,6 +909,18 @@ A purchase order copies the selected supplier offer and sends it through approva
   Received or later-used orders cannot be cancelled. Only unused, unreviewed drafts can be deleted.
 - One active order is allowed per purchase request. Its RFQ selection and request cannot be cleared or cancelled
   while the order is active. Cancelled orders retain history and allow a replacement.
+
+**Purchasing representative pickup**
+
+On an approved order, use **Purchasing representative pickups**. Select the **Purchasing representative**,
+enter the **Pickup reference**, notes and a reason, then click **Assign material pickup**. Upload that assignment's
+signed supplier collection paper using **Scanned paper**, enter **Collection reference / reason**, and click
+**Record material collection** when the pickup happens. The system records the actual time and retains the papers.
+Use separate records for partial pickups; quantities remain on their signed papers. Delete an unused assignment
+with a reason if it needs replacing. Collected pickups cannot be changed or deleted and prevent order cancellation.
+Supplier delivery can go directly to Goods receipts. Pickup records do not increase warehouse stock or record payment.
+
+![PO pickup assignment and signed collection](user-guide/img/230-workflow-pickup.png)
 
 **Warehouse copies and reminders**
 
@@ -1355,6 +1391,13 @@ starts, fabrication instructions cannot be added, changed or revised.
 
 ![Planned production assignment](user-guide/img/186-production-planned.png)
 
+**Complete material handover before cutting.** Prepare factory indents for the work-order batch, approve them,
+and post signed store issues for every positive requested line. All active factory indents must be fully handed over
+before a new cutting stage can start. Pending issues, reservations and quantities returned to store do not count.
+If an indent belongs to a later batch, keep that batch on its own work order. Engineering staff still determine the
+correct batch quantities and materials; this check does not calculate material sufficiency from physical-unit counts.
+Already-started progress stays in history if material is returned later.
+
 **Record each stage in order.** Open an assignment. Select the next **Production stage**, enter **Factory
 location**, optional **Stage notes** and a reason, then choose **Start stage**. Record **Complete stage**
 with a completion reason when the physical work finishes. Follow cutting, fabrication, assembly/glazing and
@@ -1579,9 +1622,11 @@ A **lead** is a new enquiry or tender. It moves through: **New → Estimating �
 
 1. **Leads → New lead.** Enter the project name and choose the client. If the client is not registered yet, type
    the name under **Prospective client name**.
-2. Choose the **Sales owner** and the **Assigned estimator**, and set the **Estimation due date**. The estimator is
+2. Choose the **Sales owner** and the **Assigned estimator**, and set the **Estimation due date**. Sales keeps its own sales-owner assignment and can select an active estimator who can prepare quotations, when granted **Assign an estimator to accessible leads** (enabled for Sales by default). The estimator is
    notified and the date appears in their deadlines.
 3. If the job is lost, click **Close as lost** and give the reason.
+
+![Sales assigning an estimator](user-guide/img/231-workflow-sales-handoff.png)
 
 ![Lead detail](user-guide/img/17-lead-detail.png)
 
@@ -2479,6 +2524,7 @@ These parts are planned and will be added to this guide when they are ready:
 
 | Date | Change |
 |------|--------|
+| 2026-10-10 | Added signed-contract release controls, explicit approved drawing/submittal links on MTOs, posted factory handover before cutting, and representative pickup evidence on purchase orders. |
 | 2026-10-07 | First version: foundation, master data, projects, leads/quotations, contracts and budgets (Phases 0 – 2.4). |
 | 2026-10-07 | Added stage plans, late completion, dashboard deadlines, output items, dimension-based BOM estimates and permanent physical units (Phases 2.5–2.6), with fictional examples and screenshots. |
 | 2026-10-07 | Added site visits, measured openings, internal submittal review, consultant responses, late approval and revisions (Phase 3.1), with fictional examples and five screenshots. |
@@ -2519,3 +2565,10 @@ These parts are planned and will be added to this guide when they are ready:
 | 2026-10-09 | Section 18.1: resignation drafts, signed Finance checklist, independent HR clearance, live obligations, linked login disablement, reminders and exports; five new fictional screenshots and refreshed Employee entry/detail. |
 
 | 2026-10-09 | Section 3: role-based operational overview and fourteen defined current KPI counts with scoped exports. Section 18.2: people activity metadata and filters. Five new fictional screenshots; Dashboard, limited-role and Employees entry refreshed. |
+
+
+## Company workflow role test sheet
+
+The [workflow testing PDF](ALU-ADAMS-Workflow-Test-Sheet.pdf) keeps the supplied chart wording, adds the exact page/action and account handoffs, and includes email/password details for 17 dedicated development users. The [editable sheet](WORKFLOW-ROLE-TEST-SHEET.md) explains clean-project setup and independent reviews. The original chart is appended to the PDF.
+
+Create or verify these local accounts with `docker compose exec -T --user www-data app php bin/seed-workflow-users.php`; verify assigned actions with `docker compose exec -T --user www-data app php bin/check-workflow-users.php`. Account setup refuses production and preserves existing personal credentials.

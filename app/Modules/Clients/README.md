@@ -14,7 +14,7 @@ After soft deletion its code is reusable. Writes update audit history and global
 
 Separate shows the client's fields, direct sub-clients, direct contacts and documents. Total lists the root
 and descendants plus their contacts, with family-filtered CSV/XLSX/PDF exports. Only accessible client rows
-are shown; visible descendants below a restricted intermediate still appear. Documents remain per client.
+are shown; visible descendants below a restricted intermediate still appear. Documents remain per client. The Separate/Total switch appears only when the scoped family includes a descendant; direct Total URLs otherwise redirect to details. This also avoids revealing restricted sub-client relationships.
 Projects/contracts/financial roll-ups follow when those modules exist.
 
 Sales defaults to own records (`created_by`) for view/create/edit. View/edit/delete/export are scoped

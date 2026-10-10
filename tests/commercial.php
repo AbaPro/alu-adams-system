@@ -81,7 +81,7 @@ try {
     $admin = (int) DB::value('SELECT u.id FROM users u JOIN roles r ON r.id=u.role_id WHERE r.is_super=1 AND u.is_active=1 AND u.deleted_at IS NULL LIMIT 1');
     [$adminSid, $token] = sessionFor($admin); $sessions[] = $adminSid;
     foreach (['estimator' => ['leads.view'=>'assigned','leads.edit'=>'assigned','quotations.view'=>'assigned','quotations.create'=>'assigned','quotations.edit'=>'assigned','quotations.submit'=>'all','quotations.send'=>'assigned','quotations.export'=>'assigned','quotations.import'=>'all'],
-        'sales'=>['leads.view'=>'own','leads.create'=>'own','leads.edit'=>'own','leads.export'=>'own','quotations.view'=>'own','quotations.export'=>'own'],
+        'sales'=>['leads.assign_estimator'=>'own','leads.view'=>'own','leads.create'=>'own','leads.edit'=>'own','leads.export'=>'own','quotations.view'=>'own','quotations.export'=>'own'],
         'viewer'=>['quotations.view'=>'all'], 'approver'=>['quotations.approve'=>'all','quotations.view'=>'all'],
         'own'=>['quotations.view'=>'own','quotations.edit'=>'own','quotations.export'=>'own'],
         'export_own'=>['quotations.view'=>'all','quotations.export'=>'own'], 'denied'=>[]] as $kind=>$grants) {
@@ -101,6 +101,26 @@ try {
     [$status]=http('/leads',$actors['sales'][0],['name'=>'Prospect ' . $stamp,'client_snapshot'=>'Prospect company','sales_user_id'=>$actors['sales'][2],'_token'=>$actors['sales'][1]]);
     $prospect=(int) DB::value('SELECT id FROM leads WHERE name=?',['Prospect ' . $stamp]); check($status===302 && $prospect,'Sales creates own prospect without client record');
     [$status]=http('/leads',$actors['sales'][0],['name'=>'Forbidden ' . $stamp,'client_snapshot'=>'Prospect','sales_user_id'=>$actors['own'][2],'_token'=>$actors['sales'][1]]); check($status===422,'Sales cannot forge assignment to another owner');
+    $handoff=['code'=>'COMM-HANDOFF-'.$stamp,'name'=>'Sales handoff '.$stamp,'client_snapshot'=>'Prospect company','sales_user_id'=>$actors['sales'][2],'estimator_user_id'=>$actors['estimator'][2]];
+    [$status]=http('/leads',$actors['sales'][0],$handoff+['_token'=>$actors['sales'][1]]);
+    $handoffId=(int)DB::value('SELECT id FROM leads WHERE code=?',[$handoff['code']]);
+    check($status===302 && $handoffId && DB::value('SELECT status FROM leads WHERE id=?',[$handoffId])==='estimating','Sales can create own lead and hand off to a qualified estimator');
+    [$status]=http('/leads/'.$handoffId,$actors['estimator'][0]); check($status===200,'Selected estimator can open the Sales handoff');
+    $prospectData=['name'=>'Prospect '.$stamp,'client_snapshot'=>'Prospect company','sales_user_id'=>$actors['sales'][2],'estimator_user_id'=>$actors['estimator'][2]];
+    [$status]=http('/leads/'.$prospect,$actors['sales'][0],$prospectData+['_token'=>$actors['sales'][1]]); check($status===302 && (int)DB::value('SELECT estimator_user_id FROM leads WHERE id=?',[$prospect])===$actors['estimator'][2],'Sales can assign an estimator after saving its own prospect');
+    [$status]=http('/leads/'.$prospect,$actors['sales'][0],array_replace($prospectData,['sales_user_id'=>$actors['own'][2],'_token'=>$actors['sales'][1]])); check($status===422,'Estimator handoff does not permit changing Sales ownership');
+    [$status]=http('/leads/'.$prospect,$actors['sales'][0],array_replace($prospectData,['estimator_user_id'=>$actors['viewer'][2],'_token'=>$actors['sales'][1]])); check($status===422,'Sales cannot assign a user without quotation preparation access');
+    [$status]=http('/leads/'.$handoffId,$actors['estimator'][0],array_replace($handoff,['estimator_user_id'=>null,'_token'=>$actors['estimator'][1]])); check($status===422,'Assigned estimator cannot reassign without handoff permission');
+    DB::run('DELETE FROM role_permissions WHERE role_id=? AND permission_id=(SELECT id FROM permissions WHERE `key`=?)',[$roles[1],'leads.assign_estimator']);
+    [$status]=http('/leads/'.$prospect,$actors['sales'][0],array_replace($prospectData,['estimator_user_id'=>null,'_token'=>$actors['sales'][1]])); check($status===422,'Removing the handoff permission prevents reassignment');
+    DB::run('INSERT INTO role_permissions (role_id,permission_id,scope) SELECT ?,id,? FROM permissions WHERE `key`=?',[$roles[1],'own','leads.assign_estimator']);
+    [$status]=http('/leads/'.$prospect,$actors['sales'][0],array_replace($prospectData,['estimator_user_id'=>null,'_token'=>$actors['sales'][1]])); check($status===302,'Sales can clear an estimator within its own lead scope');
+    $foreign=array_replace($handoff,['code'=>'COMM-FOREIGN-'.$stamp,'sales_user_id'=>$actors['own'][2]]);
+    [$status]=http('/leads',$adminSid,$foreign+['_token'=>$token]); $foreignId=(int)DB::value('SELECT id FROM leads WHERE code=?',[$foreign['code']]); check($status===302 && $foreignId,'Unrelated lead fixture created');
+    [$status]=http('/leads/'.$foreignId,$actors['sales'][0],array_replace($foreign,['estimator_user_id'=>null,'_token'=>$actors['sales'][1]])); check($status===404,'Estimator handoff permission does not expose another Sales owner’s lead');
+    DB::update('users',['is_active'=>0],'id=?',[$actors['estimator'][2]]);
+    [$status]=http('/leads/'.$prospect,$actors['sales'][0],$prospectData+['_token'=>$actors['sales'][1]]); check($status===422,'Sales cannot assign an inactive estimator');
+    DB::update('users',['is_active'=>1],'id=?',[$actors['estimator'][2]]);
     [$status]=http('/leads/' . $lead,$actors['estimator'][0],$base+['status'=>'won','_token'=>$actors['estimator'][1]]); check($status===422,'Lead workflow status cannot be forged');
     [$status]=http('/leads/' . $lead,$actors['sales'][0]); check($status===200,'Sales sees owned lead');
     [$status]=http('/leads/' . $lead,$actors['estimator'][0]); check($status===200,'Estimator sees assigned lead');

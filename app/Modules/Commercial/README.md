@@ -13,7 +13,7 @@ for contracts in Phase 2.3. Close as lost requires a reason and no pending/appro
 Statuses cannot be posted as editable fields. Leads with quotations cannot be deleted or change their client.
 
 Sales defaults to own leads (creator or sales owner); estimation defaults to assigned (creator, sales owner,
-estimator). Restricted editors preserve assignments; unrestricted editors manage them. New client assignments
+estimator). Restricted editors preserve the sales owner. The separate leads.assign_estimator permission (Sales defaults to own) allows estimator handoff on leads within its own action scope, on creation or edit. Eligible targets are active users with effective quotations.view and quotations.create access; per-user denials are respected. Restricted editors without this permission preserve the estimator. Unrestricted editors retain full assignment management. New client assignments
 require client view scope. Existing restricted links can be preserved; client names are hidden where inaccessible.
 
 ## Quotations, prices and revisions

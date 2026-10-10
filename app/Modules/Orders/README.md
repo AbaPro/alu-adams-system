@@ -80,3 +80,6 @@ and derive partially_received/received status atomically with stock. Rejected un
 GRNs preserve PR budget allocations and reservation quantities; A16/A18 resolve as orders complete.
 Posted receipts/evidence freeze. Even rejection-only posted delivery references protect PO cancellation.
 See ../Receiving/README.md and tests/receiving.php.
+
+## Purchasing representative pickup
+Migration 0043 adds purchase_order_collections. The new purchases.po.collect grant defaults to Purchasing/Supply/Admin and intersects PO view plus independent action scope. On an outstanding approved order, create a pickup assignment for an active user with reference, notes and reason. Its own protected scan is required before immutable server-timed collection. Multiple partial pickups retain quantities in their signed papers; GRNs remain quantitative receipt authority. No stock, payment or budget effect. Unused drafts soft-delete; live pickup records block PO cancellation, archived drafts do not. Each entity owns locked attachments and audit history inside its PO; no sidebar entry. Supplier-delivered loads need no representative pickup.

@@ -3,6 +3,7 @@ declare(strict_types=1);
 // Local Docker only: docker compose exec -T --user www-data app php tests/production.php
 require dirname(__DIR__) . '/app/bootstrap.php';
 ob_start();
+require __DIR__.'/workflow_fixtures.php';
 use App\Core\{App, DB, HttpException, Menu, Router, Storage};
 use App\Modules\Clients\ClientRepository;
 function check(bool $ok, string $message): void
@@ -79,7 +80,7 @@ $act=function(int $id){$_SESSION=['user_id'=>$id];(new ReflectionClass(Auth::cla
 $admin=(int)DB::value('SELECT u.id FROM users u JOIN roles r ON r.id=u.role_id WHERE r.is_super=1 AND u.is_active=1 LIMIT 1');$ops=(int)DB::value("SELECT id FROM users WHERE username='m.adel'");[$sid,$token]=sessionFor($admin);$act($admin);$reason='Fictional production verification reason';$persistent=0;
 if(($argv[1]??'')==='--assignment-worker'){$act((int)$argv[2]);DB::pdo()->beginTransaction();DB::value('SELECT COUNT(*) FROM production_units');echo "READY\n";ob_flush();flush();fgets(STDIN);try{$ids=R::assign((int)$argv[3],(int)$argv[4],[(int)$argv[5]],'Fictional concurrent unit assignment');DB::pdo()->commit();echo 'DONE:'.$ids[0]."\n";}catch(HttpException $e){DB::pdo()->rollBack();echo 'BLOCKED:'.$e->status."\n";}ob_end_flush();exit;}
 $base=DB::one("SELECT * FROM work_orders WHERE notes='Fictional production work order — training' AND deleted_at IS NULL");if(!$base)throw new RuntimeException('Run the fictional demo seed first.');$bl=W::lines((int)$base['id'])[0];$planned=DB::all("SELECT * FROM project_item_units WHERE project_item_id=? AND status='planned' AND deleted_at IS NULL ORDER BY serial",[$bl['project_item_id']]);
-$make=function(int $qty)use($base,$bl,$ops,$admin,$act){$id=W::save(['project_id'=>$base['project_id'],'zone_id'=>$base['zone_id'],'discipline'=>'BR','date'=>date('Y-m-d'),'location_ref'=>'Fictional production fixture','repeat_count'=>1,'order_type'=>'sample','routes'=>['assembly'],'deliver_to'=>'factory','expected_delivery'=>date('Y-m-d',strtotime('+7 days')),'mto_ids'=>array_column(W::mtos((int)$base['id']),'mto_id')]);$line=W::saveLine($id,['project_item_id'=>$bl['project_item_id'],'qty_per_location'=>$qty],'Fictional production fixture allocation');$a=W::submit($id);$act($ops);Approval::decide($a,'approve');Approval::decide($a,'approve');$act($admin);return [$id,$line];};
+$make=function(int $qty)use($base,$bl,$ops,$admin,$act){$id=W::save(['project_id'=>$base['project_id'],'zone_id'=>$base['zone_id'],'discipline'=>'BR','date'=>date('Y-m-d'),'location_ref'=>'Fictional production fixture','repeat_count'=>1,'order_type'=>'sample','routes'=>['assembly'],'deliver_to'=>'factory','expected_delivery'=>date('Y-m-d',strtotime('+7 days')),'mto_ids'=>array_column(W::mtos((int)$base['id']),'mto_id')]);$line=W::saveLine($id,['project_item_id'=>$bl['project_item_id'],'qty_per_location'=>$qty],'Fictional production fixture allocation');$a=W::submit($id);$act($ops);Approval::decide($a,'approve');Approval::decide($a,'approve');$act($admin);WorkflowFixtures::handover($id);return [$id,$line];};
 try{
  DB::pdo()->beginTransaction();[$wo,$line]=$make(3);[$other,$otherLine]=$make(1);$uids=array_column(array_slice($planned,0,3),'id');
  $counts=DB::one('SELECT (SELECT COUNT(*) FROM stock_movements) AS stock,(SELECT COUNT(*) FROM budget_consumption) AS budget');

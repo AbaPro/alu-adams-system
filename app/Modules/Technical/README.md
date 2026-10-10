@@ -83,3 +83,6 @@ Disposable integration fixtures cover measurements/snapshots, scopes, immutable 
 approval, late responses, evidence locks, alarms/deadlines, atomic imports, exports and navigation. Tests never
 globally scan alarms or send SMTP. `bin/seed-demo.php` supplies idempotent fictional training examples and
 refuses production. Real company technical sheets and document templates remain unavailable. MTO is next.
+
+## Signed-contract release prerequisite
+Internal submittal review, final internal approval and consultant submission now require a live signed contract under the project lock. Draft preparation and site observations remain available earlier. No contract price/read grant is needed for this internal eligibility check. MTOs explicitly retain approved consultant revision links; see Mto/README.md.

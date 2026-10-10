@@ -57,6 +57,7 @@ final class SubmittalRepository
     {
         return DB::transaction(function () use ($id) {
             $r=self::find($id,self::PREFIX . 'submit',true) ?? throw new HttpException(404,'Submittal not found.'); self::assertDraft($r);
+            TechnicalRepository::requireSignedContract((int)$r['project_id']);
             $required=(array)setting('technical.submittals.required_documents',['shop_drawing'=>['drawing'],'sample'=>['photo'],'material_approval'=>['document'],'calc'=>['document']]); self::documents($id,'submittal',(array)($required[$r['type']] ?? []));
             if ($r['response_due_at']<date('Y-m-d')) { throw new HttpException(422,'Choose a current or future response deadline before review.'); }
             $a=Approval::request('submittal','submittal',$id,$r['number'] . ' · Rev ' . $r['revision'] . ' · ' . $r['title'],['payload'=>['number'=>$r['number'],'revision'=>$r['revision'],'type'=>$r['type'],'title'=>$r['title'],'consultant'=>$r['consultant'],'response_due_at'=>$r['response_due_at']],'url'=>route('technical.submittals.show',['id'=>$id])]);
@@ -73,13 +74,14 @@ final class SubmittalRepository
     public static function decideReview(array $a, bool $approved): void
     {
         $r=self::approvalRecord($a); if (!$r['is_current'] || $r['status']!=='pending_review' || (int)$r['approval_id']!==(int)$a['id']) { throw new HttpException(409,'Internal approval is no longer current.'); }
-        if ($approved) { TechnicalRepository::project((int)$r['project_id']); }
+        if ($approved) { TechnicalRepository::project((int)$r['project_id']); TechnicalRepository::requireSignedContract((int)$r['project_id']); }
         self::state($r,['status'=>$approved ? 'ready' : 'draft','internally_approved_at'=>$approved ? date('Y-m-d H:i:s') : null],$a['decision_note'] ?? null);
     }
     public static function send(int $id, string $reason): void
     {
         DB::transaction(function () use ($id,$reason) {
             $r=self::find($id,self::PREFIX . 'submit',true) ?? throw new HttpException(404,'Submittal not found.'); if (!$r['is_current'] || $r['status']!=='ready') { throw new HttpException(409,'Internal approval is required before consultant submission.'); }
+            TechnicalRepository::requireSignedContract((int)$r['project_id']);
             if ($r['response_due_at']<date('Y-m-d')) { throw new HttpException(409,'The response deadline has passed. Return to draft and review a new deadline.'); }
             self::state($r,['status'=>'submitted','submitted_at'=>date('Y-m-d H:i:s'),'submitted_by'=>Auth::id()],$reason);
         });

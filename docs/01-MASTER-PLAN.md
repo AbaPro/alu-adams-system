@@ -198,3 +198,6 @@ current-count operational indicators with definitions and CSV/XLSX/PDF. Source c
 remain independent; HR activity authority never implies financial/private data or mutation rights. No employee
 performance scores, attendance, historical trends or combined currency totals. Dashboard owns report navigation,
 Employees also links activity. Phase 6 is complete. Next: Phase 7 optional integrations, starting with S3 storage.
+
+## Company workflow review — 10 October 2026
+The supplied workflow chart is implemented with signed-contract checks before technical release; explicit current approved drawing/submittal revision links checked at MTO submission and final approval; and fully posted factory-indent handover before new cutting starts. Purchasing representative assignments and signed collection events are recorded inside approved POs, independently of physical GRNs and payments. Interim billing remains contract/certification-based; no unconfirmed discipline, split-supplier or final-billing policies were introduced. See WORKFLOW-SYSTEM-REVIEW.md for the page-by-page workflow and remaining decisions.

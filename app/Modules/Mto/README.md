@@ -87,3 +87,6 @@ are idempotent and forbidden in production. Staff guide screenshots include a fr
 - `numbering.mto` may use `{zone}` / `{zone_compact}` (empty when the MTO has no zone).
 - The PDF is the company "Material Allocation" form on the shared frame (`Pdf::document`, `pdf/title`); `?priced=1`
   adds price columns for users who may see prices. Settings `pdf.mto.form_no` and `pdf.mto.version` print on it.
+
+## Company workflow controls (10 October 2026)
+Migration 0043 adds mto_submittals. Editable drafts explicitly select accessible same-project current approved/approved_as_noted packages, including at least one shop drawing before release. Submission and final approval require a signed contract and repeat every link's project/current/approval checks under the project lock. Draft link changes are audited; hidden existing links remain preserved. Revisions copy links; old approved evidence remains unchanged. Draft preparation remains allowed before signing. New tests: tests/workflow_prerequisites.php.

@@ -57,7 +57,8 @@ final class ProductionRepository
   return DB::transaction(function()use($id,$stage,$location,$notes,$reason){$r=self::find($id,'record',true)??throw new HttpException(404,'Production unit unavailable.');self::sources($r);$steps=array_keys(self::STAGES);$rank=array_search($r['status'],array_keys(self::STATES),true);
    if($rank===false||$rank>=4||$steps[$rank]!==$stage)throw new HttpException(409,'Start the next production stage in order.');
    if(DB::value('SELECT id FROM production_logs WHERE production_unit_id=? AND (status<>\'completed\' OR stage=?) FOR UPDATE',[$id,$stage]))throw new HttpException(409,'A stage is already active or recorded.');
-   $d=['production_unit_id'=>$id,'stage'=>$stage,'location'=>trim($location),'notes'=>$notes,'started_at'=>date('Y-m-d H:i:s'),'started_by'=>Auth::id(),'created_by'=>Auth::id()];$log=DB::insert('production_logs',$d);Audit::created('production_log',$log,$d+['reason'=>$reason]);
+   $handover=$stage==='cutting'?MaterialHandoverRepository::requireReady((int)$r['work_order_id']):null;
+   $d=['material_indent_id'=>$handover,'production_unit_id'=>$id,'stage'=>$stage,'location'=>trim($location),'notes'=>$notes,'started_at'=>date('Y-m-d H:i:s'),'started_by'=>Auth::id(),'created_by'=>Auth::id()];$log=DB::insert('production_logs',$d);Audit::created('production_log',$log,$d+['reason'=>$reason]);
    // Cutting is visible as soon as physical work starts; later stages advance on completion.
    if($stage==='cutting'){DB::update('production_units',['status'=>'cutting'],'id=?',[$id]);Audit::updated('production_unit',$id,$r,['status'=>'cutting'],$reason);}self::refreshUnit((int)$r['project_item_unit_id'],$location);self::reindex($id);return $log;
   });
