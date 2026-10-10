@@ -1,7 +1,7 @@
 # Work orders — Phase 5.1
 
-Open from Projects (register and project details) or Technical office. The latter is available to work-order-only
-readers, so no duplicate Work orders sidebar entry is needed. Each business field has a visible linked label.
+Open Work orders directly from the Technical office sidebar group or from Projects (register and details).
+Work-order-only readers see the direct register entry. Each business field has a visible linked label.
 
 Headers use AL/GL/FL/GI/ST/SP/BR disciplines, editable numbering `{project}-{zone}-{discipline}-{seq:2}`,
 processing route set, order type, location repeat count, dates and factory/site/other delivery instructions.

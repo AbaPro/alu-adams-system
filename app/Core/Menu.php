@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace App\Core;
 
-/** Main entry points only; secondary pages use their accessible parent, with permission-aware fallbacks. */
+/** Permission-aware register navigation grouped by department. */
 final class Menu
 {
     public static function build(): array
@@ -28,10 +28,6 @@ final class Menu
             if (isset($item['visible']) && !($item['visible'])()) {
                 continue;
             }
-            // Only declare a parent when that page actually links to this destination.
-            if (array_filter($item['parent_routes'] ?? [], [self::class, 'canAccessRoute'])) {
-                continue;
-            }
             $href = Router::url($item['route']);
             if (isset($seen[$href])) {
                 continue;
@@ -43,7 +39,20 @@ final class Menu
             $groups[$item['group'] ?? 'main']['items'][] = $item;
         }
 
+        // A nested register should highlight only its most specific navigation entry.
+        $activeLength = 0;
+        foreach ($groups as $group) {
+            foreach ($group['items'] as $item) {
+                if ($item['active']) {
+                    $activeLength = max($activeLength, strlen(parse_url($item['href'], PHP_URL_PATH) ?: '/'));
+                }
+            }
+        }
         foreach ($groups as &$group) {
+            foreach ($group['items'] as &$item) {
+                $item['active'] = $item['active'] && strlen(parse_url($item['href'], PHP_URL_PATH) ?: '/') === $activeLength;
+            }
+            unset($item);
             usort($group['items'], fn ($a, $b) => ($a['order'] ?? 100) <=> ($b['order'] ?? 100));
         }
         unset($group);

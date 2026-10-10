@@ -1,7 +1,7 @@
 # Material takeoffs — Phase 3.2
 
-MTO is inside Technical office, reached through Projects. MTO-only users see the Technical office fallback;
-there is no additional MTO sidebar item when either parent is reachable. Lines, BOM copying and imports are
+Material takeoffs is a direct entry under the Technical office sidebar group, also reachable from Projects.
+MTO-only users see that register directly. Lines, BOM copying and imports are
 child actions. Business fields have persistent visible labels.
 
 Migration 0018 adds mto_series, mtos and mto_items. Series fix project/number. Numbering uses

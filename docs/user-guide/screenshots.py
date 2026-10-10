@@ -300,6 +300,8 @@ def main(only: str = ""):
         ("106-transfers-new", "/finance/transfers/create", ("r.samir", DEMO_PASSWORD), transfer_autofill, True),
         ("01-login", "/login", None, None, False),
         ("02-dashboard", "/", ADMIN, None, False),
+        ("230-sidebar-expanded", "/", ADMIN, lambda page: page.locator('[data-nav-group="projects"]').evaluate('(el) => el.open = true'), False),
+        ("231-sidebar-collapsed", "/", ADMIN, lambda page: page.locator('[data-sidebar-toggle]').click(), False),
         ("03-search-suggest", "/", ADMIN, search_suggest, False),
         ("04-list-projects", "/projects", ADMIN, None, False),
         ("05-list-filters", "/projects", ADMIN, open_filters, False),
@@ -416,10 +418,10 @@ def main(only: str = ""):
         ("54-stock-movements", "/warehouse-stock/movements", ADMIN, None, False),
         ("48-mto-list", "/material-takeoffs", ADMIN, None, False),
         ("49-mto-detail", f"/material-takeoffs/{ids['mto']}", ADMIN, None, True),
-        ("43-technical-office", "/technical-office", ADMIN, None, False),
-        ("44-technical-visits", "/technical-visits", ADMIN, None, False),
+        ("43-technical-office", f"/technical-visits?f[project_id]={ids['project']}", ADMIN, None, False),
+        ("44-technical-visits", f"/technical-visits?f[project_id]={ids['project']}", ADMIN, None, False),
         ("45-technical-visit-detail", f"/technical-visits/{ids['visit']}", ADMIN, None, True),
-        ("46-technical-submittals", "/technical-submittals", ADMIN, None, False),
+        ("46-technical-submittals", f"/technical-submittals?f[project_id]={ids['project']}", ADMIN, None, False),
         ("47-technical-submittal-detail", f"/technical-submittals/{ids['submittal']}", ADMIN, None, True),
         ("42-stage-detail", f"/project-stages/{ids['stage']}", ADMIN, None, True),
         ("34-limited-user-dashboard", "/", ("n.kamal", DEMO_PASSWORD), None, False),
@@ -429,6 +431,7 @@ def main(only: str = ""):
         browser = p.chromium.launch()
         desktop = browser.new_context(viewport={"width": 1440, "height": 900}, color_scheme="light")
         page = desktop.new_page()
+        page.add_init_script("Object.keys(localStorage).filter(key => key.startsWith('aluadams.sidebar.')).forEach(key => localStorage.removeItem(key))")
         current = "none"
         for name, path, user, action, full in shots:
             if only and not any(part in name for part in only.split(",")):
@@ -443,6 +446,7 @@ def main(only: str = ""):
             settle(page)
             if action:
                 action(page)
+                settle(page)
             page.screenshot(path=str(OUT / f"{name}.png"), full_page=full)
             print("saved", name)
 

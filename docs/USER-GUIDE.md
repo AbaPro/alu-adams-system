@@ -129,7 +129,16 @@ temporary password; you can't skip this step.
 
 ![Dashboard](user-guide/img/02-dashboard.png)
 
-- **Sidebar (left):** the main areas you have access to. On a phone, tap the ☰ button to open it.
+- **Sidebar (left):** click a department name or arrow to expand its list of pages. Click again to close it.
+  Dividers separate the main sidebar items. Expanded page links sit in a slightly darker panel below the department name, with a divider between each link. Each page has an icon to help you find it. The current page’s department opens automatically. You only see pages your role allows.
+- **Collapse sidebar:** click the ☰ button in the top bar to show department icons and give the page more
+  room. Click it again to expand, or click a department icon to open its list. Your browser remembers your
+  sidebar and department choices.
+- **On a phone:** tap the ☰ button to open the menu. Use **Close menu** (×), tap outside it or press Escape to close it.
+
+![Expanded sidebar groups](user-guide/img/230-sidebar-expanded.png)
+
+![Collapsed sidebar](user-guide/img/231-sidebar-collapsed.png)
 - **Top bar:** global search, the 🔔 notifications bell and your account menu.
 - **Dashboard:** your starting page. **My deadlines** lists upcoming due dates for the records you are
   responsible for (for example estimation due dates, quotation validity and contract end dates).
@@ -525,11 +534,13 @@ capacity. Price information is not included.
 
 ### 9.5 Technical office
 
-Technical office records site findings and manages packages sent to consultants. Open **Projects → Technical
-office**, or use the site's visits and submittals on a project page. If your role cannot open Projects, the
-sidebar provides **Technical office** directly.
+Technical office records site findings and manages packages sent to consultants. Expand **Technical office**
+in the sidebar and open **Site visits** or **Submittals** directly. The same group contains **Material takeoffs**,
+**Work orders**, **Factory and site indents**, **Cutting lists and glass orders**, **Production progress** and
+**Delivery notes** when your role allows them. Project pages also link to their visits and submittals.
+The former Technical office landing page now opens your first accessible technical register.
 
-![Technical office entry](user-guide/img/43-technical-office.png)
+![Technical office sidebar and Site visits](user-guide/img/43-technical-office.png)
 
 #### Site visits and measurements
 
@@ -2524,6 +2535,7 @@ These parts are planned and will be added to this guide when they are ready:
 
 | Date | Change |
 |------|--------|
+| 2026-10-10 | Sections 3 and 9.5: expandable department lists with direct register access and page icons, including Site visits and Submittals; removed the Technical office landing page and kept old bookmarks working. Remembered desktop collapse and phone menu controls; refreshed navigation screenshots. |
 | 2026-10-10 | Added signed-contract release controls, explicit approved drawing/submittal links on MTOs, posted factory handover before cutting, and representative pickup evidence on purchase orders. |
 | 2026-10-07 | First version: foundation, master data, projects, leads/quotations, contracts and budgets (Phases 0 – 2.4). |
 | 2026-10-07 | Added stage plans, late completion, dashboard deadlines, output items, dimension-based BOM estimates and permanent physical units (Phases 2.5–2.6), with fictional examples and screenshots. |

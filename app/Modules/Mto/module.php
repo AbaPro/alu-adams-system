@@ -10,7 +10,7 @@ $lines=['number'=>$cols['number'],'revision'=>$cols['revision'],'line_no'=>['lab
 $where=fn()=>function(){[$q,$p]=R::scope();return ["r.deleted_at IS NULL AND s.deleted_at IS NULL AND p.deleted_at IS NULL AND ($q)",$p];};
 $routes[]=['POST','/material-takeoffs/{id}/submittals','MtoController@submittals',R::PREFIX.'edit','mto.submittals'];
 return ['key'=>'mto','name'=>'Material takeoffs','order'=>240,'permissions'=>$permissions,'routes'=>$routes,
- 'menu'=>[['group'=>'technical','label'=>'Material takeoffs','route'=>'mto.index','permission'=>R::PREFIX.'view','parent_routes'=>['technical.index','projects.index']]],
+ 'menu'=>[['group'=>'technical','label'=>'Material takeoffs','icon'=>'ruler-measure','route'=>'mto.index','permission'=>R::PREFIX.'view','parent_routes'=>['projects.index']]],
  'attachments'=>['mto'=>['view'=>R::PREFIX.'view','manage'=>R::PREFIX.'edit','exists'=>fn($id)=>R::find($id)!==null,'can_manage'=>fn($id)=>R::editable($id)!==null,'lock_manage'=>fn($id)=>R::lockDocuments($id)]],
  'audit_fields'=>['mto'=>['total_amount'=>R::PREFIX.'view_prices'],'mto_item'=>array_fill_keys(R::PRICES,R::PREFIX.'view_prices')],
  'approval_types'=>['mto'=>['label'=>'MTO review','steps'=>[['permission'=>R::PREFIX.'check','label'=>'Technical check'],['permission'=>R::PREFIX.'approve','label'=>'Operations approval']],'on_approve'=>fn($a)=>R::decide($a,true),'on_reject'=>fn($a)=>R::decide($a,false),'on_cancel'=>fn($a)=>R::decide($a,false)]],

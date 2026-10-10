@@ -26,18 +26,26 @@ $me = user();
 <body>
 <div class="app-shell" id="appShell">
   <aside class="app-sidebar" id="appSidebar">
+    <button class="app-sidebar-close d-lg-none" type="button" data-sidebar-close aria-label="<?= e(t('Close menu')) ?>"><?= icon('x') ?></button>
     <a class="app-brand" href="<?= url('/') ?>">
       <img src="<?= asset('img/logo-mark.png') ?>" alt="">
       <span><b>ALU</b> ADAMS</span>
     </a>
-    <nav class="app-nav">
+    <nav class="app-nav" aria-label="<?= e(t('Main navigation')) ?>">
       <?php foreach ($menu as $group): ?>
-        <?php if ($group['label']): ?><div class="app-nav-group"><?= e($group['label']) ?></div><?php endif; ?>
+        <?php if ($group['label']): ?>
+          <details class="app-nav-section" data-nav-group="<?= e($group['key']) ?>"<?= array_filter($group['items'], fn ($item) => $item['active']) ? ' open' : '' ?>>
+            <summary class="app-nav-heading" title="<?= e(t($group['label'])) ?>">
+              <?= icon($group['icon'] ?? 'folder') ?><span><?= e(t($group['label'])) ?></span><?= icon('chevron-down', 'app-nav-chevron') ?>
+            </summary>
+            <div class="app-nav-items">
+        <?php endif; ?>
         <?php foreach ($group['items'] as $item): ?>
-          <a href="<?= e($item['href']) ?>" class="app-nav-link<?= $item['active'] ? ' active' : '' ?>"<?= $item['active'] ? ' aria-current="page"' : '' ?>>
-            <?= icon($item['icon'] ?? 'point') ?><span><?= e($item['label']) ?></span>
+          <a href="<?= e($item['href']) ?>" title="<?= e(t($item['label'])) ?>" class="app-nav-link<?= $item['active'] ? ' active' : '' ?>"<?= $item['active'] ? ' aria-current="page"' : '' ?>>
+            <?= icon($item['icon'] ?? 'point') ?><span><?= e(t($item['label'])) ?></span>
           </a>
         <?php endforeach; ?>
+        <?php if ($group['label']): ?></div></details><?php endif; ?>
       <?php endforeach; ?>
     </nav>
   </aside>
@@ -45,7 +53,7 @@ $me = user();
 
   <div class="app-main">
     <header class="app-topbar">
-      <button class="btn btn-icon d-lg-none" type="button" data-sidebar-toggle aria-label="Menu"><?= icon('menu-2') ?></button>
+      <button class="btn btn-icon" type="button" data-sidebar-toggle aria-controls="appSidebar" aria-expanded="true" data-expand-label="<?= e(t('Expand sidebar')) ?>" data-collapse-label="<?= e(t('Collapse sidebar')) ?>" data-open-label="<?= e(t('Open menu')) ?>" data-close-label="<?= e(t('Close menu')) ?>" aria-label="<?= e(t('Collapse sidebar')) ?>"><?= icon('menu-2') ?></button>
       <form class="app-search" action="<?= url('/search') ?>" method="get" role="search">
         <?= icon('search') ?>
         <input type="search" name="q" placeholder="Search everything…" aria-label="Search" autocomplete="off" value="<?= e($_GET['q'] ?? '') ?>">

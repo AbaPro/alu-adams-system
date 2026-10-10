@@ -4,7 +4,21 @@ namespace App\Modules\Technical;
 use App\Core\{Controller, HttpException};
 final class TechnicalController extends Controller
 {
-    public function index(): void { if (!can(VisitRepository::PREFIX . 'view') && !can(SubmittalRepository::PREFIX . 'view') && !can('technical.mto.view') && !can('technical.work_orders.view')) { throw new HttpException(403,'You cannot open Technical office.'); } $this->view('technical::index',['title'=>t('Technical office')]); }
+    /** Keep old bookmarks working without an extra navigation hub. */
+    public function index(): void
+    {
+        foreach ([
+            'technical.visits.view' => 'technical.visits.index',
+            'technical.submittals.view' => 'technical.submittals.index',
+            'technical.mto.view' => 'mto.index',
+            'technical.work_orders.view' => 'work_orders.index',
+        ] as $permission => $route) {
+            if (can($permission)) {
+                $this->redirect(route($route));
+            }
+        }
+        throw new HttpException(403, 'You cannot open Technical office.');
+    }
     private function reason(): string { return $this->validate(['reason'=>'required|string|min:' . (int)setting('justification.min_length',15) . '|max:1000'])['reason']; }
     public function visits(): void { $this->view('technical::visits',['title'=>t('Site visits')]); }
     public function submittals(): void { $this->view('technical::submittals',['title'=>t('Submittals')]); }

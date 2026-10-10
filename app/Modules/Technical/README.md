@@ -1,8 +1,9 @@
 # Technical office — Phase 3.1
 
-Projects list/details owns Technical office navigation. A single sidebar fallback appears only when the user
-cannot reach Projects. Visits, measurements, submittals and imports stay inside this parent. All business
-fields have persistent visible labels.
+Site visits and Submittals are direct, permission-aware entries under the Technical office sidebar group.
+Project details retain filtered links. Measurements and imports stay within their owning register. The old
+Technical office hub URL redirects to the first permitted visits/submittals/MTO/work-order register, or denies
+access when none is permitted. All business fields have persistent visible labels.
 
 ## Visits and measurements
 

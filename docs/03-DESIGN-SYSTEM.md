@@ -87,19 +87,19 @@ are self-hosted in `public/assets/fonts`.
 
 - Sidebar collapses to icons. Mobile uses an off-canvas drawer. Site/warehouse users will use phones, so
   receiving, delivery-note signing and uploads must work well at 375px.
-- **Sidebar policy (user decision, 2026-10-07):** keep it clean permanently. Show only main entry pages that
-  have no other accessible navigation path. Do not add a sidebar item just because a module or route exists.
-  Secondary pages belong inside their parent page; create/edit/import/export belong in the owning page's
-  actions. Search, notifications and account preferences use the top bar. Never duplicate destinations,
-  display empty groups, or offer inaccessible/useless links. Review this before adding any future module.
-- Navigation must respect the user's actual permissions. A secondary page can have a sidebar fallback only
-  when the user can access it but cannot reach it through its parent. Manifests declare `parent_routes` only
-  when those parent pages actually link to the destination. The menu hides that fallback when a parent is
-  accessible, checks route access, deduplicates URLs and hides empty groups.
-- Current examples: Lookups and IP whitelist live under Settings; Scheduled jobs is accessible through
-  Settings or Alarms. Import buttons live on Users, Vendors, Contacts and each lookup list. Import definitions
-  declare `entry_route`; Import data appears in the sidebar only when an authorized import has no accessible
-  owning entry page. Users without any import permission never see it.
+- **Sidebar policy (user decision, 2026-10-10):** expose module-declared register pages in expandable
+  department groups, including registers also reachable through parent pages. Keep create/edit/import/export
+  actions on their owning pages. Check permissions and route access, deduplicate destinations and hide empty
+  groups. Existing `parent_routes` metadata describes alternative access but no longer suppresses registers.
+- Technical office is a department heading only: Site visits and Submittals are direct register entries.
+  The legacy `/technical-office` URL redirects to the first permitted register; no navigation links target it.
+- Expanded sublinks sit on an `--ink-900` background with an `--ink-700` border and `--ink-600` dividers between individual links to distinguish them
+  from department headings on the `--ink-800` sidebar. Active links retain the crimson highlight.
+- Main sidebar links and department groups also have `--ink-600` dividers between them.
+- Department headings expand/collapse with mouse or keyboard. Open the active department automatically;
+  remember other group choices in this browser. The top-bar menu button collapses desktop navigation to
+  department icons and remembers the choice. Selecting a department icon expands its list. Mobile keeps the
+  off-canvas drawer, dismissible by the menu button, backdrop or Escape.
 - A record-level link is not a substitute for a main collection page: Vendors' contacts panel contains one
   vendor's contacts, while the main Contacts page also contains other organizations and all vendors. Keep
   that collection entry until another accessible page offers the complete shared contact book.

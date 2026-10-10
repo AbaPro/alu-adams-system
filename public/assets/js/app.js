@@ -11,11 +11,66 @@
     return App.baseUrl + '/' + String(path || '').replace(/^\/+/, '');
   };
 
-  // Sidebar toggle (mobile)
+  // Department lists and persistent desktop sidebar; mobile uses a drawer.
   const shell = document.getElementById('appShell');
+  const sidebar = document.getElementById('appSidebar');
+  const sidebarToggle = document.querySelector('[data-sidebar-toggle]');
+  const mobileSidebar = window.matchMedia('(max-width: 991.98px)');
+  const sidebarKey = 'aluadams.sidebar.collapsed';
+  function syncSidebar() {
+    if (!shell || !sidebar || !sidebarToggle) return;
+    const expanded = mobileSidebar.matches ? shell.classList.contains('sidebar-open') : !shell.classList.contains('sidebar-collapsed');
+    const label = mobileSidebar.matches
+      ? (expanded ? sidebarToggle.dataset.closeLabel : sidebarToggle.dataset.openLabel)
+      : (expanded ? sidebarToggle.dataset.collapseLabel : sidebarToggle.dataset.expandLabel);
+    sidebarToggle.setAttribute('aria-expanded', String(expanded));
+    sidebarToggle.setAttribute('aria-label', label);
+    sidebarToggle.title = label;
+    sidebar.inert = mobileSidebar.matches && !expanded;
+  }
+  function rememberSidebar() {
+    try { localStorage.setItem(sidebarKey, shell.classList.contains('sidebar-collapsed') ? '1' : '0'); } catch (_) { /* Storage may be unavailable. */ }
+  }
+  if (shell) {
+    try { shell.classList.toggle('sidebar-collapsed', localStorage.getItem(sidebarKey) === '1'); } catch (_) { /* Use the expanded default. */ }
+    syncSidebar();
+  }
+  document.querySelectorAll('[data-nav-group]').forEach(function (group) {
+    const key = 'aluadams.sidebar.group.' + group.dataset.navGroup;
+    try {
+      if (!group.querySelector('[aria-current="page"]') && localStorage.getItem(key) !== null) group.open = localStorage.getItem(key) === '1';
+    } catch (_) { /* Keep the active department open. */ }
+    group.addEventListener('toggle', function () {
+      try { localStorage.setItem(key, group.open ? '1' : '0'); } catch (_) { /* Optional persistence. */ }
+    });
+  });
   document.addEventListener('click', function (e) {
-    if (e.target.closest('[data-sidebar-toggle]')) shell && shell.classList.toggle('sidebar-open');
-    if (e.target.closest('[data-sidebar-close]')) shell && shell.classList.remove('sidebar-open');
+    if (!shell) return;
+    if (e.target.closest('[data-sidebar-toggle]')) {
+      if (mobileSidebar.matches) shell.classList.toggle('sidebar-open');
+      else { shell.classList.toggle('sidebar-collapsed'); rememberSidebar(); }
+      syncSidebar();
+    }
+    if (e.target.closest('[data-sidebar-close]')) { shell.classList.remove('sidebar-open'); syncSidebar(); }
+    const heading = e.target.closest('.app-nav-heading');
+    if (heading && !mobileSidebar.matches && shell.classList.contains('sidebar-collapsed')) {
+      e.preventDefault();
+      shell.classList.remove('sidebar-collapsed');
+      heading.parentElement.open = true;
+      rememberSidebar();
+      syncSidebar();
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && shell && shell.classList.contains('sidebar-open')) {
+      shell.classList.remove('sidebar-open');
+      syncSidebar();
+      sidebarToggle.focus();
+    }
+  });
+  mobileSidebar.addEventListener('change', function () {
+    if (shell) shell.classList.remove('sidebar-open');
+    syncSidebar();
   });
 
   // Ctrl/Cmd+K focuses global search
