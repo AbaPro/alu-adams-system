@@ -127,6 +127,9 @@ temporary password; you can't skip this step.
 
 ## 3. Finding your way around
 
+Page headers show a clear title with a description directly below it. Page actions appear underneath.
+Breadcrumb links above the header take you back to a parent page.
+
 ![Dashboard](user-guide/img/02-dashboard.png)
 
 - **Sidebar (left):** click a department name or arrow to expand its list of pages. Click again to close it.
@@ -2535,6 +2538,7 @@ These parts are planned and will be added to this guide when they are ready:
 
 | Date | Change |
 |------|--------|
+| 2026-10-10 | Standardized page headers with descriptions directly below titles and a consistent row of actions; removed repeated titles and separate introduction panels. |
 | 2026-10-10 | Sections 3 and 9.5: expandable department lists with direct register access and page icons, including Site visits and Submittals; removed the Technical office landing page and kept old bookmarks working. Remembered desktop collapse and phone menu controls; refreshed navigation screenshots. |
 | 2026-10-10 | Added signed-contract release controls, explicit approved drawing/submittal links on MTOs, posted factory handover before cutting, and representative pickup evidence on purchase orders. |
 | 2026-10-07 | First version: foundation, master data, projects, leads/quotations, contracts and budgets (Phases 0 – 2.4). |

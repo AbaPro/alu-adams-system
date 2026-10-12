@@ -66,6 +66,11 @@ are self-hosted in `public/assets/fonts`.
 - Elevation: borders do most of the work (`1px --ink-200`). Shadow only on popovers/modals.
 - Table rows 36px (compact) / 44px (comfortable, user toggle).
 
+Page headers use the shared header component: title first, muted description directly underneath,
+then a wrapping row of actions aligned to the end. Every register page provides a description of its
+purpose; introductory help belongs here rather than in a separate panel. Breadcrumbs appear only
+when there is a parent destination, so top-level pages do not repeat their title above the header.
+
 ## 4. Layout
 
 ```
