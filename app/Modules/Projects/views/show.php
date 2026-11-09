@@ -6,6 +6,7 @@
 <div class="panel"><div class="panel-body"><dl class="dl-grid"><?= View::partial('partials/directory_details', ['record' => $record, 'fields' => $fields]) ?></dl></div></div>
 <?php if (can('projects.stages.view')): ?><?= View::partial('stages::project_strip',['record'=>$record]) ?><?php endif; ?>
 <?php $tabs['overview'] = ['label' => 'Overview', 'content' => (string) ob_get_clean()]; ?>
+<?php if (can('projects.items.view') || \App\Modules\Projects\ProjectSummaryRepository::moneyAllowed()): ?><?php $tabs['summary'] = ['label' => 'Money and progress', 'content' => View::partial('projects::summary', ['record' => $record])]; ?><?php endif; ?>
 <?php ob_start(); ?>
 <?php foreach (['zones' => $zones, 'members' => $members] as $kind => $lines): ?>
 <div class="panel"><div class="panel-head"><h2><?= e(t($kind === 'zones' ? 'Zones' : 'Project team')) ?></h2><div class="ms-auto gap-row">

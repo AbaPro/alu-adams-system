@@ -15,7 +15,7 @@ final class LookupRepository
 
     public static function options(string $type, ?int $except = null): array
     {
-        if (!in_array($type, ['users', 'vendors'], true)) {
+        if (!in_array($type, ['users', 'vendors', 'projects'], true)) {
             LookupDefinition::get($type);
         }
         return array_column(DB::all("SELECT id, name FROM `$type` WHERE deleted_at IS NULL AND id <> ?"

@@ -37,7 +37,7 @@ final class LookupImport
     {
         $columns = match ($table) {
             'users' => ['username', 'email', 'name'],
-            'vendors' => ['code', 'name'],
+            'vendors', 'projects' => ['code', 'name'],
             default => ['name'],
         };
         foreach ($columns as $column) {

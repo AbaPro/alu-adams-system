@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace App\Modules\Custody;
 use App\Core\{Approval,Audit,Auth,DB,HttpException,Numbering,Permission,Search,Validator,Notify};
 use App\Modules\Finance\AccountRepository as A;
+use App\Modules\Accounting\GlAccountRepository as G;
 use App\Modules\Budgets\BudgetRepository as B;
 use App\Modules\Projects\ProjectRepository as P;
 
@@ -63,6 +64,8 @@ final class CustodyRepository
             'date'=>['label'=>'Settlement document date','rules'=>'required|date','type'=>'date','default'=>date('Y-m-d')],
             'amount'=>['label'=>'Settlement amount in advance currency','rules'=>'required|decimal','type'=>'number','step'=>'0.01','min'=>'0.01'],
             'expense_category'=>['label'=>'Expense category (expense receipts only)','rules'=>'nullable|string|max:60','options'=>B::categories()],
+            'gl_account_id'=>['label'=>'Expense account (expense receipts only)','rules'=>'nullable|int','options'=>G::costOptions()],
+            'department_id'=>['label'=>'Department cost centre (expense receipts only)','rules'=>'nullable|int','options'=>G::departmentOptions()],
             'description'=>['label'=>'Expense or cash return details','rules'=>'required|string|max:1000','textarea'=>true],
         ];
     }
@@ -78,7 +81,7 @@ final class CustodyRepository
         if(!$child && $d['settle_by']<$d['given_at'])throw new HttpException(422,'Settlement due date cannot precede the advance date.');
         if($child){
             if($d['kind']==='expense' && !isset(B::categories()[$d['expense_category']??'']))throw new HttpException(422,'Choose an expense category.');
-            if($d['kind']==='return' && $d['expense_category'])throw new HttpException(422,'A cash return has no expense category.');
+            if($d['kind']==='return' && ($d['expense_category'] || $d['gl_account_id'] || $d['department_id']))throw new HttpException(422,'A cash return has no expense category, account or cost centre.');
         }
         return $d;
     }
@@ -182,6 +185,7 @@ final class CustodyRepository
     {
         if(!in_array($r['status'],['open','partially_settled'],true))throw new HttpException(409,'Only an open advance can accept a new settlement.');
         if($d['date']<$r['given_at'])throw new HttpException(422,'Settlement cannot precede the advance date.');
+        G::costCentre($d+['project_id'=>$r['project_id']],$d['kind']==='expense');
         if($r['project_id'] && $d['kind']==='expense'){$l=B::line((int)$r['budget_line_id'],B::PREFIX.'consume',true)??throw new HttpException(404,'Budget line outside your scope.');if($d['expense_category']!==$l['category'])throw new HttpException(422,'Expense category must match the advance budget line.');}
         if($final){$used=self::currentTotals((int)$r['id'],true,$except);if(bccomp(bcadd(bcadd($used['expense'],$used['return'],2),$d['amount'],2),$r['amount'],2)>0)throw new HttpException(409,'Posted or pending settlements already use the remaining advance.');}
     }

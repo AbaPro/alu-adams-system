@@ -1,0 +1,6 @@
+<?php use App\Core\View;$p=$report['params']; ?>
+<?= View::partial('pdf/title',['title'=>t($report['title'])]) ?>
+<p style="color:#6B6B68"><?= e(isset($report['subtitle'])?$report['subtitle'].' · ':'') ?><?= e($report['kind']==='balance-sheet'?t('As of date').' '.fmt_date($p['to']):fmt_date($p['from']).' – '.fmt_date($p['to'])) ?><?= $p['project_id']?' · '.e(t('Project filter')):'' ?><?= $p['department_id']?' · '.e(t('Department filter')):'' ?></p>
+<table width="100%" style="border-collapse:collapse"><thead><tr><?php foreach($report['columns'] as $k=>$label): ?><th style="background:#2B2B2B;color:#FFFFFF;padding:3px 4px;text-align:<?= in_array($k,$report['money'],true)?'right':'left' ?>"><?= e(t($label)) ?></th><?php endforeach; ?></tr></thead><tbody>
+<?php foreach($report['rows'] as $r): $bold=!empty($r['_style']); ?><tr><?php foreach(array_keys($report['columns']) as $k): $v=$r[$k]??''; ?><td style="border-bottom:0.5px solid #CACAC5;padding:3px 4px;<?= $bold?'font-weight:bold;':'' ?>text-align:<?= in_array($k,$report['money'],true)?'right':'left' ?>"><?= e(in_array($k,$report['money'],true) && $v!==''?money($v):$v) ?></td><?php endforeach; ?></tr><?php endforeach; ?>
+</tbody></table>

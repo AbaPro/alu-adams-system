@@ -202,3 +202,11 @@ counts reuse ListQuery baseWhere and source view/export scopes plus report scope
 balance/source grants; no money, salary, scores or combined currencies. Keep exact counting units/definitions
 (production is unit+discipline assignments) and role summaries permission-driven. Dashboard owns report links;
 Employees also links activity. No new sidebar, snapshot table or posting. Maintain guide §3 and §18.2.
+
+Phase 7 replaces Odoo 12 (docs/PROGRESS.md Phase 7). 7.1–7.2 are in app/Modules/Accounting (coded, verification
+pending). Journals balance and post only through JournalRepository: manual entries need second-person approval
+and are corrected by approved reversals, never edits; the lock date blocks them at submission and approval.
+AutoPostingRepository writes one posted entry per unique source key from finished records only and never changes
+the source; cash rows meet documents in the Outstanding payments/receipts clearing accounts, so never journal a
+shared transfer or cheque twice. Unpostable sources stay in gl_exceptions and retry. Posting maps live in
+Settings → Accounting. Odoo openings exclude safe/bank/stock accounts. See Accounting/README.md, tests/accounting.php.

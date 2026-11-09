@@ -23,6 +23,8 @@
 | 24 | Site stock (from #20) | **Material sent to site is an issue**; site stores are optional, not created at go-live | Replaces assumption #8 for v1 |
 | 25 | Vendor registration (from #20) | **CR and tax card are optional at creation, required before approved-supplier status** | Implemented (migration 0031) |
 | 26 | Old data (2026-10-08) | **The company starts from zero; the 2025 Drive data is test data only**. Add provisional fields now and change or remove them later | `bin/seed-company.php` loads it into a test database; go-live gets fresh master data and a physical count |
+| 27 | Accounting (2026-11-02) | **Finance leaves Odoo 12; accounting moves into this system** (Finance meeting) | Phase 7: general ledger with Odoo-typed chart, approved manual journals, statements and automatic postings from approved documents; Odoo balances enter as an approved opening journal at cut-over, excluding safe/bank/stock accounts (their openings come from approved openings and the physical count) |
+| 28 | Progress billing format (2026-11-02) | **The company IPC paper is the target** (HSR 6 October station, IPC no. 2) | Step 7.5: priced BOQ lines, supply/installation weights (45/25/20/10), previous vs this period, group A/B deductions incl. one-time final guarantee and fixed stamps, no VAT on that job |
 
 ## B. Accepted assumptions (11–18), to re-check when the data arrives
 
@@ -52,6 +54,18 @@
   4. Accessory sales to outside customers ("Accessory sales (October)"): a regular business to support?
   5. Typical villa repetition (`QTY=12 VILLA, NO.(1,4,6…)`): one zone with a multiplier, or one zone per villa?
   6. Department issues (production, workshop, HR, security…): charge them to departments as overheads?
+
+- Finance meeting (2026-11-02), needed for Phase 7:
+  1. Is the 45/25/20/10 supply/installation split fixed for every contract or negotiated per contract?
+  2. Is the IPC deduction list (retention, final guarantee, stamps, advance recovery, withholding tax, Tahya Misr,
+     insurance, water/electricity, contractors' union, engineering stamps) standard for government clients? What do
+     private clients use (VAT, fewer deductions)?
+  3. Who decides the progress % today: site engineer, client consultant or Finance?
+  4. Does a bank letter of guarantee replace the 5% final-guarantee cash deduction? Which LG types are used, and
+     does the bank's margin come out of a bank account as cash?
+  5. Cost centre: project only, or departments too? Which document papers are truly optional?
+  6. Subcontractors: paid like suppliers, or with their own progress billings against a sub-contract?
+  7. Odoo cut-over date, and exports of the chart of accounts, trial balance and open partner balances.
 
 ## D. Translated notes (Arabic parts of the notes file)
 

@@ -53,3 +53,8 @@ For a manual check:
 
 Reference columns (system vendor, warehouse manager, parent category) accept a record ID, a code or name (vendors),
 a username, email or name (users) or a name (categories). Ambiguous or unknown values are reported per row.
+
+Phase 7.7 (migration 0047): a warehouse may have a **store category** and a **project**. A categorised store
+accepts only materials of that category or its sub-categories, checked by the stock boundary when a material first
+enters the store (existing balances stay). A project store issues and takes issue returns only for its own project.
+Tests: `tests/store_categories.php`.

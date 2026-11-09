@@ -1,0 +1,9 @@
+<?php use App\Core\{View,Form};use App\Modules\Accounting\GlAccountRepository as G;$id=(int)$record['id'];$actions='';if(can('gl.accounts.edit'))$actions.='<a class="btn btn-primary" href="'.route('gl.accounts.edit',['id'=>$id]).'">'.e(t('Edit account')).'</a>';if(can('gl.reports.view'))$actions.='<a class="btn btn-light" href="'.route('gl.reports.show',['kind'=>'account'],['account_id'=>$id]).'">'.e(t('Account statement')).'</a>'; ?>
+<?= View::partial('partials/page_header',['title'=>$title,'subtitle'=>t(G::TYPES[$record['type']]??$record['type']).' · '.t(G::SUBTYPES[$record['subtype']][1]??$record['subtype']),'actions'=>$actions]) ?>
+<?= View::partial('accounting::nav') ?>
+<div class="panel"><div class="panel-body"><dl class="dl-grid">
+<?php foreach(['code'=>'Account code','name'=>'Account name','parent_code'=>'Parent account','finance_code'=>'Linked safe or bank','odoo_code'=>'Former Odoo code','notes'=>'Notes'] as $k=>$label): ?><dt><?= e(t($label)) ?></dt><dd><?= e($record[$k]??'—') ?></dd><?php endforeach; ?>
+<dt><?= e(t('Manual lines allowed')) ?></dt><dd><?= e(t($record['allow_manual']?'Yes':'No')) ?></dd><dt><?= e(t('Active')) ?></dt><dd><?= e(t($record['is_active']?'Yes':'No')) ?></dd>
+</dl><?php if($hasLines): ?><p><?= e(t('This account has journal lines: its code, type and linked safe/bank are locked. Deactivate it instead of deleting it.')) ?></p><?php endif; ?></div></div>
+<?php if(!$hasLines && can('gl.accounts.delete')): ?><form class="panel" method="post" action="<?= route('gl.accounts.delete',['id'=>$id]) ?>"><?= csrf_field() ?><div class="panel-body"><?= Form::textarea('reason',t('Reason for deleting the account'),null,['required'=>true]) ?><button class="btn btn-danger"><?= e(t('Delete account')) ?></button></div></form><?php endif; ?>
+<?= View::partial('partials/record_history',['entity'=>'gl_account','id'=>$id]) ?>

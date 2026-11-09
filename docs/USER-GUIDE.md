@@ -53,7 +53,7 @@ grow as new parts of the system are finished.
 10. [Leads and quotations](#10-leads-and-quotations)
 11. [Contracts and extensions](#11-contracts-and-extensions)
 12. [Project budgets](#12-project-budgets)
-13. [Finance accounts and balances](#13-finance-accounts-and-balances) — cheques, transfers, bills, vouchers, employee advances, IPCs, client invoices, collections and reports
+13. [Finance accounts and balances](#13-finance-accounts-and-balances) — cheques, transfers, bills, vouchers, employee advances, IPCs, client invoices, collections, reports and accounting
 14. [Importing data from Excel](#14-importing-data-from-excel)
 15. [Administration](#15-administration) — users, roles, settings, audit log
 16. [Demo data and training accounts](#16-demo-data-and-training-accounts)
@@ -78,6 +78,7 @@ grow as new parts of the system are finished.
 | Contracts | Project contracts, signing, time/value/scope extensions with approval |
 | Budgets | Project budgets with finance approval and approved increases |
 | Finance accounts | Safes, bank accounts, approved opening balances and adjustments, account ledgers, cheque books, issued/received cheques, clearance, bounce reversals, due reminders, beneficiaries, approved transfers, vendor bills, payment vouchers, employee advances, receipt settlements, cash returns, budget actuals, progress billings, client invoices, collections, aging reports and ledger reconciliation |
+| Accounting | Chart of accounts, approved journal entries and reversals, automatic entries from approved documents, trial balance, profit and loss by project or department, balance sheet, partner ledger and account statements |
 | HR | Employee records, optional login links, private documents, signed contracts, renewals, expiry reminders, resignation, signed Finance/HR clearance and people activity |
 | Administration | Users, roles and permissions, settings, document numbering, office IP restriction, full audit log, Excel import |
 
@@ -342,7 +343,7 @@ and what we make. Load it first.
 | Systems | RAUSCH W50 curtain wall, RAUSCH S60 window |
 | Material categories | Aluminium profile, Glass, Accessory, Gasket, Screw/fixing, Cladding (ACP), Stainless steel, Tools & consumables… |
 | Asset categories | Machine, Vehicle, Tool, IT, Furniture |
-| Warehouses | Main factory store, site stores |
+| Warehouses | Main factory store, site stores. Optionally limit a store to one **Store category** (for example aluminium, iron, accessories, glass, tools or wood; sub-categories are included) and link a **Project store** to its project, which then issues only to that project |
 
 ![Lookups](user-guide/img/29-lookups.png)
 
@@ -442,6 +443,10 @@ warranty and maintenance.
 address, map link, dates, stage and status.
 
 ![Projects list](user-guide/img/04-list-projects.png)
+
+**Money and progress tab**
+
+Open a project and choose **Money and progress** to see how many physical units are produced, supplied (received on site), installed and handed over, with percentages. Finance users who can see all progress billings and invoices also see the contract value, certified work to date, what is still to certify, retention held, invoiced, collected and outstanding amounts, and active letters of guarantee.
 
 ### How to create a project
 1. **Projects → New project**.
@@ -1965,6 +1970,10 @@ Open **Finance accounts** → **Payment vouchers** to record cash payments or al
 
 ![Editable payment draft](user-guide/img/113-payments-draft.png)
 
+**Expense account and cost centre (receipt / ايصال)**
+
+For a payment without a vendor bill or purchase order, choose the **Expense account** it should be booked to and either a **Project** or a **Department cost centre**. Optionally name the **Responsible employee** who received or handled the money. Advance expense receipts have the same **Expense account** and **Department cost centre** fields.
+
 **What approval does**
 
 - Cash approval debits the safe once. An approved opening balance and enough current funds are required.
@@ -2251,6 +2260,67 @@ Open **Finance accounts** → **Finance reports** to review posted cash, unpaid 
 
 Cache repair never changes ledger entries or posts money. It is blocked for damaged running balances or missing opening history. **Balanced** does not confirm an external bank statement or cash count; automatic bank-statement matching is not available.
 
+### 13.14 Accounting: journal entries and financial statements
+
+Open **Accounting** in the Finance menu to keep the company's books: the chart of accounts, journal entries, the trial balance, profit and loss and the balance sheet. It replaces the accounting part of Odoo.
+
+Most entries are made for you. When a bill, payment voucher, client invoice, collection, employee advance, cash movement or valued stock movement is approved, the system writes a matching journal entry within a few minutes. You only type entries for things no other screen records: opening balances, depreciation, accruals, salaries paid outside the system and corrections.
+
+**How to record a manual journal entry**
+
+1. Open **Accounting** and click **New journal entry**.
+2. Choose the **Journal** (**Miscellaneous** or **Opening balances**), the **Accounting date** and a **Description**.
+3. Fill one row per line: **Account**, and if useful the **Partner** (vendor, client or employee), **Project**, **Department** and a **Line description**. Enter the amount under **Debit** or **Credit**, never both.
+4. Click **Save draft**. Total debits must equal total credits. Need more rows? Save, click **Edit draft**, and four new empty rows appear.
+5. Attach supporting papers if you have them, then click **Request approval**. A different Finance user approves it; only then does it count in the reports.
+
+**How to correct a posted entry**
+
+Posted entries are never edited. Open the entry, enter the **Reversal date** and **Reason for the reversal**, then click **Draft a reversal**. The draft has the same lines with debit and credit swapped. Request approval for it, then record the correct entry. Automatic entries are corrected by fixing or reversing the source document (for example, reversing a payment voucher).
+
+**How to read the financial statements**
+
+1. Open **Accounting** → **Financial statements**.
+2. Choose **Trial balance**, **Profit and loss**, **Balance sheet** or **Partner ledger**.
+3. Set the dates. The balance sheet uses only the **As of date**. Choose a **Project** or **Department** to see one project's profit or one department's spending.
+4. Click **Show report**. Click an account code to open its **Account statement** with a running balance.
+5. Use **Export Excel**, **Export CSV** or **Export PDF**. The export shows the same figures as the screen.
+
+**Good to know**
+
+- Only posted entries count. Drafts and entries waiting for approval do not appear in the statements.
+- **Outstanding payments** and **Outstanding receipts** link bank or cash movements to the documents they pay. A balance left there means money moved without a matching voucher or collection, or the other way round.
+- **Posting exceptions** lists approved documents the system could not journal, for example stock received without a known cost. Fix the cause and click **Post approved documents now**, or record the amount with a manual entry. Do not do both.
+- The **Lock date** (set by an administrator under Settings → Accounting) stops anyone from dating manual entries in a closed period.
+- The posting accounts used for automatic entries are set under Settings → Accounting.
+- Moving from Odoo: Finance imports the Odoo chart (**Import chart of accounts**) and the closing trial balance into an **Opening balances** draft (**Import journal lines**). Safe, bank and stock balances are left out of that import because their approved openings and the physical stock count already post them.
+- You may not see Accounting if your role does not allow it. These screens show company-wide figures, so they are for Finance only.
+
+### 13.15 Letters of guarantee
+
+Open **Finance accounts** → **Letters of guarantee** to record guarantees requested from a bank, for example before asking a client for an advance payment or as a performance guarantee.
+
+**How to record a new guarantee**
+
+1. Click **New letter of guarantee**.
+2. Choose the **Guarantee type**, the **Issuing bank** and the **Bank account charged for margin and commission**.
+3. Enter the **Beneficiary**, and if known the **Client**, **Project** and **Contract**.
+4. Enter the **Guarantee amount**, the **Bank cash margin (%)**, any **Bank commission and fees**, the **Request date** and the **Expiry date**. Click **Save draft**.
+5. Attach the bank letter or your request under **Bank letters and amendments**, then click **Request approval**.
+6. When a different Finance user approves, the margin and commission leave the bank account and the guarantee becomes **Active**.
+
+**How to amend, extend or release a guarantee**
+
+1. Open the active guarantee and attach the bank's amendment or release letter.
+2. Under **Amend, extend or release**, choose the **Change type**. For an amendment, fill only what changes: **New guarantee amount**, **New expiry date** or **New bank margin %**. Add any commission and the **Reason for the change**.
+3. Click **Request change approval**. After approval, a higher margin is taken from the bank account; a lower margin or a release returns the difference.
+
+**Good to know**
+
+- Every change keeps a line in **Change history** with who asked, why and its approval.
+- You receive reminders before the expiry date (by default 30, 14, 7 and 1 days before, and on the day), and again if it expires without being released.
+- The guarantee amount itself is not money paid. Only the margin and commission change the bank balance.
+
 ---
 
 ## 14. Importing data from Excel
@@ -2530,6 +2600,7 @@ These parts are planned and will be added to this guide when they are ready:
 
 - **Supply chain**: stock transfers
 - **Finance**: external bank-statement matching and historical aging snapshots
+- **Finance (from the Finance team's requests)**: expense accounts and cost centres on payment vouchers, letters of guarantee, progress billings in the company's paper format (contract items with supply and installation percentages and the full deduction list), client advance payments, store categories and project stores, a contract money summary and project progress split into supply and installation
 - Later: Amazon S3 file storage, email archive
 
 ---
@@ -2538,6 +2609,10 @@ These parts are planned and will be added to this guide when they are ready:
 
 | Date | Change |
 |------|--------|
+| 2026-11-02 | Section 9: project **Money and progress** tab. |
+| 2026-11-02 | Section 8: warehouses can have a store category and can be project stores. |
+| 2026-11-02 | Section 13.15: letters of guarantee. Section 13.8: payment vouchers can name an expense account, a department cost centre and a responsible employee. Screenshots follow after verification. |
+| 2026-11-02 | Section 13.14: Accounting (chart of accounts, manual journal entries with approval and reversal, automatic entries, financial statements, posting exceptions, Odoo opening balances). Screenshots follow after verification. |
 | 2026-10-10 | Standardized page headers with descriptions directly below titles and a consistent row of actions; removed repeated titles and separate introduction panels. |
 | 2026-10-10 | Sections 3 and 9.5: expandable department lists with direct register access and page icons, including Site visits and Submittals; removed the Technical office landing page and kept old bookmarks working. Remembered desktop collapse and phone menu controls; refreshed navigation screenshots. |
 | 2026-10-10 | Added signed-contract release controls, explicit approved drawing/submittal links on MTOs, posted factory handover before cutting, and representative pickup evidence on purchase orders. |

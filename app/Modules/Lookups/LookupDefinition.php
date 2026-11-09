@@ -33,6 +33,8 @@ final class LookupDefinition
             'warehouses' => ['label' => 'Warehouses', 'fields' => [
                 'name' => $name, 'location' => ['label' => 'Location', 'rules' => 'nullable|string|max:255'],
                 'manager_user_id' => $manager, 'is_factory_store' => ['label' => 'Factory store', 'rules' => 'bool'],
+                'category_id' => ['label' => 'Store category (only this material category and its sub-categories; empty for any)', 'rules' => 'nullable|int', 'reference' => 'material_categories'],
+                'project_id' => ['label' => 'Project store (issues only to this project; empty for a company store)', 'rules' => 'nullable|int', 'reference' => 'projects'],
             ]],
         ];
     }

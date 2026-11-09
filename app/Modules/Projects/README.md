@@ -72,3 +72,8 @@ Tests use temporary records and clean them up. Global form-label audit and smoke
 Phase 5.6: Installation and handover opens from the project register and scoped detail panel. Final handover
 covers every active project physical unit including previous partial handovers. Pending/posted final freezes
 output saves; physical handover never automatically closes finances or stage plans. See SiteWorks/README.md.
+
+Phase 7.8: the **Money and progress** tab (`ProjectSummaryRepository`, read-only) counts physical units by
+production/supply/installation/handover status and, only for users with all-scope progress billing and invoice
+access, summarises contract value, certified cumulative work, billing in review, remaining, retention, advance
+recovery, invoiced, collected, outstanding and active letters of guarantee.

@@ -13,10 +13,18 @@ final class StockRepository
  public static function qty(mixed $value,bool $zero=false): string {$s=\App\Core\Validator::normalizeNumber((string)$value);if(!preg_match('/^\d+(?:\.\d{1,3})?$/',$s) || bccomp($s,$zero?'0':'0.001',3)<0 || bccomp($s,'99999999999.999',3)>0)throw new HttpException(422,'Quantity requires a positive stock-unit amount with at most three decimals.');return bcadd($s,'0',3);}
  public static function cost(mixed $value): ?string {if($value===null || $value==='')return null;$s=\App\Core\Validator::normalizeNumber((string)$value);if(!preg_match('/^\d+(?:\.\d{1,2})?$/',$s) || bccomp($s,'9999999999999.99',2)>0)throw new HttpException(422,'Cost requires at most two decimal places.');return bcadd($s,'0',2);}
  public static function reason(string $reason): void {if(mb_strlen(trim($reason))<(int)setting('justification.min_length',15) || mb_strlen($reason)>1000)throw new HttpException(422,'Give a meaningful reason.');}
+ /** Phase 7.7: a categorised store accepts only that category tree; checked when a material first enters the store. */
+ private static function assertStoreCategory(int $material,int $warehouse): void {
+  $w=DB::one('SELECT w.name,w.category_id,c.name AS category FROM warehouses w LEFT JOIN material_categories c ON c.id=w.category_id WHERE w.id=?',[$warehouse]);if(!$w || !$w['category_id'])return;
+  $seen=[];for($c=(int)DB::value('SELECT category_id FROM materials WHERE id=?',[$material]);$c && !isset($seen[$c]);$c=(int)DB::value('SELECT parent_id FROM material_categories WHERE id=?',[$c])){if($c===(int)$w['category_id'])return;$seen[$c]=true;}
+  throw new HttpException(422,$w['name'].' '.t('only holds').' '.$w['category'].' '.t('materials').'.');
+ }
+ /** Phase 7.7: a project store issues only to its own project. */
+ private static function assertProjectStore(int $warehouse,string $type,?int $project): void {if(!in_array($type,['issue','issue_return'],true))return;$owner=DB::value('SELECT project_id FROM warehouses WHERE id=?',[$warehouse]);if($owner && (int)$owner!==(int)$project)throw new HttpException(422,'This project store issues only to its own project.');}
  public static function lockBalance(int $material,int $warehouse,bool $active=true): array {
   if(!DB::pdo()->inTransaction())throw new \LogicException('Stock services require the source transaction.');
   DB::one('SELECT id FROM warehouses WHERE id=? AND deleted_at IS NULL FOR UPDATE',[$warehouse])??throw new HttpException(422,'Warehouse unavailable.');DB::one('SELECT id FROM materials WHERE id=? AND deleted_at IS NULL'.($active?' AND is_active=1':'').' FOR UPDATE',[$material])??throw new HttpException(422,'Material unavailable.');
-  $created=DB::run('INSERT IGNORE INTO stock_balances(material_id,warehouse_id) VALUES(?,?)',[$material,$warehouse])->rowCount();$r=DB::one('SELECT * FROM stock_balances WHERE material_id=? AND warehouse_id=? FOR UPDATE',[$material,$warehouse]);if($created)Audit::created('stock_balance',(int)$r['id'],['material_id'=>$material,'warehouse_id'=>$warehouse,'on_hand'=>'0','reserved'=>'0']);return $r;
+  $created=DB::run('INSERT IGNORE INTO stock_balances(material_id,warehouse_id) VALUES(?,?)',[$material,$warehouse])->rowCount();if($created)self::assertStoreCategory($material,$warehouse);$r=DB::one('SELECT * FROM stock_balances WHERE material_id=? AND warehouse_id=? FOR UPDATE',[$material,$warehouse]);if($created)Audit::created('stock_balance',(int)$r['id'],['material_id'=>$material,'warehouse_id'=>$warehouse,'on_hand'=>'0','reserved'=>'0']);return $r;
  }
  /** Source modules authorize first, and call within the source transaction. No public arbitrary posting route. */
  public static function receive(int $material,int $warehouse,string $qty,?string $cost,string $type,int $source,int $line=0,?int $project=null): int {
@@ -29,7 +37,7 @@ final class StockRepository
 
  /** Internal posting boundary for approved store issues and original-source returns. */
  public static function documentMovement(int $material,int $warehouse,string $qty,string $reserved,?string $cost,string $type,int $source,int $line,?int $project): int {
-  if(!in_array($type,['issue','issue_return','vendor_return','processing_out','processing_in'],true))throw new \InvalidArgumentException('Unsupported store document movement.');
+  if(!in_array($type,['issue','issue_return','vendor_return','processing_out','processing_in'],true))throw new \InvalidArgumentException('Unsupported store document movement.');self::assertProjectStore($warehouse,$type,$project);
   $b=self::lockBalance($material,$warehouse,$type!=='issue_return');
   $old=DB::one('SELECT * FROM stock_movements WHERE source_type=? AND source_id=? AND source_line=? AND event_no=1 FOR UPDATE',[$type,$source,$line]);
   if($old){foreach(['material_id'=>$material,'warehouse_id'=>$warehouse,'qty'=>$qty,'reserved_delta'=>$reserved,'unit_cost'=>$cost,'project_id'=>$project] as $k=>$v)if((string)$old[$k]!==(string)$v)throw new HttpException(409,'Posted store source cannot change.');return (int)$old['id'];}

@@ -160,7 +160,8 @@ Each phase ends with something usable and deployed to the cPanel staging site.
 | **4. Finance** | Safes, banks, cheque books/cheques, transfers (+PDF), payment vouchers, custody, vendor bills, client invoices, IPCs, finance reports | Finance docs #1 |
 | **5. Production & site** | Work orders (disciplines AL/GL/FL/GI/ST/SP/BR) + child docs (output list, indent → store issue, cutting list from product cut rules, glass order), production stages, labels, delivery notes, site receiving, installation, handover | WO samples ✔ (Drive) |
 | **6. HR & dashboards** | Employees, contracts, resignation/clearance, HR activity view, role-based dashboards, KPI reports | Users list |
-| **7. Later** | S3 storage, email archive, WhatsApp notifications, 2FA for finance if not done earlier | — |
+| **7. Odoo replacement** | General ledger (chart, journals, trial balance, P&L, balance sheet, partner ledger), automatic postings, expense accounts/cost centres, letters of guarantee, IPC rework from the real company paper, client advances, store categories/project stores, contract money summary and progress, Odoo cut-over | Odoo exports, Finance answers |
+| **8. Later** | S3 storage, email archive, WhatsApp notifications, 2FA for finance if not done earlier | — |
 
 Phase 0 doesn't need any client data, so it can start now while you wait for the lists.
 
@@ -197,7 +198,7 @@ Phase 6.3 is implemented: cross-module People activity metadata, source-scoped r
 current-count operational indicators with definitions and CSV/XLSX/PDF. Source content/value and export grants
 remain independent; HR activity authority never implies financial/private data or mutation rights. No employee
 performance scores, attendance, historical trends or combined currency totals. Dashboard owns report navigation,
-Employees also links activity. Phase 6 is complete. Next: Phase 7 optional integrations, starting with S3 storage.
+Employees also links activity. Phase 6 is complete. Phase 7 (2026-11-02) replaces Odoo 12 for Finance: the general ledger (7.1) and automatic postings (7.2) are coded in `app/Modules/Accounting`, verification pending; see docs/PROGRESS.md Phase 7. Optional integrations moved to Phase 8.
 
 ## Company workflow review — 10 October 2026
 The supplied workflow chart is implemented with signed-contract checks before technical release; explicit current approved drawing/submittal revision links checked at MTO submission and final approval; and fully posted factory-indent handover before new cutting starts. Purchasing representative assignments and signed collection events are recorded inside approved POs, independently of physical GRNs and payments. Interim billing remains contract/certification-based; no unconfirmed discipline, split-supplier or final-billing policies were introduced. See WORKFLOW-SYSTEM-REVIEW.md for the page-by-page workflow and remaining decisions.
