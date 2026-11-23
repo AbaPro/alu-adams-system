@@ -202,3 +202,12 @@ Employees also links activity. Phase 6 is complete. Phase 7 (2026-11-02) replace
 
 ## Company workflow review — 10 October 2026
 The supplied workflow chart is implemented with signed-contract checks before technical release; explicit current approved drawing/submittal revision links checked at MTO submission and final approval; and fully posted factory-indent handover before new cutting starts. Purchasing representative assignments and signed collection events are recorded inside approved POs, independently of physical GRNs and payments. Interim billing remains contract/certification-based; no unconfirmed discipline, split-supplier or final-billing policies were introduced. See WORKFLOW-SYSTEM-REVIEW.md for the page-by-page workflow and remaining decisions.
+
+
+## Finance reference completion — 9 November 2026
+
+The Financial Accounts package is a behavior/layout reference, not a data migration request (decision29).
+Delivered workflows, local verification evidence and explicit remaining limits are recorded in
+[doc12](12-FINANCE-WORKFLOWS.md) and the updated [progress log](PROGRESS.md). The staff guide now covers
+analytic/party/journal setup, priced milestone IPCs and deductions, customer advances, expanded custody,
+and bank statement/cash-count close and reopen. Production company setup remains a separate go-live step.

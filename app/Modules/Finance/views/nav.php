@@ -1,4 +1,15 @@
-<div class="panel"><div class="panel-body d-flex gap-2 flex-wrap"><?php foreach(['accounts'=>'Finance accounts','banks'=>'Banks','adjustments'=>'Balance adjustments','cheques'=>'Cheques','transfers'=>'Transfers','beneficiaries'=>'Beneficiaries','bills'=>'Vendor bills','vouchers'=>'Payment vouchers','custodies'=>'Employee advances','reports'=>'Finance reports'] as $key=>$label): ?><?php if(can('finance.'.$key.'.view')): ?><a class="btn btn-light" href="<?= route($key==='custodies'?'custodies.index':(in_array($key,['bills','vouchers'],true)?'payments.'.$key.'.index':(in_array($key,['cheques','transfers','beneficiaries'],true)?$key.'.index':'finance.'.$key.'.index'))) ?>"><?= e(t($label)) ?></a><?php endif; ?><?php endforeach; ?><?php if(can('finance.guarantees.view')): ?><a class="btn btn-light" href="<?= route('guarantees.index') ?>"><?= e(t('Letters of guarantee')) ?></a><?php endif; ?><?php if(can('gl.journals.view')): ?><a class="btn btn-light" href="<?= route('gl.index') ?>"><?= e(t('Accounting')) ?></a><?php endif; ?></div></div>
-
-<?php if(can('finance.invoices.view') || can('finance.ipcs.view') || can('finance.receipts.view')): ?><div class="panel"><div class="panel-body d-flex gap-2 flex-wrap"><?php foreach(['invoices'=>'Client invoices','ipcs'=>'Progress billings','receipts'=>'Collections'] as $key=>$label): ?><?php if(can('finance.'.$key.'.view')): ?><a class="btn btn-light" href="<?= route('receivables.'.$key.'.index') ?>"><?= e(t($label)) ?></a><?php endif; ?><?php endforeach; ?></div></div><?php endif; ?>
-
+<?php
+$financeLinks=[
+ ['finance.accounts.index','finance.accounts.view','Finance accounts'],['finance.banks.index','finance.banks.view','Banks'],
+ ['finance.adjustments.index','finance.adjustments.view','Balance adjustments'],['cheques.index','finance.cheques.view','Cheques'],
+ ['transfers.index','finance.transfers.view','Transfers'],['beneficiaries.index','finance.beneficiaries.view','Beneficiaries'],
+ ['payments.bills.index','finance.bills.view','Vendor bills'],['payments.vouchers.index','finance.vouchers.view','Payment vouchers'],
+ ['custodies.index','finance.custodies.view','Employee advances'],['receivables.ipcs.index','finance.ipcs.view','Progress billings'],
+ ['receivables.invoices.index','finance.invoices.view','Client invoices'],['receivables.receipts.index','finance.receipts.view','Collections'],
+ ['client_advances.index','finance.client_advances.view','Customer advances'],['treasury_statements.index','finance.statements.view','Bank statements and cash counts'],
+ ['finance.reports.index','finance.reports.view','Finance reports'],['guarantees.index','finance.guarantees.view','Letters of guarantee'],
+ ['gl.index','gl.journals.view','Accounting']
+]; ?>
+<nav class="panel" aria-label="<?= e(t('Finance pages')) ?>"><div class="panel-body d-flex gap-2 flex-wrap">
+<?php foreach($financeLinks as [$name,$permission,$label]): if(can($permission)): ?><a class="btn btn-light" href="<?= route($name) ?>"><?= e(t($label)) ?></a><?php endif; endforeach; ?>
+</div></nav>

@@ -4,7 +4,7 @@ namespace App\Modules\Accounting;
 use App\Core\{Audit,Controller,HttpException,Pdf,View};
 final class JournalController extends Controller
 {
- private function form(string $title,array $record,array $lines,string $action): void {$this->view('accounting::journal_form',['title'=>$title,'record'=>$record,'lines'=>$lines,'fields'=>JournalRepository::fields(),'action'=>$action,'accounts'=>GlAccountRepository::options(true),'partners'=>JournalRepository::partnerOptions(),'projects'=>JournalRepository::projectOptions(),'departments'=>JournalRepository::departmentOptions()]);}
+ private function form(string $title,array $record,array $lines,string $action): void {$this->view('accounting::journal_form',['title'=>$title,'record'=>$record,'lines'=>$lines,'fields'=>JournalRepository::fields(),'action'=>$action,'accounts'=>GlAccountRepository::options(true),'partners'=>JournalRepository::partnerOptions(),'projects'=>JournalRepository::projectOptions(),'departments'=>JournalRepository::departmentOptions(),'analytics'=>FinanceSetupRepository::options('analytics')]);}
  /** Re-shows posted lines after a validation error so nothing typed is lost. */
  private function posted(): array {return array_values(array_filter((array)($_POST['lines']??[]),'is_array'));}
  public function create(): void {$this->form(t('New journal entry'),['journal'=>$_GET['journal']??'general'],[],route('gl.journals.store'));}

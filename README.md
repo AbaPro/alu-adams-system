@@ -20,6 +20,7 @@ alarms and full export.
 | [PROGRESS](docs/PROGRESS.md) | Build status per phase/step, how to resume |
 | [User guide](docs/USER-GUIDE.md) | How to use the system, with screenshots (for staff) |
 | [09 Decisions & open questions](docs/09-OPEN-QUESTIONS.md) | Client answers, assumptions, translated notes |
+| [12 Finance workflow completion](docs/12-FINANCE-WORKFLOWS.md) | Finance logic and polish scope; reference files are not imported |
 
 ## Run locally
 ```bash

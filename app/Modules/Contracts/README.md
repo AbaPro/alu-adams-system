@@ -48,3 +48,13 @@ record those documents and sign them with the verified scans.
 Phase 4.6 migration 0030 adds contracts.currency. Existing commercial history is EGP; new contracts snapshot
 the configured base currency on creation. Draft edits, signing, extensions and later default-currency changes
 preserve the snapshot. The form/detail/PDF displays it read-only. IPCs and invoices must use that currency.
+
+---
+
+## Priced billing terms — 9 November 2026
+
+Draft contract detail includes **Priced BOQ and billing deductions**. Existing contract view/edit scopes
+apply. Add priced quantity/rate/output lines and A/B deduction rules before signing; weights total100%
+and combined priced value stays within the VAT-exclusive contract cap. Signing repeats the cap check
+and freezes terms. These terms feed cumulative IPC snapshots; see Receivables README. Time/value/scope
+extensions remain available, but do not modify the frozen BOQ. Guide §13.16.

@@ -25,6 +25,7 @@
 | 26 | Old data (2026-10-08) | **The company starts from zero; the 2025 Drive data is test data only**. Add provisional fields now and change or remove them later | `bin/seed-company.php` loads it into a test database; go-live gets fresh master data and a physical count |
 | 27 | Accounting (2026-11-02) | **Finance leaves Odoo 12; accounting moves into this system** (Finance meeting) | Phase 7: general ledger with Odoo-typed chart, approved manual journals, statements and automatic postings from approved documents; Odoo balances enter as an approved opening journal at cut-over, excluding safe/bank/stock accounts (their openings come from approved openings and the physical count) |
 | 28 | Progress billing format (2026-11-02) | **The company IPC paper is the target** (HSR 6 October station, IPC no. 2) | Step 7.5: priced BOQ lines, supply/installation weights (45/25/20/10), previous vs this period, group A/B deductions incl. one-time final guarantee and fixed stamps, no VAT on that job |
+| 29 | Finance reference files (2026-11-09) | **Implement their finance logic and polished workflows; do not import their data** | The Financial Accounts package defines behaviour and output requirements. Real partner/chart/balance/history imports and source-data cleanup are outside this work. See doc 12. Missing source amounts do not block implementing or testing workflows with fictional fixtures. |
 
 ## B. Accepted assumptions (11–18), to re-check when the data arrives
 
@@ -66,6 +67,17 @@
   5. Cost centre: project only, or departments too? Which document papers are truly optional?
   6. Subcontractors: paid like suppliers, or with their own progress billings against a sub-contract?
   7. Odoo cut-over date, and exports of the chart of accounts, trial balance and open partner balances.
+
+### Finance reference decisions applied — 9 November 2026
+
+Questions1–3 and5 are supported through configurable per-contract milestone weights/deduction rules,
+reviewed site-count proposals followed by consultant certification, project/department/independent
+analytic cost centres and the existing paper settings. No tax rates or client deduction amounts are
+assumed to be statutory defaults. Finance still selects the correct terms for each contract.
+Question4's commercial substitution of a bank guarantee for retention is not automatic; configure the
+signed deductions explicitly and record guarantee activity separately. Question6 remains open for a
+specialist subcontractor workflow. Question7's historical data imports are excluded from this task by
+user decision29; company setup/opening approval remains a go-live responsibility.
 
 ## D. Translated notes (Arabic parts of the notes file)
 

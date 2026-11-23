@@ -49,8 +49,8 @@ final class ClearanceRepository
  /** No scoped subset may claim a global clearance. Counts only; never expose source amounts or identities. */
  public static function checks(array $c,bool $lock=false): array {
   $uid=$c['user_id'];$out=['advances'=>0,'assets'=>0,'transfers'=>0];if(!$uid)return $out;$suffix=$lock?' FOR UPDATE':'';
-  $adv=DB::all("SELECT id,amount,status FROM custodies WHERE user_id=? AND deleted_at IS NULL".$suffix,[$uid]);
-  foreach($adv as $r){
+  $adv=DB::all("SELECT id,amount,status FROM custodies WHERE (user_id=? OR party_id IN(SELECT fp.id FROM finance_parties fp JOIN employees fe ON fe.id=fp.employee_id WHERE fe.user_id=?)) AND deleted_at IS NULL".$suffix,[$uid,$uid]);
+  foreach($adv as $r){if($r['status']==='cancelled')continue;
    $children=DB::all('SELECT kind,amount,status,pending_action FROM custody_settlements WHERE custody_id=? AND deleted_at IS NULL'.$suffix,[$r['id']]);$settled='0.00';$pending=false;
    foreach($children as $s){if($s['status']==='posted')$settled=bcadd($settled,$s['amount'],2);if($s['status']==='pending'||$s['pending_action'])$pending=true;}
    if(in_array($r['status'],['draft','pending'],true)||$pending||bccomp($r['amount'],$settled,2)!==0)$out['advances']++;

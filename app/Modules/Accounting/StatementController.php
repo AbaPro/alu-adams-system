@@ -10,8 +10,10 @@ final class StatementController extends Controller
  public function index(): void {$this->view('accounting::reports',['title'=>t('Financial statements')]);}
  public function show(string $kind): void
  {
-  $report=ReportRepository::report($kind,$_GET);$format=(string)($_GET['format']??'');
-  if($format===''){$this->view('accounting::report',['title'=>t($report['title']),'report'=>$report,'accounts'=>GlAccountRepository::options(),'projects'=>JournalRepository::projectOptions(),'departments'=>JournalRepository::departmentOptions()]);return;}
+  $format=(string)($_GET['format']??'');
+  $selectOnly=$format==='' && (($kind==='analytic-ledger' && empty($_GET['analytic_account_id'])) || ($kind==='partner-statement' && empty($_GET['partner'])));
+  $report=$selectOnly?['kind'=>$kind,'title'=>ReportRepository::REPORTS[$kind][0],'params'=>ReportRepository::params($_GET,'trial-balance'),'columns'=>[],'money'=>[],'rows'=>[],'note'=>'Choose a partner or analytic account and show the report.']:ReportRepository::report($kind,$_GET);
+  if($format===''){$this->view('accounting::report',['title'=>t($report['title']),'report'=>$report,'accounts'=>GlAccountRepository::options(),'projects'=>JournalRepository::projectOptions(),'departments'=>JournalRepository::departmentOptions(),'analytics'=>FinanceSetupRepository::options('analytics'),'partners'=>JournalRepository::partnerOptions()]);return;}
   if(!can('gl.reports.export'))throw new HttpException(403,'You cannot export financial statements.');
   if(!in_array($format,['csv','xlsx','pdf'],true))throw new HttpException(400,'Unknown export format.');
   Audit::log('export',null,'export',null,['report'=>$kind,'format'=>$format,'params'=>$report['params']]);

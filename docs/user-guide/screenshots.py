@@ -8,6 +8,7 @@ Needs: the local Docker stack running, demo data loaded (bin/seed-demo.php), Pyt
 Images are written to docs/user-guide/img/<name>.png. Keep names stable: the guide links to them.
 """
 import subprocess
+import os
 import sys
 from pathlib import Path
 
@@ -192,7 +193,21 @@ def main(only: str = ""):
         assert page.input_value('[name=preview_account]') == 'DEMO-SUPPLIER-001'
         assert not page.locator('[name=to_account_id]').is_visible()
 
+    ids.update({
+        "finance_contract": sql("SELECT id FROM contracts WHERE number='DEMO-FINANCE-CONTRACT'"),
+        "finance_ipc": sql("SELECT id FROM progress_billings WHERE description='Fictional first milestone certificate — training only' AND deleted_at IS NULL"),
+        "finance_advance": sql("SELECT id FROM customer_advances WHERE reference='DEMO-FINANCE-ADVANCE'"),
+        "finance_custody": sql("SELECT id FROM custodies WHERE purpose='Fictional no-login representative advance — training only' AND deleted_at IS NULL"),
+        "finance_statement": sql("SELECT id FROM treasury_statements WHERE description LIKE 'Fictional statement draft — training only.%'"),
+    })
     shots = [
+        ("233-finance-analytics", "/accounting/setup/analytics", ADMIN, None, False),
+        ("234-finance-priced-contract", f"/contracts/{ids['finance_contract']}", ADMIN, None, True),
+        ("235-finance-priced-ipc", f"/finance/ipcs/{ids['finance_ipc']}", ADMIN, None, True),
+        ("236-finance-customer-advance", f"/finance/customer-advances/{ids['finance_advance']}", ADMIN, None, False),
+        ("237-finance-party-custody", f"/finance/custodies/{ids['finance_custody']}", ADMIN, None, True),
+        ("238-finance-statement", f"/finance/statements/{ids['finance_statement']}", ADMIN, None, True),
+        ("239-finance-profit-loss", "/accounting/reports/profit-loss", ADMIN, None, True),
         ("232-client-without-subclients", f"/clients/{ids['client_leaf']}", ADMIN, None, True),
         ("231-workflow-sales-handoff", "/leads/create", ("wf.sales@aluadams.local", "Workflow#2026test"), lambda page: (page.fill("input[name=name]", "Fictional Sales to Estimation handoff"), page.fill("input[name=client_snapshot]", "Fictional workflow client"), page.eval_on_selector("select[name=estimator_user_id]", "(el, value) => el.tomselect.setValue(value)", ids["workflow_estimator"])), True),
         ("229-workflow-mto-links", f"/material-takeoffs/{ids['workflow_mto']}", ADMIN, None, True),
@@ -428,7 +443,7 @@ def main(only: str = ""):
     ]
 
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(channel=os.environ.get("SCREENSHOT_BROWSER_CHANNEL") or None)
         desktop = browser.new_context(viewport={"width": 1440, "height": 900}, color_scheme="light")
         page = desktop.new_page()
         page.add_init_script("Object.keys(localStorage).filter(key => key.startsWith('aluadams.sidebar.')).forEach(key => localStorage.removeItem(key))")
@@ -442,7 +457,9 @@ def main(only: str = ""):
                 if user:
                     login(page, *user)
                 current = who
-            page.goto(BASE + path)
+            response = page.goto(BASE + path)
+            if response is None or response.status >= 400:
+                raise RuntimeError(f"Screenshot page failed: {path}")
             settle(page)
             if action:
                 action(page)

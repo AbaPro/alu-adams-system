@@ -45,16 +45,17 @@ final class ReceivableRepository
   $date=['rules'=>'required|date','type'=>'date','default'=>date('Y-m-d')];$money=['rules'=>'required|decimal','type'=>'number','step'=>'0.01','min'=>'0'];
   [$q,$p]=P::scope(self::key($kind,$verb),'p');[$v,$vp]=P::scope('finance.receivables.view_values','p');[$pv,$pp]=P::scope('projects.view','p');
   $projects=array_column(DB::all("SELECT p.id,CONCAT(p.code,' · ',p.name) AS label FROM projects p WHERE p.deleted_at IS NULL AND p.status='active' AND EXISTS(SELECT 1 FROM contracts c WHERE c.project_id=p.id AND c.status='signed' AND c.deleted_at IS NULL) AND ($q) AND ($v) AND ($pv) ORDER BY p.code",[...$p,...$vp,...$pp]),'label','id');
-  if($kind==='ipcs')$f=['project_id'=>['label'=>'Project','rules'=>'required|int','options'=>$projects], 'currency'=>['label'=>'Contract currency','rules'=>'required|string|regex:/^[A-Z]{3}$/','default'=>setting('finance.currency','EGP')], 'period_from'=>['label'=>'Period from']+$date,'period_to'=>['label'=>'Period to']+$date,'submission_due_at'=>['label'=>'Submission due date']+$date,'gross_amount'=>['label'=>'Cumulative work value before VAT']+$money,'advance_recovery'=>['label'=>'Advance recovery for this period','default'=>'0.00']+$money];
+  if($kind==='ipcs')$f=['project_id'=>['label'=>'Project','rules'=>'required|int','options'=>$projects], 'currency'=>['label'=>'Contract currency','rules'=>'required|string|regex:/^[A-Z]{3}$/','default'=>setting('finance.currency','EGP')], 'period_from'=>['label'=>'Period from']+$date,'period_to'=>['label'=>'Period to']+$date,'submission_due_at'=>['label'=>'Submission due date']+$date,'billing_mode'=>['label'=>'Billing basis','rules'=>'nullable|in:aggregate,boq','options'=>['aggregate'=>'Cumulative amount','boq'=>'Priced BOQ milestones'],'default'=>'aggregate'],'gross_amount'=>['label'=>'Cumulative work before VAT (calculated for priced BOQ)','rules'=>'nullable|decimal','step'=>'0.01'],'advance_recovery'=>['label'=>'Advance recovery for this period','default'=>'0.00']+$money];
   elseif($kind==='invoices')$f=['project_id'=>['label'=>'Project','rules'=>'required|int','options'=>$projects],'progress_billing_id'=>['label'=>'Certified IPC (optional)','rules'=>'nullable|int','options'=>self::options('ipcs',['certified'])],'date'=>['label'=>'Invoice date']+$date,'due_date'=>['label'=>'Collection due date']+$date,'currency'=>['label'=>'Currency','rules'=>'required|string|regex:/^[A-Z]{3}$/','default'=>setting('finance.currency','EGP')],'subtotal'=>['label'=>'Subtotal before VAT (copied for an IPC)']+$money,'vat_rate'=>['label'=>'VAT rate (%) (copied for an IPC)','default'=>setting('finance.vat_rate','14')]+$money];
   else $f=['client_invoice_id'=>['label'=>'Client invoice','rules'=>'required|int','options'=>self::options('invoices',['approved','partially_paid'])],'account_id'=>['label'=>'Receiving account','rules'=>'required|int','options'=>A::options(self::key($kind,$verb))],'method'=>['label'=>'Collection method','rules'=>'required|in:cash,bank,cheque','options'=>['cash'=>'Cash to safe','bank'=>'Bank receipt','cheque'=>'Cleared received cheque']],'cheque_id'=>['label'=>'Cleared received cheque (cheque method only)','rules'=>'nullable|int','options'=>self::chequeOptions()],'date'=>['label'=>'Receipt date']+$date,'reference'=>['label'=>'Receipt / bank reference','rules'=>'required|string|max:190'],'amount'=>['label'=>'Collected amount']+$money];
   $f['description']=['label'=>'Description','rules'=>'required|string|max:2000','textarea'=>true];return $f;
  }
  private static function input(string $kind,array $in): array
  {
-  foreach(['id','number','status','client_id','contract_id','previous_amount','this_amount','retention_pct','retention','vat','net_amount','deductions','total','collected_amount','approval_id','submitted_at','client_approved_at','posted_at','reversed_at','pending_action','action_reason','reviewed_attachment_id','created_by','updated_by','deleted_at'] as $k)if(array_key_exists($k,$in))throw new HttpException(422,'Calculated and workflow fields cannot be supplied.');
+  foreach(['id','number','status','client_id','contract_id','previous_amount','this_amount','retention_pct','retention','vat','net_amount','extra_deductions','progress_payload','deductions','total','collected_amount','approval_id','submitted_at','client_approved_at','posted_at','reversed_at','pending_action','action_reason','reviewed_attachment_id','created_by','updated_by','deleted_at'] as $k)if(array_key_exists($k,$in))throw new HttpException(422,'Calculated and workflow fields cannot be supplied.');
   if($kind==='receipts' && (isset($in['currency']) || isset($in['project_id'])))throw new HttpException(422,'Invoice determines the project and currency.');
   [$d,$e]=Validator::make($in,array_map(fn($f)=>$f['rules'],self::fields($kind)));if($e)throw new HttpException(422,implode(' ',$e));
+  if($kind==='ipcs'){$d['billing_mode']=$d['billing_mode']?:'aggregate';$payload=$in['progress_lines']??[];if(!is_array($payload) || count($payload)>1000)throw new HttpException(422,'Invalid progress lines.');$d['progress_payload']=$d['billing_mode']==='boq'?json_encode($payload,JSON_THROW_ON_ERROR):null;$d['gross_amount']=$d['gross_amount']??'0';}
   foreach(['gross_amount','advance_recovery','subtotal','vat_rate','amount'] as $k)if(isset($d[$k]))$d[$k]=A::money($d[$k]);
   if(isset($d['vat_rate']) && bccomp($d['vat_rate'],'100',2)>0)throw new HttpException(422,'VAT rate must be between zero and 100.');
   if($kind==='ipcs'){if($d['period_from']>$d['period_to'] || $d['submission_due_at']<$d['period_to'])throw new HttpException(422,'Check the period and submission due dates.');}
@@ -90,14 +91,17 @@ final class ReceivableRepository
  {
   $c=self::contract((int)$d['project_id']);$prev='0.00';$recovered='0.00';$last=null;
   foreach(DB::all("SELECT * FROM progress_billings WHERE project_id=? AND id<>? AND deleted_at IS NULL AND status='certified' ORDER BY id FOR UPDATE",[$d['project_id'],$id]) as $r){if(bccomp($r['gross_amount'],$prev,2)>0){$prev=$r['gross_amount'];$last=$r;}$recovered=bcadd($recovered,$r['advance_recovery'],2);}
+  if($last && ($d['billing_mode']??'aggregate')!==$last['billing_mode'])throw new HttpException(409,'Keep one progress billing basis for this contract: cumulative amounts or priced BOQ milestones.');
   if($last && $d['period_from']<=$last['period_to'])throw new HttpException(409,'IPC periods must follow the last certified period.');
+  if(($d['billing_mode']??'aggregate')==='boq'){[, $d['gross_amount']]=PricedBillingRepository::calculate($c,json_decode($d['progress_payload']?:'[]',true,512,JSON_THROW_ON_ERROR),$last?(int)$last['id']:null);}
   $periodAmount=bcsub($d['gross_amount'],$prev,2);self::positive($periodAmount);
   $cumTotal=bcadd($d['gross_amount'],self::percent($d['gross_amount'],$c['vat_rate']),2);
   if(bccomp($cumTotal,$c['value'],2)>0)throw new HttpException(409,'Cumulative billing exceeds the effective signed contract value.');
+  $rules=PricedBillingRepository::rules((int)$c['id']);$deductions=PricedBillingRepository::calculateDeductions($c,$periodAmount,$id);$ret=self::percent($periodAmount,$c['retention_pct']);$extra='0.00';if(array_filter($rules,fn($r)=>$r['treatment']==='retention'))$ret='0.00';if(array_filter($rules,fn($r)=>$r['treatment']==='advance'))$d['advance_recovery']='0.00';foreach($deductions as $ded){if($ded['treatment']==='retention')$ret=bcadd($ret,$ded['amount'],2);elseif($ded['treatment']==='advance')$d['advance_recovery']=bcadd($d['advance_recovery'],$ded['amount'],2);else $extra=bcadd($extra,$ded['amount'],2);}
   $advanceCap=self::percent(bcdiv(bcmul($c['value'],'100',4),bcadd('100',$c['vat_rate'],2),2),$c['advance_payment_pct']);
   if(bccomp(bcadd($recovered,$d['advance_recovery'],2),$advanceCap,2)>0)throw new HttpException(409,'Advance recovery exceeds the contractual advance allowance.');
-  $ret=self::percent($periodAmount,$c['retention_pct']);$vat=self::percent($periodAmount,$c['vat_rate']);$net=bcsub(bcsub(bcadd($periodAmount,$vat,2),$ret,2),$d['advance_recovery'],2);self::positive($net);
-  return ['contract_id'=>$c['id'],'previous_amount'=>$prev,'this_amount'=>$periodAmount,'retention_pct'=>$c['retention_pct'],'retention'=>$ret,'vat_rate'=>$c['vat_rate'],'vat'=>$vat,'net_amount'=>$net];
+  $vat=self::percent($periodAmount,$c['vat_rate']);$net=bcsub(bcsub(bcadd($periodAmount,$vat,2),$ret,2),$d['advance_recovery'],2);$net=bcsub($net,$extra,2);self::positive($net);
+  return ['gross_amount'=>$d['gross_amount'],'advance_recovery'=>$d['advance_recovery'],'extra_deductions'=>$extra,'contract_id'=>$c['id'],'previous_amount'=>$prev,'this_amount'=>$periodAmount,'retention_pct'=>$c['retention_pct'],'retention'=>$ret,'vat_rate'=>$c['vat_rate'],'vat'=>$vat,'net_amount'=>$net];
  }
  private static function terms(string $kind,array $d,string $verb,int $id=0,bool $active=true): array
  {
@@ -115,6 +119,7 @@ final class ReceivableRepository
     if($c['direction']!=='received' || $c['status']!=='cleared' || $c['pending_action'] || (int)$c['account_id']!==(int)$a['id'] || (int)$c['project_id']!==(int)$i['project_id'] || $c['currency']!==$i['currency'] || bccomp($c['amount'],$d['amount'],2)!==0 || $c['counterparty']!==$client['name'] || $d['date']<$c['cleared_at'])throw new HttpException(409,'Match the whole cleared received cheque, client, project, account, amount and clearance date.');
    }elseif($d['cheque_id'])throw new HttpException(422,'Cheque reference applies only to cheque collections.');
    if(DB::value('SELECT id FROM receipts WHERE account_id=? AND reference=? AND id<>? LIMIT 1 FOR UPDATE',[$d['account_id'],$d['reference'],$id]))throw new HttpException(409,'Receipt reference is already used for this account.');
+   if($d['cheque_id'] && DB::value("SELECT id FROM customer_advances WHERE cheque_id=? AND deleted_at IS NULL AND status<>'reversed' FOR UPDATE",[$d['cheque_id']]))throw new HttpException(409,'Cheque already linked to a customer advance.');
    if($d['cheque_id'] && DB::value("SELECT id FROM receipts WHERE cheque_id=? AND id<>? AND deleted_at IS NULL AND status<>'reversed' LIMIT 1 FOR UPDATE",[$d['cheque_id'],$id]))throw new HttpException(409,'Cheque already has a live collection.');
    return ['currency'=>$i['currency']];
   }
@@ -129,7 +134,7 @@ final class ReceivableRepository
    $ipc=self::find('ipcs',(int)$d['progress_billing_id'])??throw new HttpException(404,'IPC unavailable.');$ipc=self::find('ipcs',(int)$ipc['id'],'view',true);
    if($ipc['status']!=='certified' || (int)$ipc['project_id']!==(int)$p['id'] || $ipc['currency']!==$d['currency'] || $d['date']<$ipc['client_approved_at'])throw new HttpException(409,'Choose a certified IPC from this project and currency, dated before the invoice.');
    if(DB::value('SELECT id FROM client_invoices WHERE progress_billing_id=? AND id<>? AND deleted_at IS NULL LIMIT 1 FOR UPDATE',[$ipc['id'],$id]))throw new HttpException(409,'Certified IPC already has an invoice.');
-   return $out+['subtotal'=>$ipc['this_amount'],'vat_rate'=>$ipc['vat_rate'],'vat'=>$ipc['vat'],'deductions'=>bcadd($ipc['retention'],$ipc['advance_recovery'],2),'total'=>$ipc['net_amount']];
+   return $out+['subtotal'=>$ipc['this_amount'],'vat_rate'=>$ipc['vat_rate'],'vat'=>$ipc['vat'],'deductions'=>bcadd(bcadd($ipc['retention'],$ipc['advance_recovery'],2),$ipc['extra_deductions'],2),'total'=>$ipc['net_amount']];
   }
   self::positive($d['subtotal']);$vat=self::percent($d['subtotal'],$d['vat_rate']);$total=bcadd($d['subtotal'],$vat,2);self::positive($total);
   return $out+['vat'=>$vat,'deductions'=>'0.00','total'=>$total];
@@ -142,14 +147,14 @@ final class ReceivableRepository
    if($old){if($old['status']!=='draft')throw new HttpException(409,'Reviewed document terms are locked.');A::reason($reason);foreach($kind==='receipts'?['client_invoice_id','account_id','method','cheque_id']:($kind==='ipcs'?['project_id','currency']:['project_id','progress_billing_id','currency']) as $k)if((string)$old[$k]!==(string)$d[$k])throw new HttpException(409,'Source identities cannot change.');}
    $d=array_replace($d,self::terms($kind,$d,$id?'edit':'create',$id??0));
    if(!$id){$d['number']=Numbering::next(self::ENTITIES[$kind],$kind==='ipcs'?['project'=>(string)DB::value('SELECT code FROM projects WHERE id=?',[$d['project_id']])]:[]);$d['created_by']=Auth::id();$id=DB::insert(self::TABLES[$kind],$d);Audit::created(self::ENTITIES[$kind],$id,$d);}
-   else self::state($kind,$old,$d,$reason);self::reindex($kind,$id);return $id;
+   else self::state($kind,$old,$d,$reason);if($kind==='ipcs'){ $c=self::contract((int)$d['project_id']);$last=DB::value("SELECT id FROM progress_billings WHERE project_id=? AND id<>? AND status='certified' AND deleted_at IS NULL ORDER BY gross_amount DESC,id DESC LIMIT 1",[$d['project_id'],$id]);$lines=$d['billing_mode']==='boq'?PricedBillingRepository::calculate($c,json_decode($d['progress_payload']?:'[]',true),$last?(int)$last:null)[0]:[];PricedBillingRepository::write($id,$lines,PricedBillingRepository::calculateDeductions($c,$d['this_amount'],$id));}self::reindex($kind,$id);return $id;
   });
  }
  private static function state(string $kind,array $old,array $d,string $reason=''): void {DB::update(self::TABLES[$kind],$d+['updated_by'=>Auth::id()],'id=?',[$old['id']]);Audit::updated(self::ENTITIES[$kind],(int)$old['id'],$old,$d,$reason);self::reindex($kind,(int)$old['id']);}
  private static function evidence(string $kind,int $id): int {$max=(int)DB::value('SELECT MAX(id) FROM attachments WHERE entity_type=? AND entity_id=? AND deleted_at IS NULL',[self::ENTITIES[$kind],$id]);if(!$max)throw new HttpException(422,'Attach supporting scanned evidence first.');return $max;}
  private static function unchanged(string $kind,array $r,string $verb): void
  {
-  $in=array_intersect_key($r,self::fields($kind));$new=self::terms($kind,$in,$verb,(int)$r['id'],$kind!=='receipts');
+  $in=array_intersect_key($r,self::fields($kind));if($kind==='ipcs')$in['progress_payload']=$r['progress_payload'];$new=self::terms($kind,$in,$verb,(int)$r['id'],$kind!=='receipts');
   foreach($new as $k=>$v)if((string)$r[$k]!==(string)$v)throw new HttpException(409,'Source terms changed. Withdraw and save the draft again before approval.');
  }
  private static function invoiceCap(array $r): void
@@ -164,6 +169,7 @@ final class ReceivableRepository
  {
   $i=self::find('invoices',(int)$r['client_invoice_id'],'view',true)??throw new HttpException(404,'Invoice unavailable.');$used='0.00';
   foreach(DB::all("SELECT amount FROM receipts WHERE client_invoice_id=? AND id<>? AND deleted_at IS NULL AND status IN('pending','posted') FOR UPDATE",[$i['id'],$r['id']]) as $s)$used=bcadd($used,$s['amount'],2);
+  foreach(DB::all("SELECT amount FROM customer_advance_applications WHERE client_invoice_id=? AND kind='payment' AND status IN('pending','posted') FOR UPDATE",[$i['id']]) as $x)$used=bcadd($used,$x['amount'],2);
   if(bccomp(bcadd($used,$r['amount'],2),$i['total'],2)>0)throw new HttpException(409,'Collection exceeds the invoice remainder, including pending receipts.');
  }
  private static function checks(string $kind,array $r,string $verb='submit'): void
@@ -189,12 +195,14 @@ final class ReceivableRepository
    $status=$reverse?($approved?'reversed':'posted'):($approved?match($kind){'ipcs'=>'ready','invoices'=>'approved','receipts'=>'posted'}:'draft');
    $d=['status'=>$status]+($kind==='receipts'?['pending_action'=>null,'action_reason'=>null]:[]);
    if($approved && $kind!=='ipcs')$d[$reverse?'reversed_at':($kind==='receipts'?'posted_at':'approved_at')]=date('Y-m-d H:i:s');
+   if($approved && $kind==='invoices')\App\Modules\ClientAdvances\AdvanceRepository::recoverInvoice($r);
    self::state($kind,$r,$d);if($approved && $kind==='receipts')self::reconcile((int)$r['client_invoice_id']);
   });
  }
- private static function reconcile(int $id): void
+ public static function reconcile(int $id): void
  {
   $r=self::find('invoices',$id,'view',true)??throw new HttpException(404,'Invoice unavailable.');$amount='0.00';foreach(DB::all("SELECT amount FROM receipts WHERE client_invoice_id=? AND status='posted' AND deleted_at IS NULL FOR UPDATE",[$id]) as $s)$amount=bcadd($amount,$s['amount'],2);
+  foreach(DB::all("SELECT amount FROM customer_advance_applications WHERE client_invoice_id=? AND kind='payment' AND status='posted' FOR UPDATE",[$id]) as $x)$amount=bcadd($amount,$x['amount'],2);
   if(bccomp($amount,$r['total'],2)>0)throw new HttpException(409,'Posted receipts exceed invoice total.');
   self::state('invoices',$r,['collected_amount'=>$amount,'status'=>bccomp($amount,$r['total'],2)===0?'paid':(bccomp($amount,'0',2)>0?'partially_paid':'approved')],'Reconcile posted client collections');
  }
@@ -218,7 +226,7 @@ final class ReceivableRepository
  public static function lockDocuments(string $kind,int $id): void {$r=self::locked($kind,$id,'edit');if(($r['pending_action']??null) || !in_array($r['status'],$kind==='ipcs'?['draft','ready','submitted']:($kind==='receipts'?['draft','posted']:['draft']),true))throw new HttpException(409,'Document papers are locked.');}
  public static function delete(string $kind,int $id,string $reason): void {A::reason($reason);self::tx(function()use($kind,$id,$reason){$r=self::locked($kind,$id,'delete');if($r['status']!=='draft' || $r['approval_id'])throw new HttpException(409,'Reviewed records remain in history.');self::state($kind,$r,['deleted_at'=>date('Y-m-d H:i:s')],$reason);Audit::deleted(self::ENTITIES[$kind],$id,$r,$reason);Search::remove(self::ENTITIES[$kind],$id);});}
  public static function accountLinked(int $id): bool {return (bool)DB::value('SELECT id FROM receipts WHERE account_id=? LIMIT 1',[$id]);}
- public static function chequeGuard(int $id): void {if(DB::value("SELECT id FROM receipts WHERE cheque_id=? AND status IN('pending','posted') AND deleted_at IS NULL LIMIT 1 FOR UPDATE",[$id]))throw new HttpException(409,'Reverse linked collection accounting before bouncing this cheque.');}
+ public static function chequeGuard(int $id): void {if(DB::value("SELECT id FROM customer_advances WHERE cheque_id=? AND deleted_at IS NULL AND status IN('pending','posted') FOR UPDATE",[$id]))throw new HttpException(409,'Reverse customer advance accounting before bouncing this cheque.');if(DB::value("SELECT id FROM receipts WHERE cheque_id=? AND status IN('pending','posted') AND deleted_at IS NULL LIMIT 1 FOR UPDATE",[$id]))throw new HttpException(409,'Reverse linked collection accounting before bouncing this cheque.');}
  public static function hasInvoice(int $ipc): bool {return (bool)DB::value('SELECT id FROM client_invoices WHERE progress_billing_id=? AND deleted_at IS NULL LIMIT 1',[$ipc]);}
  public static function related(string $kind,array $r): array
  {

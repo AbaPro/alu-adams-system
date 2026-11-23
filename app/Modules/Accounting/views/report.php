@@ -1,5 +1,5 @@
 <?php use App\Core\{View,Form};use App\Modules\Accounting\JournalRepository as J;
-$p=$report['params'];$kind=$report['kind'];$query=array_filter(['from'=>$p['from'],'to'=>$p['to'],'project_id'=>$p['project_id'],'department_id'=>$p['department_id'],'partner_type'=>$p['partner_type'],'account_id'=>$p['account_id']]);
+$p=$report['params'];$kind=$report['kind'];$query=array_filter(['from'=>$p['from'],'to'=>$p['to'],'project_id'=>$p['project_id'],'department_id'=>$p['department_id'],'partner_type'=>$p['partner_type'],'account_id'=>$p['account_id'],'analytic_account_id'=>$p['analytic_account_id'],'partner'=>$p['partner'],'cost_group'=>$p['cost_group']]);
 $actions='';if(can('gl.reports.export'))foreach(['xlsx'=>'Excel','csv'=>'CSV','pdf'=>'PDF'] as $f=>$label)$actions.='<a class="btn btn-light" href="'.route('gl.reports.show',['kind'=>$kind],$query+['format'=>$f]).'">'.e(t('Export').' '.$label).'</a>'; ?>
 <?= View::partial('partials/page_header',['title'=>$title.(isset($report['subtitle'])?' · '.$report['subtitle']:''),'subtitle'=>isset($report['note'])?t($report['note']):null,'actions'=>$actions]) ?>
 <?= View::partial('accounting::nav') ?>
@@ -7,7 +7,10 @@ $actions='';if(can('gl.reports.export'))foreach(['xlsx'=>'Excel','csv'=>'CSV','p
 <?php if($kind!=='balance-sheet'): ?><div class="col-md-3"><?= Form::input('from',t('From date'),$p['from'],['type'=>'date']) ?></div><?php endif; ?>
 <div class="col-md-3"><?= Form::input('to',t($kind==='balance-sheet'?'As of date':'To date'),$p['to'],['type'=>'date']) ?></div>
 <?php if($kind==='account'): ?><div class="col-md-6"><?= Form::select('account_id',t('Account'),$accounts,$p['account_id'],['class'=>'js-select','required'=>true]) ?></div><?php endif; ?>
+<?php if($kind==='partner-statement'): ?><div class="col-md-6"><?= Form::select('partner',t('Partner'),$partners,$p['partner'],['class'=>'js-select','required'=>true]) ?></div><?php endif; ?>
 <?php if($kind==='partner-ledger'): ?><div class="col-md-3"><?= Form::select('partner_type',t('Partner type'),array_map('t',J::PARTNERS),$p['partner_type']) ?></div><?php endif; ?>
+<div class="col-md-3"><?= Form::select('cost_group',t('Cost group'),['operating'=>t('Operating cost'),'management'=>t('Management cost')],$p['cost_group']) ?></div>
+<div class="col-md-3"><?= Form::select('analytic_account_id',t('Analytic account'),$analytics,$p['analytic_account_id'],['class'=>'js-select','required'=>$kind==='analytic-ledger']) ?></div>
 <div class="col-md-3"><?= Form::select('project_id',t('Project'),$projects,$p['project_id'],['class'=>'js-select']) ?></div>
 <div class="col-md-3"><?= Form::select('department_id',t('Department'),$departments,$p['department_id'],['class'=>'js-select']) ?></div>
 </div></div><div class="panel-foot"><button class="btn btn-primary"><?= e(t('Show report')) ?></button></div></form>

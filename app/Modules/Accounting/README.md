@@ -81,3 +81,39 @@ account statement with running balance, and the general ledger list. On-screen a
 use the same figures; exports are audit-logged. GL grants are company-wide: give them to Finance only.
 
 Tests: `tests/accounting.php`. Guide: USER-GUIDE §13.14.
+
+---
+
+## Finance reference workflows — 9 November 2026
+
+Migrations 0048–0054 extend the foundation; no client records are seeded or imported.
+`FinanceSetupRepository` maintains independent analytic accounts (operating/management, optional project,
+department and client links), finance parties (optional unique vendor/client/employee roles; no login
+required) and named journals. Account fields include Arabic display name, report group and
+optional/required/forbidden partner and analytic policies. Cost allocation accepts analytic, project or
+department; a unique active linked analytic is inferred for existing source postings. Conflicting links
+are rejected. Used identities lock; signed deduction allocations also lock analytic links. Memo accounts
+must balance in separate entries and never enter the financial balance sheet or P&L.
+
+Manual journal choices now come from active journals allowing manual entries. Source journal families stay
+active. Reversals preserve analytic allocations. Detailed running account/partner/analytic statements show
+date, journal, reference, partner, account and allocation. Linked finance-party statements include their
+legacy client/vendor/login roles. Analytic balance uses credit minus debit; other statements use debit
+minus credit. All report exports use the same computed dataset. Journal summary separates workflow states
+and counts headers once; its turnover is debit turnover, never cash balance.
+
+P&L classifies material, manufacturing overhead, administration, depreciation, finance expenses/credit interest and tax, with
+EBITDA/EBIT/EBT/net result. Balance sheet groups fixed/current assets, liabilities and equity, retained and
+current results, working capital and invested funds. Finance must classify accounts before relying on
+these subtotals. Reports retain the existing project/department filters and add analytic allocation.
+
+Automatic posting adds customer advances/refunds/applications/reversals, detailed deduction accounts,
+custody bank/cheque/held-income funding, holder transfers, loans, salary deductions and vendor bill
+settlement. Cash funding and cheque clearing remain separate from allocation; no duplicate cash or
+expense posting. Income held by a representative records unrecorded cash-sale revenue and included VAT;
+it must never be used for already-invoiced collections. Source reversals can need a second sync pass if
+the original source had not yet been journaled at the start of the first pass.
+
+Validation: `tests/accounting.php`, `tests/finance_dimensions.php`, `tests/finance_workflows.php`, plus
+payment/receivable/custody/cheque/report regressions. Staff guide §§13.14, 13.16–13.19.
+The earlier migration walkthrough is optional tooling, not a request to import the client's reference data.

@@ -47,3 +47,12 @@ precision, evidence, self-approval, opening uniqueness, immutable source replay,
 withdrawals, rollback, thresholds/denies, scoping, shared approvals, exports, atomic imports, pages and labels.
 Run approval fixture suites sequentially, then smoke and form-label checks. Training data and eight screenshots
 are maintained by bin/seed-demo.php and docs/user-guide/screenshots.py (filter: finance).
+
+---
+
+## Treasury closure — 9 November 2026
+
+`AccountRepository::append` enforces closed statement periods under the account lock for all new cash
+postings, while preserving idempotent replay. An approved statement reopening is required before adding
+a document dated in a closed period. Statement reconciliation itself never posts cash; see
+TreasuryStatements README. Finance navigation also links customer advances and bank statements/cash counts.

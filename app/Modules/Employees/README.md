@@ -109,3 +109,12 @@ redaction, fallback navigation, real competing stale-snapshot asset and evidence
 Manual: New resignation → two signed scans → independent Finance confirmations → independent submission →
 HR approval on/after last day. Try an assigned retired asset and an unposted linked transfer; both must block.
 Guide §18.1/screenshots 219–223 and seed use only fictional employees. Company database untouched.
+
+---
+
+## Finance-party clearance — 9 November 2026
+
+Clearance checks include open custody held through a finance party linked to the employee's login.
+Cancelled derived transfer custodies do not create outstanding balances. Unlinked/no-login employees
+retain the explicit manual Finance review checklist. Loan/salary accounting conversions do not substitute
+for the signed final settlement or provide payroll calculations.

@@ -25,6 +25,18 @@ final class Menu
             if (!self::canAccessRoute($item['route'])) {
                 continue;
             }
+            // Manifests explicitly identify pages that provide this register's navigation.
+            // Keep the fallback only when none of those parent pages is accessible.
+            $hasParent = false;
+            foreach ($item['parent_routes'] ?? [] as $parent) {
+                if ($parent !== $item['route'] && self::canAccessRoute($parent)) {
+                    $hasParent = true;
+                    break;
+                }
+            }
+            if ($hasParent) {
+                continue;
+            }
             if (isset($item['visible']) && !($item['visible'])()) {
                 continue;
             }

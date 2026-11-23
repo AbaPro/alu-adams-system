@@ -53,7 +53,7 @@ grow as new parts of the system are finished.
 10. [Leads and quotations](#10-leads-and-quotations)
 11. [Contracts and extensions](#11-contracts-and-extensions)
 12. [Project budgets](#12-project-budgets)
-13. [Finance accounts and balances](#13-finance-accounts-and-balances) — cheques, transfers, bills, vouchers, employee advances, IPCs, client invoices, collections, reports and accounting
+13. [Finance accounts and balances](#13-finance-accounts-and-balances) — cheques, transfers, bills, vouchers, custody, priced IPCs, customer advances, statement matching, reports and accounting
 14. [Importing data from Excel](#14-importing-data-from-excel)
 15. [Administration](#15-administration) — users, roles, settings, audit log
 16. [Demo data and training accounts](#16-demo-data-and-training-accounts)
@@ -75,10 +75,10 @@ grow as new parts of the system are finished.
 | Technical office | Signed-contract release controls, explicit consultant approval links on MTOs, site visits, measured openings, submittal packages, internal review, consultant responses, revisions, overdue reminders, approved MTOs, work orders, linked output lists, factory/site indents, cutting lists, bar proposals and glass orders |
 | Warehouse stock | Opening counts, partial goods receipts, stock balances and reservations, approved project/department/sample issues, returns to store and supplier, external processing with SKU conversion and partial returns, count corrections, reconciliation and minimum-stock reminders |
 | Purchasing | Purchase requests, warehouse stock checks, budget commitments, RFQs, supplier comparison, purchase orders and approval, representative pickup assignments and signed collection records |
-| Contracts | Project contracts, signing, time/value/scope extensions with approval |
+| Contracts | Priced BOQ and A/B deduction rules before signing, project contracts, signing, time/value/scope extensions with approval |
 | Budgets | Project budgets with finance approval and approved increases |
-| Finance accounts | Safes, bank accounts, approved opening balances and adjustments, account ledgers, cheque books, issued/received cheques, clearance, bounce reversals, due reminders, beneficiaries, approved transfers, vendor bills, payment vouchers, employee advances, receipt settlements, cash returns, budget actuals, progress billings, client invoices, collections, aging reports and ledger reconciliation |
-| Accounting | Chart of accounts, approved journal entries and reversals, automatic entries from approved documents, trial balance, profit and loss by project or department, balance sheet, partner ledger and account statements |
+| Finance accounts | Safes, bank accounts, approved opening balances and adjustments, account ledgers, cheque books, issued/received cheques, clearance, bounce reversals, due reminders, beneficiaries, approved transfers, vendor bills, payment vouchers, employee advances, receipt settlements, cash returns, budget actuals, progress billings, client invoices, collections, pre-invoice customer advances, holder transfers, loan/salary/vendor custody settlements, bank statement and cash-count close/reopen, aging reports and ledger reconciliation |
+| Accounting | Analytic accounts, finance parties, named journals, detailed partner/analytic statements, classified financial statements, chart of accounts, approved journal entries and reversals, automatic entries from approved documents, trial balance, profit and loss by project or department, balance sheet, partner ledger and account statements |
 | HR | Employee records, optional login links, private documents, signed contracts, renewals, expiry reminders, resignation, signed Finance/HR clearance and people activity |
 | Administration | Users, roles and permissions, settings, document numbering, office IP restriction, full audit log, Excel import |
 
@@ -2266,11 +2266,27 @@ Open **Accounting** in the Finance menu to keep the company's books: the chart o
 
 Most entries are made for you. When a bill, payment voucher, client invoice, collection, employee advance, cash movement or valued stock movement is approved, the system writes a matching journal entry within a few minutes. You only type entries for things no other screen records: opening balances, depreciation, accruals, salaries paid outside the system and corrections.
 
+![Fictional analytic accounts](user-guide/img/233-finance-analytics.png)
+
+**Set up finance classifications**
+
+Open **Analytic accounts**, **Finance parties** or **Journals** from Accounting and click **New record**.
+Analytic accounts identify projects, cost centres or income allocations and group operating or management costs.
+Finance parties may link to a customer, supplier or employee without creating a login. Used identity links lock.
+In the chart of accounts, set the Arabic name if needed, report group and whether partner/cost allocation is optional,
+required or forbidden. Memo accounts stay in separate balanced entries and do not affect financial statements.
+
+![Classified profit and loss using fictional training entries](user-guide/img/239-finance-profit-loss.png)
+
+The profit and loss separates material, manufacturing overhead, administration, depreciation, finance expenses/credit interest and tax.
+Check account report groups before relying on EBITDA, EBIT or EBT. The balance sheet includes working capital and
+invested funds. Analytic statements use credits minus debits; account and partner statements use debits minus credits.
+
 **How to record a manual journal entry**
 
 1. Open **Accounting** and click **New journal entry**.
-2. Choose the **Journal** (**Miscellaneous** or **Opening balances**), the **Accounting date** and a **Description**.
-3. Fill one row per line: **Account**, and if useful the **Partner** (vendor, client or employee), **Project**, **Department** and a **Line description**. Enter the amount under **Debit** or **Credit**, never both.
+2. Choose the **Journal** (an active journal that allows manual entries), the **Accounting date** and a **Description**.
+3. Fill one row per line: **Account**, and if useful the **Partner** (vendor, client, employee or finance party), **Analytic account**, **Project**, **Department** and a **Line description**. Enter the amount under **Debit** or **Credit**, never both.
 4. Click **Save draft**. Total debits must equal total credits. Need more rows? Save, click **Edit draft**, and four new empty rows appear.
 5. Attach supporting papers if you have them, then click **Request approval**. A different Finance user approves it; only then does it count in the reports.
 
@@ -2282,8 +2298,8 @@ Posted entries are never edited. Open the entry, enter the **Reversal date** and
 
 1. Open **Accounting** → **Financial statements**.
 2. Choose **Trial balance**, **Profit and loss**, **Balance sheet** or **Partner ledger**.
-3. Set the dates. The balance sheet uses only the **As of date**. Choose a **Project** or **Department** to see one project's profit or one department's spending.
-4. Click **Show report**. Click an account code to open its **Account statement** with a running balance.
+3. Set the dates. The balance sheet uses only the **As of date**. Choose a **Project**, **Department**, **Analytic account** or **Cost group** to focus the figures.
+4. For a detailed **Analytic statement** or **Partner statement**, choose the identity first. **Journal summary** separates draft, pending and posted turnover. Click **Show report**. Click an account code to open its **Account statement** with a running balance.
 5. Use **Export Excel**, **Export CSV** or **Export PDF**. The export shows the same figures as the screen.
 
 **Good to know**
@@ -2320,6 +2336,104 @@ Open **Finance accounts** → **Letters of guarantee** to record guarantees requ
 - Every change keeps a line in **Change history** with who asked, why and its approval.
 - You receive reminders before the expiry date (by default 30, 14, 7 and 1 days before, and on the day), and again if it expires without being released.
 - The guarantee amount itself is not money paid. Only the margin and commission change the bank balance.
+
+---
+
+### 13.16 Priced contract work and milestone billing
+
+Prepare priced work before signing the contract. Each item earns its value through supply and installation milestones.
+
+![Fictional priced contract and deductions](user-guide/img/234-finance-priced-contract.png)
+
+**How to prepare priced terms**
+
+1. Open a draft contract. Under **Priced BOQ and billing deductions**, click **Add BOQ item**.
+2. Enter the item code, description, unit, **Contract quantity** and **Unit rate before VAT**. Link a project output if you want site progress proposals.
+3. Set the four milestone weights. They must total 100%. The starting weights are 45% aluminium supplied, 25% glass supplied, 20% aluminium installed and 10% glass installed.
+4. Click **Add deduction rule** for contract-specific charges. Choose group A or B, calculation basis, percentage or fixed amount, whether it applies once, and its posting account. An optional analytic allocation sends that deduction to its own cost allocation.
+5. Check the quantities, prices and rules before recording signing. Signing locks them.
+
+![Fictional priced IPC with current work and deductions](user-guide/img/235-finance-priced-ipc.png)
+
+**How to prepare a priced IPC**
+
+1. Open **Progress billings** and start a new draft. Choose **Load project billing lines**, then **Load project**.
+2. Choose **Priced BOQ milestones** as the billing basis. Enter cumulative completion percentages for each milestone.
+3. If available, click **Suggest from accepted site units**. Review every percentage. Aluminium and glass proposals use the same physical piece counts; they do not measure separate material deliveries.
+4. Save the draft. Check previous certified work, current work, retention, advance recovery, grouped deductions, VAT and net due.
+5. Follow the usual internal approval and consultant certification steps. Create the invoice from the certified IPC. The project money summary compares work before VAT and shows certified supply/installation value within each priced BOQ share.
+
+**Good to know**
+
+- Work cannot fall below an earlier certified milestone. The system deducts earlier certified amounts automatically.
+- Once-only deductions stop after their first certified use. A release increases net due and uses its configured account; it does not check a separate retained-balance register.
+- Priced BOQ terms lock at signing. Later header value/time/scope extensions do not add or change BOQ items.
+- A project cannot switch between aggregate and priced billing after certification. Detailed invoice advance recovery requires actual approved customer advance funds.
+
+### 13.17 Receive and use customer advances
+
+Use **Customer advances** for money received before an invoice exists.
+
+![Fictional customer advance draft](user-guide/img/236-finance-customer-advance.png)
+
+**How to receive and apply an advance**
+
+1. Open **Customer advances** → **New customer advance**. Choose the project, receiving account, receipt method, date, reference and amount.
+2. Save, attach the receipt or bank evidence, and click **Request receipt approval**. A different Finance user approves it.
+3. When the invoice is approved, open the posted advance and use **Apply to an invoice**. Enter the invoice, **Amount to apply** and **Application details**.
+4. Click **Request application approval**. Approval settles that amount without receiving cash a second time.
+
+**Good to know**
+
+- Cash receipts use a safe; bank receipts and cleared received cheques use a bank account. A linked cheque reuses its existing bank movement.
+- Pending applications reserve both the advance and invoice remainder. They cannot spend funds twice.
+- An approved application can be reversed with a reason and independent approval. The invoice remainder and available advance are restored.
+- Refunds return an entire unused advance. Attach fresh evidence and use **Request refund approval**. Partial refunds and transfers to another project are not available.
+- Advance recovery on a priced invoice uses the oldest available project advances. It is separate from an application that pays the invoice's net amount.
+
+### 13.18 Settle custody between people and accounts
+
+An advance can be held by an employee login or a **Finance party holder (no login required)**.
+
+![Fictional advance held by a representative without a login](user-guide/img/237-finance-party-custody.png)
+
+**How to use the additional settlement options**
+
+1. Prepare an employee advance. Choose exactly one holder and the source safe or bank. A cleared issued cheque can fund the whole advance using its existing bank debit.
+2. After approval, click **New settlement** and choose the settlement type. The relevant fields appear for that type.
+3. A holder transfer names the receiving person. A loan conversion names an asset account. A salary deduction names an accrued-salary liability account. A vendor payment names the approved unpaid bill.
+4. Attach the supporting papers and request approval. Noncash settlements move the holder's balance without drawing cash again.
+5. For more funds, click **Replenish with a new advance**. This creates a separate funding approval and preserves earlier settlements.
+
+**Good to know**
+
+- Vendor settlement clears an existing bill without repeating its expense. Only bills without a purchase order are supported here.
+- A transfer creates a receiving advance. It can be reversed only while that advance has no pending or posted settlement.
+- Cancel unused cheque funding through its settlement option before correcting or bouncing the cheque.
+- **Income proceeds held by employee** is only for cash sales that have not already been invoiced. It records income and included VAT without drawing money from the safe. Use collections for existing invoices.
+- Loan and salary settlements record accounting allocations. They do not calculate payroll or loan instalments.
+
+### 13.19 Reconcile bank statements and cash counts
+
+Use **Bank statements and cash counts** to compare signed evidence with the account ledger and close an agreed period.
+
+![Fictional matched cash-count draft awaiting independent review](user-guide/img/238-finance-statement.png)
+
+**How to reconcile a period**
+
+1. Create a new statement or cash count. Choose the account and dates, then enter the statement opening balance and ending balance or counted cash.
+2. For a bank statement, enter each movement and choose its **Matching recorded movement**. For a cash count, **Fill cash movements from ledger** can prepare the breakdown.
+3. Check every match and the differences. Each statement line matches one ledger movement of the same amount and direction. Record missing transactions through their normal workflow first.
+4. Attach the bank statement or signed count. Click **Request reconciliation approval**. Every movement and both balances must agree before another Finance user can close it.
+5. If a closed period needs correction, enter **Reason for reopening** and click **Request reopening**. Wait for independent approval before making corrections.
+
+**Good to know**
+
+- Reconciliation never creates a payment or receipt. Closed periods block new cash postings dated within them.
+- Overlapping pending or closed statements are blocked. A movement cannot be matched twice.
+- Use **Edit draft** to correct declared balances or the reference. Remove its movement lines before changing the account or period.
+- Matching is one-to-one. Split or combined bank transactions require Finance to prepare suitable source entries; there is no automatic bank feed.
+
 
 ---
 
@@ -2599,8 +2713,7 @@ attendance, hours worked or productivity.
 These parts are planned and will be added to this guide when they are ready:
 
 - **Supply chain**: stock transfers
-- **Finance**: external bank-statement matching and historical aging snapshots
-- **Finance (from the Finance team's requests)**: expense accounts and cost centres on payment vouchers, letters of guarantee, progress billings in the company's paper format (contract items with supply and installation percentages and the full deduction list), client advance payments, store categories and project stores, a contract money summary and project progress split into supply and installation
+- **Finance**: automated statement feeds/imports and split matching, historical aging snapshots, approved changes to signed priced BOQ terms, and a separate subcontractor certification workflow after its business rules are agreed
 - Later: Amazon S3 file storage, email archive
 
 ---
@@ -2609,6 +2722,7 @@ These parts are planned and will be added to this guide when they are ready:
 
 | Date | Change |
 |------|--------|
+| 2026-11-09 | Sections 13.14 and 13.16–13.19: analytic/party setup, priced IPCs, customer advances, custody operations and statement matching/closure; project priced progress. Seven fictional screenshots (233–239). |
 | 2026-11-02 | Section 9: project **Money and progress** tab. |
 | 2026-11-02 | Section 8: warehouses can have a store category and can be project stores. |
 | 2026-11-02 | Section 13.15: letters of guarantee. Section 13.8: payment vouchers can name an expense account, a department cost centre and a responsible employee. Screenshots follow after verification. |

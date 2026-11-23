@@ -6,11 +6,11 @@ final class CustodyController extends Controller
 {
     public function index(): void {$this->view('custody::index',['title'=>t('Employee advances')]);}
     public function settlements(): void {$this->view('custody::index',['title'=>t('Advance settlements'),'settlementList'=>true]);}
-    public function create(): void {$this->form([],false);}
+    public function create(): void {$r=[];if(!empty($_GET['replenish'])){$old=CustodyRepository::find((int)$_GET['replenish'],'create')??throw new HttpException(404,'Advance outside your scope.');$r=array_intersect_key($old,array_flip(['user_id','party_id','account_id','project_id','budget_line_id']));$r['purpose']='Replenishment of '.$old['number'];}$this->form($r,false);}
     private function form(array $r,bool $edit): void
     {
         $fields=CustodyRepository::fields($edit?'edit':'create');
-        if($edit)foreach(['user_id','account_id','project_id','budget_line_id'] as $key){$v=$r[$key];$fields[$key]['options']=$v?[$v=>$fields[$key]['options'][$v]??t('Linked record')]:[];}
+        if($edit)foreach(['user_id','party_id','funding_cheque_id','funding_income_account_id','account_id','project_id','budget_line_id'] as $key){$v=$r[$key];$fields[$key]['options']=$v?[$v=>$fields[$key]['options'][$v]??t('Linked record')]:[];}
         $this->view('finance::form',['title'=>t($edit?'Edit advance draft':'New employee advance'),'record'=>$r,'fields'=>$fields,'action'=>route('custodies.'.($edit?'update':'store'),$edit?['id'=>$r['id']]:[]),'button'=>t('Save draft'),'changeReason'=>$edit,'context'=>t('Record cash entrusted to an employee. Attach signed handover evidence, then request approval. Project advances reserve their approved budget line; expense receipts and cash returns settle the advance later.')]);
     }
     public function store(): void {$id=CustodyRepository::save($_POST);$this->redirect(route('custodies.show',['id'=>$id]));}
@@ -32,7 +32,7 @@ final class CustodyController extends Controller
     }
     private function settlementForm(array $r,array $s,bool $edit): void
     {
-        $fields=CustodyRepository::settlementFields();if($edit)$fields['kind']['options']=[$s['kind']=>$fields['kind']['options'][$s['kind']]];
+        $fields=CustodyRepository::settlementFields();foreach(['expense_category'=>['expense'],'department_id'=>['expense'],'gl_account_id'=>['expense','loan','salary'],'target_user_id'=>['transfer'],'target_party_id'=>['transfer'],'vendor_bill_id'=>['vendor']] as $field=>$kinds)$fields[$field]['when']=['kind'=>$kinds];if($edit)$fields['kind']['options']=[$s['kind']=>$fields['kind']['options'][$s['kind']]];
         $this->view('finance::form',['title'=>t($edit?'Edit settlement draft':'New advance settlement').' · '.$r['number'],'record'=>$s,'fields'=>$fields,'action'=>route('custodies.settlements.'.($edit?'update':'store'),['id'=>$r['id']]+($edit?['child'=>$s['id']]:[])),'button'=>t('Save draft'),'changeReason'=>$edit,'context'=>t('Expense receipts record costs without moving cash again. Cash returns credit the original safe after approval. Attach receipts or a signed return receipt. Posted and pending settlements share the advance remainder.').' '.t('Outstanding amount').': '.CustodyRepository::remaining($r).' '.$r['currency']]);
     }
     public function storeSettlement(int $id): void {$s=CustodyRepository::saveSettlement($id,$_POST);$this->redirect(route('custodies.settlements.show',['id'=>$id,'child'=>$s]));}

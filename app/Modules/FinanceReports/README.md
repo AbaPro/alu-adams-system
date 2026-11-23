@@ -34,3 +34,12 @@ Run `php tests/finance_reports.php` inside Docker as www-data. Disposable fixtur
 backdated dates, aging boundaries, scoped commercial/account exports, chain damage, reason/CSRF/audit,
 concurrent cache repair, labels, navigation and all export formats. Run approval regressions sequentially.
 `seedFinanceReportDemo` reuses existing fictional posted papers without introducing additional balances.
+
+---
+
+## Finance-reference reporting — 9 November 2026
+
+Advance aging resolves login and no-login finance-party holders. Vendor paid totals include approved
+custody settlements; customer collected totals include posted advance applications and exclude reversed
+applications. Source ledgers stay immutable and reconciliation continues to derive cash independently.
+Rich GL statements, analytic/partner running ledgers and classified P&L/balance sheet live in Accounting.

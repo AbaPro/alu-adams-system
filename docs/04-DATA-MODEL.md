@@ -709,3 +709,24 @@ current outstanding records without adding currencies. See Dashboard/README.md f
 - mto_submittals: immutable-at-review MTO → consultant revision links, unique mto_id/submittal_id, created_by/time; draft changes and revision copying audited.
 - production_logs.material_indent_id: nullable FK retaining the factory release evidence on new cutting starts; historic logs stay nullable.
 - purchase_order_collections: PO, representative user, paper reference, notes, draft/collected, actual collected_at/by, creator/time and soft deletion. Its own polymorphic attachments and audit history remain retained.
+
+---
+
+## Finance reference implementation — migrations 0048–0054 (9 November 2026)
+
+| Tables / columns | Behaviour |
+|---|---|
+| `analytic_accounts` | Unique code, name, purpose, operating/management group, optional project/department/client; active flag and locked used identity |
+| `finance_parties` | Unique code/name, optional email and unique client/vendor/employee role links; no login needed |
+| `finance_journals` | Named unique codes, manual-entry and active flags; generic journal families only |
+| `gl_accounts` additions | Arabic name, partner/analytic policies, financial report group; memo main type excluded from financial statements |
+| `journal_lines.analytic_account_id` | Allocation preserved on reversals; optional project/department association |
+| `contract_boq_lines`, `contract_deduction_rules` | Signed frozen priced work/milestones and A/B accounting rules |
+| `progress_billings` additions | Billing basis, JSON cumulative percentages, extra deductions |
+| `progress_billing_lines`, `progress_billing_deductions` | Immutable calculation snapshots per approved/certified document |
+| `customer_advances`, `customer_advance_applications` | Pre-invoice funds, pending reservations, invoice applications/recovery, approved refunds/reversals |
+| `custodies` additions | Nullable login or finance party, derived transfer source, optional cleared issued cheque or held-income account/VAT |
+| `custody_settlements` additions | Recipient login/party and vendor bill references; noncash settlement kinds |
+| `treasury_statements`, `treasury_statement_lines` | Declared opening/ending balances, workflow and evidence; unique matched ledger movements; closed-period cash guard |
+
+No reference customer transactions, names or balances are seeded. See [workflow scope](12-FINANCE-WORKFLOWS.md).

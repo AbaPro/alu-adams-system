@@ -203,10 +203,19 @@ balance/source grants; no money, salary, scores or combined currencies. Keep exa
 (production is unit+discipline assignments) and role summaries permission-driven. Dashboard owns report links;
 Employees also links activity. No new sidebar, snapshot table or posting. Maintain guide §3 and §18.2.
 
-Phase 7 replaces Odoo 12 (docs/PROGRESS.md Phase 7). 7.1–7.2 are in app/Modules/Accounting (coded, verification
-pending). Journals balance and post only through JournalRepository: manual entries need second-person approval
+Phase 7 replaces Odoo 12 (docs/PROGRESS.md Phase 7). 7.1–7.2 are in app/Modules/Accounting (locally verified 2026-11-09). Journals balance and post only through JournalRepository: manual entries need second-person approval
 and are corrected by approved reversals, never edits; the lock date blocks them at submission and approval.
 AutoPostingRepository writes one posted entry per unique source key from finished records only and never changes
 the source; cash rows meet documents in the Outstanding payments/receipts clearing accounts, so never journal a
 shared transfer or cheque twice. Unpostable sources stay in gl_exceptions and retry. Posting maps live in
 Settings → Accounting. Odoo openings exclude safe/bank/stock accounts. See Accounting/README.md, tests/accounting.php.
+
+
+Finance reference update (2026-11-09): the user explicitly requests logic, no client-data import (decision29).
+Migrations 0048–0054 and the delivered workflows are documented in docs/12-FINANCE-WORKFLOWS.md; this supersedes
+the old coded/unverified Phase7 note. Preserve source posting idempotency, exact BCMath, scoped financial
+visibility and independent approvals. New modules: ClientAdvances and TreasuryStatements. Signed priced
+BOQ/deductions are immutable; snapshot calculations and invoice recovery share project/account locks.
+Closed statements block new cash postings until approved reopening. Never duplicate cheque cash or vendor
+expense when allocating custody. Use fictional seed-demo examples only; run HTTP-related PHP tests as
+www-data and approval suites sequentially. Staff guide §§13.14,13.16–13.19 and screenshots233–239 are updated.

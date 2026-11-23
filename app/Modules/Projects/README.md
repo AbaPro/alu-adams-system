@@ -77,3 +77,11 @@ Phase 7.8: the **Money and progress** tab (`ProjectSummaryRepository`, read-only
 production/supply/installation/handover status and, only for users with all-scope progress billing and invoice
 access, summarises contract value, certified cumulative work, billing in review, remaining, retention, advance
 recovery, invoiced, collected, outstanding and active letters of guarantee.
+
+
+## Priced finance summary — 9 November 2026
+
+Contract summary requires company-wide IPC, invoice and receivable-value grants. Certified work and remaining
+work compare VAT-exclusive values. Certified BOQ snapshots additionally show earned supply/installation value
+and completion within each milestone share; physical-unit progress stays separate. Covered in
+`tests/finance_workflows.php` and dashboard regression; staff guide §§13.16 and13.14.

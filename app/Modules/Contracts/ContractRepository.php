@@ -125,6 +125,14 @@ final class ContractRepository extends CatalogRepository
             $project=DB::one('SELECT * FROM projects WHERE id=? AND deleted_at IS NULL FOR UPDATE',[$r['project_id']]) ?? throw new HttpException(422,'Project unavailable.');
             $q=$r['quotation_id'] ? self::lockQuotation((int)$r['quotation_id'],$project) : null;
             self::requireDocuments('contract',$id);
+            $priced='0.00';
+            foreach (\App\Modules\Receivables\PricedBillingRepository::boq($id) as $line) {
+                $priced=bcadd($priced,bcmul($line['qty'],$line['rate'],5),5);
+            }
+            $pricedGross=bcdiv(bcmul($priced,bcadd('100',$r['vat_rate'],2),7),'100',5);
+            if (bccomp($pricedGross,$r['value'],2)>0) {
+                throw new HttpException(422,'Priced BOQ exceeds the contract value. Review its quantities and rates before signing.');
+            }
             $data=['status'=>'signed','signed_date'=>$d['signed_date'],'original_value'=>$r['value'],'original_end_date'=>$r['end_date'],'original_scope'=>$r['scope'],'updated_by'=>Auth::id()];
             DB::update('contracts',$data,'id=?',[$id]); Audit::updated('contract',$id,$r,$data,'Recorded signed contract.'); self::reindex($id);
             if ($q) { LeadRepository::setStatus((int)$q['lead_id'],'won'); }

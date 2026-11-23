@@ -59,7 +59,10 @@ final class Audit
         $b = $a = [];
         foreach ($after as $key => $value) {
             $old = $before[$key] ?? null;
-            if ((string) $old !== (string) $value) {
+            $changed = is_array($old) || is_array($value)
+                ? $old !== $value
+                : (string) $old !== (string) $value;
+            if ($changed) {
                 $b[$key] = $old;
                 $a[$key] = $value;
             }

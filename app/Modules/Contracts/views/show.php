@@ -8,6 +8,7 @@
     <br />
     <a href="<?= route('quotations.show',['id'=>$record['quotation_id']]) ?>"><?= e(t('Open accepted quotation')) ?></a><?php endif; ?>
 </div></div>
+<?= View::partial('receivables::contract_terms',['contract'=>$record]) ?>
 <?= View::partial('partials/attachments',['entity'=>'contract','id'=>(int)$id,'title'=>t('Signed contract, drawings, BOQ and specifications')]) ?>
 <?php if ($record['status']==='draft' && $canSign): ?><form class="panel" method="post" action="<?= route('contracts.sign',['id'=>$id]) ?>"><?= csrf_field() ?><div class="panel-body">
 <?= Form::input('signed_date',t('Signing date'),date('Y-m-d'),['type'=>'date','required'=>true,'max'=>date('Y-m-d')]) ?>

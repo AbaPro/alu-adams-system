@@ -74,3 +74,31 @@ suppression. They never send SMTP mail.
 Training: repeat bin/seed-demo.php, sign in as r.samir and follow USER-GUIDE §13.9. Fictional examples include
 an overdue 1500 advance with 600 receipts, 200 returned and 700 outstanding, an editable draft and a fully
 settled 500 advance. Compare safe ledger and project budget consumption; repeating the seed posts nothing twice.
+
+---
+
+## Expanded operations — 9 November 2026
+
+Migrations 0051, 0053 and 0054 allow exactly one login holder or active finance party. Linked employee
+logins remain subject to independent approval and clearance checks. Direct safe/bank funding posts cash
+once. Whole cleared issued-cheque funding reuses its debit; active funding blocks cheque bounce until an
+approved unused-funding cancellation releases it. Held unrecorded cash-sale income instead posts the
+advance against income/output VAT without drawing treasury cash. Never use held income for an existing
+invoice. A source account is still required for subsequent returns.
+
+Settlement kinds now include expense, cash return, holder transfer, loan conversion, accrued-salary
+deduction, vendor-bill payment and cheque-funding cancellation. Forms reveal the relevant fields; all
+rules are repeated server-side. Noncash settlement does not create a bank movement. Vendor settlement
+clears an approved matching unpaid bill without a purchase order, reserves against payment vouchers and
+updates paid status; it does not repeat expense or cash. PO-linked bills are deliberately excluded until
+their budget recognition can be shared safely.
+
+Holder transfer creates a derived receiving custody, releases the parent commitment and reserves the child
+without double counting. Reversal requires an unused child, cancels it and restores the parent. Loan
+conversion requires an asset account; salary deduction requires a liability account. Replenishment opens
+a fresh approval and retains previous history. No payroll engine, instalment schedule or automated cash-sale
+cancellation is introduced; Finance corrections still require supported accounting entries.
+
+Tests: custody regression and `tests/finance_workflows.php` cover scope, reservations, concurrent spending,
+budgets, no-login holders, bank and cheque funding, transfers/reversals, loan/salary/vendor allocations and
+held income. Guide §§13.9 and 13.18.

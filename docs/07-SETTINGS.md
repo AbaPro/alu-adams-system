@@ -302,3 +302,17 @@ last_working_day. A27 uses a fixed seven-day reminder window; dashboard window r
 No editable KPI values or new settings. Existing list/export page limits and PDF maximum still apply to
 People activity; filters and saved views use the shared list framework. Metrics are current, not historical
 as-of reports. All conditions/counting units are explicit in the report; employment expiry fixed at 30 days.
+
+---
+
+## Finance workflow additions — 9 November 2026
+
+| Key | Default | Purpose |
+|---|---|---|
+| `numbering.customer_advance` | `CADV-{yyyy}-{seq:5}` | Customer advance receipts |
+| `numbering.treasury_statement` | `STMT-{yyyy}-{seq:5}` | Bank statements and cash counts |
+
+Analytic accounts, finance parties, named journals, account allocation policies and report groups are
+maintained under Accounting, not JSON settings. Priced BOQ and deduction rules are per-contract terms,
+frozen at signing. They do not create global client-specific defaults. Currency remains EGP. Existing
+accounting posting maps, lock date, cost-centre/paper settings and approval settings continue to apply.

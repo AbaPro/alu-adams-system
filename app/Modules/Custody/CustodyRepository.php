@@ -10,8 +10,9 @@ use App\Modules\Projects\ProjectRepository as P;
 final class CustodyRepository
 {
     public const PREFIX='finance.custodies.';
-    public const FROM='custodies r JOIN finance_accounts a ON a.id=r.account_id JOIN users u ON u.id=r.user_id';
-    public const STATUSES=['draft'=>'Draft','pending'=>'Pending approval','open'=>'Open','partially_settled'=>'Partially settled','settled'=>'Settled'];
+    public const FROM='custodies r JOIN finance_accounts a ON a.id=r.account_id LEFT JOIN users u ON u.id=r.user_id LEFT JOIN finance_parties fp ON fp.id=r.party_id';
+    public const SETTLEMENT_KINDS=['expense'=>'Expense receipts','return'=>'Funds returned to original account','transfer'=>'Transfer to another holder','loan'=>'Convert to employee loan','salary'=>'Settle by salary deduction','vendor'=>'Pay an approved vendor bill','funding_cancel'=>'Cancel unused cheque funding before bounce'];
+    public const STATUSES=['draft'=>'Draft','pending'=>'Pending approval','open'=>'Open','partially_settled'=>'Partially settled','settled'=>'Settled','cancelled'=>'Cancelled'];
     private static function tx(callable $fn): mixed
     {
         try {return DB::transaction($fn);} catch(\PDOException $e) {
@@ -27,7 +28,7 @@ final class CustodyRepository
     public static function find(int $id,string $verb='view',bool $lock=false): ?array
     {
         [$q,$p]=self::scope($verb);
-        return DB::one('SELECT r.*,a.code AS account_code,u.name AS holder FROM '.self::FROM." WHERE r.id=? AND r.deleted_at IS NULL AND ($q)".($lock?' FOR UPDATE':''),[$id,...$p]);
+        return DB::one('SELECT r.*,a.code AS account_code,COALESCE(u.name,fp.name) AS holder FROM '.self::FROM." WHERE r.id=? AND r.deleted_at IS NULL AND ($q)".($lock?' FOR UPDATE':''),[$id,...$p]);
     }
     public static function settlement(int $custody,int $id,string $verb='view',bool $lock=false): ?array
     {
@@ -45,10 +46,14 @@ final class CustodyRepository
         [$q,$p]=B::scope(B::PREFIX.'consume');
         $lines=can(B::PREFIX.'consume')?array_column(DB::all("SELECT l.id,CONCAT(p.code,' · ',l.description) AS label FROM budget_lines l JOIN project_budgets b ON b.id=l.budget_id JOIN projects p ON p.id=b.project_id WHERE l.deleted_at IS NULL AND b.deleted_at IS NULL AND b.status='approved' AND ($q) ORDER BY p.code,l.id",$p),'label','id'):[];
         [$q,$p]=P::scope('','p');$projects=array_column(DB::all("SELECT p.id,CONCAT(p.code,' · ',p.name) AS label FROM projects p WHERE p.deleted_at IS NULL AND p.status='active' AND ($q) ORDER BY p.code",$p),'label','id');
-        $safes=array_intersect_key(A::options(self::PREFIX.$verb),array_fill_keys(array_column(DB::all("SELECT id FROM finance_accounts WHERE kind='safe' AND deleted_at IS NULL"),'id'),true));
+        $safes=A::options(self::PREFIX.$verb);
         return [
-            'user_id'=>['label'=>'Employee holding the advance','rules'=>'required|int','options'=>array_column(DB::all('SELECT id,name FROM users WHERE is_active=1 AND deleted_at IS NULL ORDER BY name'),'name','id')],
-            'account_id'=>['label'=>'Cash source safe','rules'=>'required|int','options'=>$safes],
+            'user_id'=>['label'=>'Employee login holding the advance (or choose a finance party)','rules'=>'nullable|int','options'=>array_column(DB::all('SELECT id,name FROM users WHERE is_active=1 AND deleted_at IS NULL ORDER BY name'),'name','id')],
+            'funding_income_account_id'=>['label'=>'Income proceeds held by employee (optional income account)','help'=>'Only for cash-sale proceeds not already recorded in a customer invoice. Invoice collections use the customer collection workflow.','rules'=>'nullable|int','options'=>array_column(DB::all("SELECT id,CONCAT(code,' · ',name) AS label FROM gl_accounts WHERE type='income' AND is_active=1 AND deleted_at IS NULL ORDER BY code"),'label','id')],
+            'funding_vat_rate'=>['label'=>'VAT included in held income (%)','rules'=>'nullable|decimal','default'=>'0','step'=>'0.01'],
+            'funding_cheque_id'=>['label'=>'Funding cheque (optional; whole cleared issued cheque)','rules'=>'nullable|int','options'=>\App\Modules\Payments\PaymentRepository::sourceOptions('cheques')],
+            'party_id'=>['label'=>'Finance party holder (no login required)','rules'=>'nullable|int','options'=>\App\Modules\Accounting\FinanceSetupRepository::options('parties')],
+            'account_id'=>['label'=>'Source safe or bank','rules'=>'required|int','options'=>$safes],
             'amount'=>['label'=>'Advance amount in safe currency','rules'=>'required|decimal','type'=>'number','step'=>'0.01','min'=>'0.01'],
             'given_at'=>['label'=>'Advance document date','rules'=>'required|date','type'=>'date','default'=>date('Y-m-d')],
             'settle_by'=>['label'=>'Settlement due date','rules'=>'required|date','type'=>'date','default'=>date('Y-m-d',strtotime('+'.max(1,min(3650,(int)setting('alarms.custody_default_days',30))).' days'))],
@@ -60,27 +65,33 @@ final class CustodyRepository
     public static function settlementFields(): array
     {
         return [
-            'kind'=>['label'=>'Settlement type','rules'=>'required|in:expense,return','options'=>['expense'=>'Expense receipts','return'=>'Cash returned to the original safe']],
+            'kind'=>['label'=>'Settlement type','rules'=>'required|in:expense,return,loan,salary,vendor,transfer,funding_cancel','options'=>self::SETTLEMENT_KINDS],
             'date'=>['label'=>'Settlement document date','rules'=>'required|date','type'=>'date','default'=>date('Y-m-d')],
             'amount'=>['label'=>'Settlement amount in advance currency','rules'=>'required|decimal','type'=>'number','step'=>'0.01','min'=>'0.01'],
             'expense_category'=>['label'=>'Expense category (expense receipts only)','rules'=>'nullable|string|max:60','options'=>B::categories()],
-            'gl_account_id'=>['label'=>'Expense account (expense receipts only)','rules'=>'nullable|int','options'=>G::costOptions()],
+            'gl_account_id'=>['label'=>'Posting account (expense, loan or salary deduction)','rules'=>'nullable|int','options'=>G::options(true)],
             'department_id'=>['label'=>'Department cost centre (expense receipts only)','rules'=>'nullable|int','options'=>G::departmentOptions()],
-            'description'=>['label'=>'Expense or cash return details','rules'=>'required|string|max:1000','textarea'=>true],
+            'target_user_id'=>['label'=>'Transfer to employee login (transfer only)','rules'=>'nullable|int','options'=>G::employeeOptions()],
+            'target_party_id'=>['label'=>'Transfer to finance party (transfer only)','rules'=>'nullable|int','options'=>\App\Modules\Accounting\FinanceSetupRepository::options('parties')],
+            'vendor_bill_id'=>['label'=>'Approved vendor bill (vendor settlement only)','rules'=>'nullable|int','options'=>\App\Modules\Payments\PaymentRepository::billOptions()],
+            'description'=>['label'=>'Settlement details','rules'=>'required|string|max:1000','textarea'=>true],
         ];
     }
     private static function input(array $in,bool $child=false): array
     {
-        foreach(['id','custody_id','status','currency','approval_id','number','settled_amount','returned_amount','posted_at','reversed_at','pending_action','action_reason','reviewed_attachment_id','created_by','updated_by','deleted_at'] as $k)
+        foreach(['id','custody_id','transfer_source_id','funding_reversed_at','status','currency','approval_id','number','settled_amount','returned_amount','posted_at','reversed_at','pending_action','action_reason','reviewed_attachment_id','created_by','updated_by','deleted_at'] as $k)
             if(array_key_exists($k,$in))throw new HttpException(422,'Calculated and workflow fields cannot be supplied.');
         [$d,$e]=Validator::make($in,array_map(fn($f)=>$f['rules'],$child?self::settlementFields():self::fields()));
         if($e)throw new HttpException(422,implode(' ',$e));
+        if(!$child){$d['funding_vat_rate']=A::money($d['funding_vat_rate']??'0');if(bccomp($d['funding_vat_rate'],'100',2)>0)throw new HttpException(422,'VAT rate must be between zero and 100.');if(!$d['funding_income_account_id'] && bccomp($d['funding_vat_rate'],'0',2)>0)throw new HttpException(422,'A funding VAT rate applies only to held income.');}
         $d['amount']=A::money($d['amount']);if(bccomp($d['amount'],'0',2)<=0)throw new HttpException(422,'Amount must be greater than zero.');
         A::reason($d[$child?'description':'purpose']);
         if($d[$child?'date':'given_at']>date('Y-m-d'))throw new HttpException(422,'Future document dates are not allowed.');
         if(!$child && $d['settle_by']<$d['given_at'])throw new HttpException(422,'Settlement due date cannot precede the advance date.');
         if($child){
             if($d['kind']==='expense' && !isset(B::categories()[$d['expense_category']??'']))throw new HttpException(422,'Choose an expense category.');
+            if($d['kind']!=='transfer' && ($d['target_user_id'] || $d['target_party_id']))throw new HttpException(422,'A target holder applies only to a custody transfer.');
+            if($d['kind']!=='vendor' && $d['vendor_bill_id'])throw new HttpException(422,'A vendor bill applies only to a vendor settlement.');
             if($d['kind']==='return' && ($d['expense_category'] || $d['gl_account_id'] || $d['department_id']))throw new HttpException(422,'A cash return has no expense category, account or cost centre.');
         }
         return $d;
@@ -88,10 +99,10 @@ final class CustodyRepository
     /** Account → project → advance → settlements → budget, including papers and reversals. */
     private static function parents(array $r,string $verb,bool $active=false): array
     {
-        \App\Modules\Employees\ClearanceRepository::lockUser((int)$r['user_id'],$active||$verb==='settle_reverse');
+        if(self::holderUser($r))\App\Modules\Employees\ClearanceRepository::lockUser(self::holderUser($r),$active||$verb==='settle_reverse');
         $a=$active?A::usable((int)$r['account_id'],self::PREFIX.$verb):(A::find((int)$r['account_id'],self::PREFIX.$verb,true)??throw new HttpException(404,'Safe outside your scope.'));
         if(!A::balancesAllowed((int)$r['account_id']))throw new HttpException(403,'Safe balance scope required.');
-        if($a['kind']!=='safe')throw new HttpException(422,'Employee cash advances require a safe.');
+
         if($r['project_id']){
             P::find((int)$r['project_id'])??throw new HttpException(404,'Project outside your scope.');
             $p=DB::one('SELECT * FROM projects WHERE id=? AND deleted_at IS NULL FOR UPDATE',[$r['project_id']]);
@@ -101,8 +112,10 @@ final class CustodyRepository
     }
     private static function valid(array $d,array $a,bool $posting=false): void
     {
-        if(!DB::value('SELECT id FROM users WHERE id=? AND is_active=1 AND deleted_at IS NULL',[$d['user_id']]))throw new HttpException(422,'Choose an active employee.');
-        if($posting && (!$a['initialized_at'] || bccomp($a['balance'],$d['amount'],2)<0))throw new HttpException(409,'Approve an opening balance and ensure sufficient safe funds.');
+        self::validateHolder($d);
+        if(!empty($d['funding_income_account_id'])){$g=G::find((int)$d['funding_income_account_id']);if(!$g || !$g['is_active'] || $g['type']!=='income' || !empty($d['funding_cheque_id']))throw new HttpException(422,'Choose an active income account or a funding cheque, not both.');}
+        if(!empty($d['funding_cheque_id']))self::validateFundingCheque($d);
+        if($posting && (!$a['initialized_at'] || (empty($d['funding_cheque_id']) && empty($d['funding_income_account_id']) && bccomp($a['balance'],$d['amount'],2)<0)))throw new HttpException(409,'Approve an opening balance and ensure sufficient safe funds.');
         if($d['project_id']){
             $l=B::line((int)$d['budget_line_id'],B::PREFIX.'consume',true)??throw new HttpException(422,'Choose an accessible project budget line.');
             $b=B::find((int)$l['budget_id'],B::PREFIX.'consume',true);
@@ -121,9 +134,9 @@ final class CustodyRepository
             $old=$id?self::find($id,$verb,true):null;if($id && !$old)throw new HttpException(404,'Advance unavailable.');
             if($old){
                 if($old['status']!=='draft')throw new HttpException(409,'Reviewed advances are locked.');A::reason($reason);
-                foreach(['user_id','account_id','project_id','budget_line_id'] as $k)if((string)$old[$k]!==(string)$d[$k])throw new HttpException(409,'Advance source identities cannot change; create another draft.');
+                foreach(['user_id','party_id','funding_cheque_id','funding_income_account_id','account_id','project_id','budget_line_id'] as $k)if((string)$old[$k]!==(string)$d[$k])throw new HttpException(409,'Advance source identities cannot change; create another draft.');
             }
-            self::valid($d,$a);$d['currency']=$a['currency'];
+            self::valid($d+['id'=>$id??0],$a);$d['currency']=$a['currency'];
             if(!$id){$d+=['number'=>Numbering::next('custody'),'created_by'=>Auth::id()];$id=DB::insert('custodies',$d);Audit::created('custody',$id,$d);}else self::state('custodies','custody',$old,$d,$reason);
             self::reindex($id);return $id;
         });
@@ -167,25 +180,59 @@ final class CustodyRepository
             $a=self::parents($r,$approved?'approve':'view',$approved);$r=self::find((int)$r['id'],$approved?'approve':'view',true);
             if(!$r || $ap['type']!=='custody_advance' || $ap['entity_type']!=='custody' || $r['status']!=='pending' || (int)$r['approval_id']!==(int)$ap['id'])throw new HttpException(409,'Advance approval is stale.');
             if($approved){
-                if((int)$r['user_id']===Auth::id())throw new HttpException(403,'The advance holder cannot approve their own advance.');
+                if(self::holderUser($r)===Auth::id())throw new HttpException(403,'The advance holder cannot approve their own advance.');
                 self::valid($r,$a,true);self::evidence('custody',(int)$r['id']);
-                A::append($a,['date'=>$r['given_at'],'direction'=>'debit','amount'=>$r['amount'],'source_type'=>'custody_advance','source_id'=>$r['id'],'description'=>$r['number'].' · '.$r['purpose']]);
+                if(!$r['funding_cheque_id'] && !$r['funding_income_account_id'])A::append($a,['date'=>$r['given_at'],'direction'=>'debit','amount'=>$r['amount'],'source_type'=>'custody_advance','source_id'=>$r['id'],'description'=>$r['number'].' · '.$r['purpose']]);
             }
             $d=['status'=>$approved?'open':'draft','posted_at'=>$approved?date('Y-m-d H:i:s'):null]; $blocked=null;self::budget(array_replace($r,$d),$blocked,$approved);self::state('custodies','custody',$r,$d);self::reindex((int)$r['id']);
         });
     }
-    public static function remaining(array $r): string {return in_array($r['status'],['draft','pending'],true)?'0.00':bcsub(bcsub($r['amount'],$r['settled_amount'],2),$r['returned_amount'],2);}
+    public static function validateFundingCheque(array $d): void {
+        $c=\App\Modules\Cheques\ChequeRepository::find((int)$d['funding_cheque_id'])??throw new HttpException(422,'Funding cheque outside your scope.');$c=array_replace($c,DB::one('SELECT * FROM cheques WHERE id=? FOR UPDATE',[$c['id']]));
+        $holder=!empty($d['party_id'])?DB::value('SELECT name FROM finance_parties WHERE id=?',[$d['party_id']]):DB::value('SELECT name FROM users WHERE id=?',[$d['user_id']]);
+        if($c['direction']!=='issued' || $c['status']!=='cleared' || $c['pending_action'] || $c['account_id']!=$d['account_id'] || (int)$c['project_id']!==(int)$d['project_id'] || $c['counterparty']!==$holder || bccomp($c['amount'],$d['amount'],2)!==0 || $d['given_at']<$c['cleared_at'])throw new HttpException(422,'Funding must match the whole cleared issued cheque, holder, project, bank account and clearance date.');
+        if(DB::value("SELECT id FROM payment_vouchers WHERE cheque_id=? AND deleted_at IS NULL AND status<>'reversed'",[$c['id']]) || DB::value('SELECT id FROM custodies WHERE active_funding_cheque=? AND id<>?',[$c['id'],$d['id']??0]))throw new HttpException(409,'This cleared cheque already funds a payment or custody.');
+    }
+    public static function holderUser(array $r): int {if(!empty($r['user_id']))return (int)$r['user_id'];return empty($r['party_id'])?0:(int)DB::value('SELECT e.user_id FROM finance_parties p JOIN employees e ON e.id=p.employee_id WHERE p.id=?',[$r['party_id']]);}
+    public static function validateHolder(array $d): void {
+        if((bool)($d['user_id']??0)===(bool)($d['party_id']??0))throw new HttpException(422,'Choose exactly one employee login or finance party as holder.');
+        if(!empty($d['user_id']) && !DB::value('SELECT id FROM users WHERE id=? AND is_active=1 AND deleted_at IS NULL',[$d['user_id']]))throw new HttpException(422,'Choose an active employee login.');
+        if(!empty($d['party_id']) && !DB::value('SELECT id FROM finance_parties WHERE id=? AND is_active=1 AND deleted_at IS NULL',[$d['party_id']]))throw new HttpException(422,'Choose an active finance party.');
+    }
+    private static function operationValid(array $r,array $d,int $except,bool $final): void {
+        if($d['kind']==='funding_cancel'){if(empty($r['funding_cheque_id']) || bccomp($d['amount'],$r['amount'],2)!==0 || bccomp(self::remaining($r),$r['amount'],2)!==0)throw new HttpException(422,'Cancel the entire unused cheque-funded advance only. Reverse its other settlements first.');}
+        if($d['kind']==='transfer'){$target=['user_id'=>$d['target_user_id'],'party_id'=>$d['target_party_id']];self::validateHolder($target);if((!empty($r['user_id']) && $r['user_id']==$target['user_id']) || (!empty($r['party_id']) && $r['party_id']==$target['party_id']) || (self::holderUser($r)>0 && self::holderUser($r)===self::holderUser($target)))throw new HttpException(422,'Choose a different holder.');if($uid=self::holderUser($target))\App\Modules\Employees\ClearanceRepository::lockUser($uid,true);}
+        if(in_array($d['kind'],['loan','salary'],true)){$g=G::find((int)$d['gl_account_id']);if(!$g || !$g['is_active'] || !$g['allow_manual'] || ($d['kind']==='loan'?$g['type']!=='asset' || $g['subtype']==='bank_cash':$g['type']!=='liability'))throw new HttpException(422,'Choose an active loan asset account or salary payable liability account for this settlement.');}
+        if($d['kind']==='vendor'){
+            $b=\App\Modules\Payments\PaymentRepository::find('bills',(int)$d['vendor_bill_id'])??throw new HttpException(404,'Vendor bill outside your scope.');$b=\App\Modules\Payments\PaymentRepository::find('bills',(int)$b['id'],'view',true);
+            if(!in_array($b['status'],['approved','partially_paid'],true) || $b['currency']!==$r['currency'] || (int)$b['project_id']!==(int)$r['project_id'] || $b['po_id'] || $d['date']<$b['date'])throw new HttpException(422,'Choose an approved matching vendor bill without a purchase order.');
+            if($final){$used='0.00';foreach(DB::all("SELECT amount FROM payment_vouchers WHERE vendor_bill_id=? AND status IN('pending','posted') AND deleted_at IS NULL FOR UPDATE",[$b['id']]) as $x)$used=bcadd($used,$x['amount'],2);foreach(DB::all("SELECT amount FROM custody_settlements WHERE vendor_bill_id=? AND id<>? AND status IN('pending','posted') AND deleted_at IS NULL FOR UPDATE",[$b['id'],$except]) as $x)$used=bcadd($used,$x['amount'],2);if(bccomp(bcadd($used,$d['amount'],2),$b['total'],2)>0)throw new HttpException(409,'Custody settlement exceeds the unpaid vendor bill including pending payments.');}
+        }
+        if($d['kind']!=='expense' && ($d['expense_category'] || $d['department_id']))throw new HttpException(422,'Expense category and department apply only to expense receipts.');
+        if(!in_array($d['kind'],['expense','loan','salary'],true) && $d['gl_account_id'])throw new HttpException(422,'This operation supplies its own posting account.');
+    }
+    private static function postOperation(array $r,array $s,bool $reverse): void {
+        if($s['kind']==='funding_cancel'){if($reverse)self::validateFundingCheque($r);self::state('custodies','custody',$r,['funding_reversed_at'=>$reverse?null:date('Y-m-d H:i:s')],'Approved cheque funding cancellation or reversal');return;}
+        if($s['kind']==='vendor')\App\Modules\Payments\PaymentRepository::reconcileBill((int)$s['vendor_bill_id']);
+        if($s['kind']!=='transfer')return;
+        $target=DB::one('SELECT * FROM custodies WHERE transfer_source_id=? FOR UPDATE',[$s['id']]);
+        if($reverse){if(!$target)throw new HttpException(409,'Transferred advance is missing.');$pending=self::currentTotals((int)$target['id'],true);if(bccomp(bcadd($pending['expense'],$pending['return'],2),'0',2)>0)throw new HttpException(409,'Reverse the receiving holder settlements before reversing this transfer.');self::budget(array_replace($target,['status'=>'draft']));self::state('custodies','custody',$target,['status'=>'cancelled'],'Source custody transfer reversed');return;}
+        if($target)throw new HttpException(409,'Transfer already created a receiving advance.');if(self::holderUser(['user_id'=>$s['target_user_id'],'party_id'=>$s['target_party_id']])===Auth::id())throw new HttpException(403,'The receiving holder cannot approve this transfer.');
+        $d=['number'=>Numbering::next('custody'),'user_id'=>$s['target_user_id'],'party_id'=>$s['target_party_id'],'account_id'=>$r['account_id'],'project_id'=>$r['project_id'],'budget_line_id'=>$r['budget_line_id'],'given_at'=>$s['date'],'settle_by'=>max($r['settle_by'],$s['date']),'amount'=>$s['amount'],'currency'=>$r['currency'],'purpose'=>'Transfer from '.$r['number'].' · '.$s['description'],'status'=>'open','posted_at'=>date('Y-m-d H:i:s'),'approval_id'=>$s['approval_id'],'transfer_source_id'=>$s['id'],'created_by'=>Auth::id()];$id=DB::insert('custodies',$d);self::budget($d+['id'=>$id,'returned_amount'=>'0.00','settled_amount'=>'0.00']);Audit::created('custody',$id,$d);self::reindex($id);
+    }
+    public static function remaining(array $r): string {return in_array($r['status'],['draft','pending','cancelled'],true)?'0.00':bcsub(bcsub($r['amount'],$r['settled_amount'],2),$r['returned_amount'],2);}
     private static function currentTotals(int $id,bool $pending=false,int $except=0): array
     {
         $totals=['expense'=>'0.00','return'=>'0.00'];
-        foreach(DB::all("SELECT kind,amount FROM custody_settlements WHERE custody_id=? AND id<>? AND deleted_at IS NULL AND status IN(".($pending?"'pending','posted'":"'posted'").") ORDER BY id FOR UPDATE",[$id,$except]) as $row)$totals[$row['kind']]=bcadd($totals[$row['kind']],$row['amount'],2);
+        foreach(DB::all("SELECT kind,amount FROM custody_settlements WHERE custody_id=? AND id<>? AND deleted_at IS NULL AND status IN(".($pending?"'pending','posted'":"'posted'").") ORDER BY id FOR UPDATE",[$id,$except]) as $row)$totals[in_array($row['kind'],['expense','vendor'],true)?'expense':'return']=bcadd($totals[in_array($row['kind'],['expense','vendor'],true)?'expense':'return'],$row['amount'],2);
         return $totals;
     }
     private static function validSettlement(array $r,array $d,int $except=0,bool $final=false): void
     {
         if(!in_array($r['status'],['open','partially_settled'],true))throw new HttpException(409,'Only an open advance can accept a new settlement.');
         if($d['date']<$r['given_at'])throw new HttpException(422,'Settlement cannot precede the advance date.');
-        G::costCentre($d+['project_id'=>$r['project_id']],$d['kind']==='expense');
+        if($d['kind']==='expense')G::costCentre($d+['project_id'=>$r['project_id']],true);
+        self::operationValid($r,$d,$except,$final);
         if($r['project_id'] && $d['kind']==='expense'){$l=B::line((int)$r['budget_line_id'],B::PREFIX.'consume',true)??throw new HttpException(404,'Budget line outside your scope.');if($d['expense_category']!==$l['category'])throw new HttpException(422,'Expense category must match the advance budget line.');}
         if($final){$used=self::currentTotals((int)$r['id'],true,$except);if(bccomp(bcadd(bcadd($used['expense'],$used['return'],2),$d['amount'],2),$r['amount'],2)>0)throw new HttpException(409,'Posted or pending settlements already use the remaining advance.');}
     }
@@ -234,10 +281,10 @@ final class CustodyRepository
             $verb=$approved?'settle_approve':'view';$r=self::settlementParent((int)$ap['entity_id'],$verb)??throw new HttpException(404,'Advance unavailable.');
             $a=self::parents($r,$verb);$r=self::find((int)$r['id'],$verb,true);$s=self::settlement((int)$r['id'],(int)$ap['entity_id'],$verb,true);
             $reverse=($s['pending_action']??null)==='reverse';
-            if($approved&&$reverse)\App\Modules\Employees\ClearanceRepository::lockUser((int)$r['user_id'],true);
+            if($approved&&$reverse && self::holderUser($r))\App\Modules\Employees\ClearanceRepository::lockUser(self::holderUser($r),true);
             if(!$s || $ap['entity_type']!=='custody_settlement' || $ap['type']!==($reverse?'custody_settlement_reversal':'custody_settlement') || $s['status']!==($reverse?'posted':'pending') || (int)$s['approval_id']!==(int)$ap['id'])throw new HttpException(409,'Settlement approval is stale.');
             if($approved){
-                if((int)$r['user_id']===Auth::id())throw new HttpException(403,'The advance holder cannot approve their own settlement.');
+                if(self::holderUser($r)===Auth::id())throw new HttpException(403,'The advance holder cannot approve their own settlement.');
                 self::evidence('custody_settlement',(int)$s['id']);
                 if(!$reverse)self::validSettlement($r,$s,(int)$s['id'],true);
                 if($s['kind']==='return'){
@@ -246,7 +293,7 @@ final class CustodyRepository
                 }
             }
             $d=['status'=>$reverse?($approved?'reversed':'posted'):($approved?'posted':'draft'),'pending_action'=>null,'action_reason'=>null]+($approved?[$reverse?'reversed_at':'posted_at'=>date('Y-m-d H:i:s')]:[]);
-            self::state('custody_settlements','custody_settlement',$s,$d);if($approved)self::reconcile($r);
+            self::state('custody_settlements','custody_settlement',$s,$d);if($approved){self::reconcile($r);self::postOperation($r,$s,$reverse);}
         });
     }
     private static function reconcile(array $r): void

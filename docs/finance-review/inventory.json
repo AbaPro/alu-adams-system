@@ -1,0 +1,230 @@
+{
+  "review_date": "2026-11-09",
+  "source_directory": "/Users/abanoubraafat/Downloads/Financial Accounts",
+  "files": [
+    {
+      "file": "Account Report (مثال العهد).xlsx",
+      "bytes": 127697,
+      "sha256": "fdd6716e6388c35e1833b589078cfbdd2b4197caebd3e165a04f9ac2ff57aaae",
+      "sheets": [
+        {
+          "name": "Account Report",
+          "rows": 1951,
+          "columns": 10,
+          "nonempty_rows": 1949,
+          "state": "visible",
+          "hidden_columns": [],
+          "hidden_rows": [],
+          "embedded_images": 0,
+          "right_to_left": null,
+          "print_area": "",
+          "merged_ranges": [
+            "A1:D1",
+            "A1951:G1951",
+            "A4:J4"
+          ],
+          "formulas": 68,
+          "external_formulas": 0,
+          "cell_comments": 0
+        }
+      ]
+    },
+    {
+      "file": "account.analytic.accountسيستم.xlsx",
+      "bytes": 42709,
+      "sha256": "36964743c26db401f04a51c1d7abf71e40994c0efd6c7762303e256f26d33027",
+      "sheets": [
+        {
+          "name": "Sheet1 (2)",
+          "rows": 139,
+          "columns": 4,
+          "nonempty_rows": 139,
+          "state": "visible",
+          "hidden_columns": [],
+          "hidden_rows": [],
+          "embedded_images": 0,
+          "right_to_left": null,
+          "print_area": "",
+          "merged_ranges": [
+            "A2:B2"
+          ],
+          "formulas": 0,
+          "external_formulas": 0,
+          "cell_comments": 0
+        },
+        {
+          "name": "Sheet1",
+          "rows": 151,
+          "columns": 7,
+          "nonempty_rows": 146,
+          "state": "visible",
+          "hidden_columns": [],
+          "hidden_rows": [],
+          "embedded_images": 0,
+          "right_to_left": null,
+          "print_area": "",
+          "merged_ranges": [],
+          "formulas": 2,
+          "external_formulas": 0,
+          "cell_comments": 0
+        },
+        {
+          "name": "Sheet 1",
+          "rows": 170,
+          "columns": 7,
+          "nonempty_rows": 170,
+          "state": "visible",
+          "hidden_columns": [],
+          "hidden_rows": [],
+          "embedded_images": 0,
+          "right_to_left": null,
+          "print_area": "",
+          "merged_ranges": [],
+          "formulas": 0,
+          "external_formulas": 0,
+          "cell_comments": 0
+        }
+      ]
+    },
+    {
+      "file": "balance_sheet قائمة المركز المالي.xlsx",
+      "bytes": 11771,
+      "sha256": "c5dfef24af1cd3ec79684bad2ee3b1f6f5234645abfdb2f90adb43610bdc8cfd",
+      "sheets": [
+        {
+          "name": "Balance Sheet (2)",
+          "rows": 125,
+          "columns": 1,
+          "nonempty_rows": 122,
+          "state": "visible",
+          "hidden_columns": [],
+          "hidden_rows": [],
+          "embedded_images": 0,
+          "right_to_left": null,
+          "print_area": "",
+          "merged_ranges": [],
+          "formulas": 0,
+          "external_formulas": 0,
+          "cell_comments": 0
+        }
+      ]
+    },
+    {
+      "file": "income_statement قائمة الدخل.xlsx",
+      "bytes": 12982,
+      "sha256": "7b1f3d79029d9032f540c36749d6288bd1f90b290e77d8303f8722d1620432b3",
+      "sheets": [
+        {
+          "name": "Income Statement",
+          "rows": 139,
+          "columns": 4,
+          "nonempty_rows": 127,
+          "state": "visible",
+          "hidden_columns": [],
+          "hidden_rows": [],
+          "embedded_images": 0,
+          "right_to_left": null,
+          "print_area": "",
+          "merged_ranges": [],
+          "formulas": 0,
+          "external_formulas": 0,
+          "cell_comments": 0
+        }
+      ]
+    },
+    {
+      "file": "res.partner.xlsx",
+      "bytes": 43528,
+      "sha256": "237b1599ba3ff8b0c32fddd9822a5f096ed8b9b7906db23fec57465008350f25",
+      "sheets": [
+        {
+          "name": "Partner",
+          "rows": 1063,
+          "columns": 5,
+          "nonempty_rows": 1063,
+          "state": "visible",
+          "hidden_columns": [
+            "D"
+          ],
+          "hidden_rows": [],
+          "embedded_images": 0,
+          "right_to_left": null,
+          "print_area": "",
+          "merged_ranges": [],
+          "formulas": 0,
+          "external_formulas": 0,
+          "cell_comments": 0
+        }
+      ]
+    },
+    {
+      "file": "شاشة ايصال الخزينة (اذون صرف واستلام الخزينة ).jpeg",
+      "bytes": 62932,
+      "sha256": "028cea434f3d6b8ec3358d2d38e800ca4f95e975faf463543a65dbf4595dda33",
+      "sheets": []
+    },
+    {
+      "file": "شجرة الحسابات الرئيسية.xlsx",
+      "bytes": 50288,
+      "sha256": "6c085b5a63d48975f3b2886a4549b57d17218491d71a52cccfe87bfde8fb8649",
+      "sheets": [
+        {
+          "name": "Sheet 1",
+          "rows": 383,
+          "columns": 8,
+          "nonempty_rows": 352,
+          "state": "visible",
+          "hidden_columns": [],
+          "hidden_rows": [],
+          "embedded_images": 0,
+          "right_to_left": null,
+          "print_area": "",
+          "merged_ranges": [],
+          "formulas": 316,
+          "external_formulas": 316,
+          "cell_comments": 0
+        }
+      ]
+    },
+    {
+      "file": "قيد محاسبي - ايرادات (مستخلص).jpeg",
+      "bytes": 170351,
+      "sha256": "86233da83f1bf879255fd2dd2f5b429efa48bd187a0eccc411d857a32a86ce59",
+      "sheets": []
+    },
+    {
+      "file": "مستخلص اعمال جاري 1.xlsx",
+      "bytes": 17225,
+      "sha256": "461124587bb67d0b705035332f99c8ed1d1bb010fc31609f5a5223bd22e9d5e5",
+      "sheets": [
+        {
+          "name": "01",
+          "rows": 40,
+          "columns": 14,
+          "nonempty_rows": 32,
+          "state": "visible",
+          "hidden_columns": [],
+          "hidden_rows": [],
+          "embedded_images": 0,
+          "right_to_left": true,
+          "print_area": "'01'!$A$1:$K$35",
+          "merged_ranges": [
+            "F3:G3",
+            "A1:K1",
+            "A2:K2",
+            "H3:I3"
+          ],
+          "formulas": 37,
+          "external_formulas": 0,
+          "cell_comments": 0
+        }
+      ]
+    },
+    {
+      "file": "يوميات القيود.jpeg",
+      "bytes": 77662,
+      "sha256": "93d98a3f34272ab0aaf0031b542db7b46d06b582299f4819e74a02ea01542884",
+      "sheets": []
+    }
+  ]
+}

@@ -308,3 +308,27 @@
   });
   document.addEventListener('click', function (e) { if (!form.contains(e.target)) box.classList.add('d-none'); });
 })();
+
+// Only show operation-specific fields; server validation remains authoritative.
+(function () {
+  document.querySelectorAll('form').forEach(function (form) {
+    const groups = form.querySelectorAll('[data-field-when]');
+    if (!groups.length) return;
+    function refresh() {
+      groups.forEach(function (group) {
+        const rules = JSON.parse(group.dataset.fieldWhen);
+        const visible = Object.keys(rules).every(function (name) {
+          const control = form.elements.namedItem(name);
+          return control && rules[name].includes(control.value);
+        });
+        group.hidden = !visible;
+        group.querySelectorAll('input,select,textarea').forEach(function (control) {
+          control.disabled = !visible;
+          if (control.tomselect) visible ? control.tomselect.enable() : control.tomselect.disable();
+        });
+      });
+    }
+    form.addEventListener('change', refresh);
+    refresh();
+  });
+})();

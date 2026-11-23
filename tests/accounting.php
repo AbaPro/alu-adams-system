@@ -17,7 +17,7 @@ try{
  $approver=DB::insert('users',['name'=>'Accounting fixture approver','username'=>'gl-approver-'.$stamp,'password_hash'=>password_hash($stamp,PASSWORD_DEFAULT),'role_id'=>$role,'is_active'=>1,'ip_exempt'=>1]);$users[]=$approver;
 
  // Chart of accounts
- $mk=fn(string $code,string $subtype,array $extra=[])=>G::save(['code'=>$code,'name'=>'Fixture '.$code,'subtype'=>$subtype,'parent_id'=>'','finance_account_id'=>'','allow_manual'=>1,'is_active'=>1,'odoo_code'=>'','notes'=>'']+$extra);
+ $mk=fn(string $code,string $subtype,array $extra=[])=>G::save(array_replace(['code'=>$code,'name'=>'Fixture '.$code,'subtype'=>$subtype,'parent_id'=>'','finance_account_id'=>'','allow_manual'=>1,'is_active'=>1,'odoo_code'=>'','notes'=>''],$extra));
  $cash=$mk("T$stamp-1",'bank_cash');$exp=$mk("T$stamp-5",'expenses');$inc=$mk("T$stamp-4",'income');$cap=$mk("T$stamp-3",'equity');$accounts=[$cash,$exp,$inc,$cap];
  check(G::find($cash)['type']==='asset' && G::find($exp)['type']==='expense','Subtype sets the main type');
  rejects(fn()=>$mk("T$stamp-1",'expenses'),422,'Account codes are unique');

@@ -11,6 +11,7 @@ declare(strict_types=1);
  */
 require dirname(__DIR__) . '/app/bootstrap.php';
 require __DIR__.'/demo-workflow.php';
+require __DIR__.'/demo-finance-workflows.php';
 
 use App\Core\{Alarms, Approval, Attachments, Auth, DB, Permission, Router, Search};
 use App\Modules\Assets\AssetRepository;
@@ -63,6 +64,7 @@ if (DB::value("SELECT id FROM vendors WHERE code = 'V-DEMO-01' AND deleted_at IS
     seedResignationDemo();
     seedDashboardDemo();
     seedWorkflowDemo();
+    seedFinanceWorkflowDemo();
     echo "Demo data already loaded; current project and technical examples verified.\n";
     exit(0);
 }
@@ -627,6 +629,7 @@ seedProcessingDemo();
     seedResignationDemo();
     seedDashboardDemo();
     seedWorkflowDemo();
+    seedFinanceWorkflowDemo();
 
 // --- Alarms, notifications and search ------------------------------------------------------------
 Alarms::scan();

@@ -53,6 +53,7 @@ final class AccountRepository
   $d=$source['direction'];if(!in_array($d,['credit','debit'],true))throw new HttpException(422,'Invalid posting direction.');$amount=self::money($source['amount']);
   $old=DB::one('SELECT * FROM ledger_entries WHERE account_id=? AND source_type=? AND source_id=? AND source_line=? FOR UPDATE',[$a['id'],$source['source_type'],$source['source_id'],$source['source_line']??0]);
   if($old){foreach(['direction','amount','date','description'] as $k)if((string)$old[$k]!==(string)($k==='amount'?$amount:$source[$k]))throw new HttpException(409,'Posted source cannot change.');return (int)$old['id'];}
+  if(DB::value("SELECT id FROM treasury_statements WHERE account_id=? AND status='closed' AND date_from<=? AND date_to>=? LIMIT 1",[$a['id'],$source['date'],$source['date']]))throw new HttpException(409,'This account period is reconciled. Request an approved statement reopening before posting into it.');
   if(!$a['is_active'])throw new HttpException(409,'Account inactive.');if($a['bank_id'])BankRepository::active((int)$a['bank_id']);
   if(!$a['initialized_at'] && $source['source_type']!=='account_opening')throw new HttpException(409,'Approve the opening balance first.');if($a['initialized_at'] && $source['source_type']==='account_opening')throw new HttpException(409,'Opening balance already posted.');
   $total='0.00';foreach(DB::all('SELECT direction,amount FROM ledger_entries WHERE account_id=? ORDER BY id FOR UPDATE',[$a['id']]) as $l)$total=$l['direction']==='credit'?bcadd($total,$l['amount'],2):bcsub($total,$l['amount'],2);

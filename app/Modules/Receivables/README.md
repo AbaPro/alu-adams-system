@@ -91,3 +91,27 @@ cheque reuse, bounce ordering, scope/label/CSRF guards, atomic imports, CSV/XLSX
 Fixtures never send SMTP mail. Training seed is fictional, idempotent and refuses production. Sign in as
 r.samir; see USER-GUIDE §13.10–13.12 for certified/submitted/draft IPCs, a 9900 invoice with 3000 collected and
 6900 outstanding, plus an editable 500 collection draft. Next: finance reports and reconciliation (4.7).
+
+---
+
+## Priced IPCs — 9 November 2026
+
+Migration 0049 adds priced BOQ and deduction masters to draft contracts. Four supply/install weights must
+total 100%; quantity has three decimal places and rates two. BOQ value cannot exceed contract value
+before VAT, including a repeat check at signing. Signing freezes these terms. Approved header extensions
+do not edit priced BOQ lines; structured BOQ variations remain a separate follow-up.
+
+`PricedBillingRepository` recomputes immutable IPC snapshots from cumulative milestone percentages,
+subtracts the previous certified snapshot, and rejects regressions, unknown lines, conflicting billing
+bases and concurrent live certification. Optional proposals use received/installed physical unit counts;
+aluminium and glass initially share those count percentages, so Finance must review them before saving.
+Deduction rules specify A/B group, period/contract/fixed basis, four-place rate, once-only flag, account,
+analytic allocation, retention/advance/other/release treatment. Releases increase net due and credit the
+configured account; this is not a retained-balance release subledger. Current contract VAT and the existing
+internal approval → consultant certification → invoice process remain in force. PDF shows priced work,
+previous/current/cumulative values and grouped deductions. Aggregate billing stays available but cannot
+be mixed with priced certification history.
+
+Detailed invoices consume actual project customer-advance funds for advance recovery, FIFO. Applications
+and receipts share invoice reservations and collected totals; both are reversed through approvals.
+See ClientAdvances and `tests/finance_workflows.php`. No source workbook data is imported.

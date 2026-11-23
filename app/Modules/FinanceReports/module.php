@@ -27,7 +27,7 @@ foreach(R::REPORTS as $kind=>[$title,$permission,$help]){
         $due=$kind==='advances'?'r.settle_by':'r.due_date';
         $extra="r.deleted_at IS NULL AND r.status IN(".($kind==='advances'?"'open','partially_settled'":"'approved','partially_paid'").") AND ($amount)>0";
         if($kind==='receivables')$extra="r.deleted_at IS NULL AND r.status IN('approved','partially_paid') AND ($amount)>0";
-        $party=match($kind){'payables'=>'v.name','receivables'=>'p.name','advances'=>'u.name'};
+        $party=match($kind){'payables'=>'v.name','receivables'=>'p.name','advances'=>'COALESCE(u.name,fp.name)'};
         $cols+=['party'=>['label'=>$kind==='payables'?'Vendor':($kind==='advances'?'Employee':'Project'),'sql'=>$party,'searchable'=>true],'due'=>['label'=>'Due date','sql'=>$due,'type'=>'date'],'outstanding'=>$money('Outstanding',$amount,'outstanding'),'days'=>['label'=>'Days overdue','sql'=>"GREATEST(DATEDIFF(CURRENT_DATE,$due),0)"]];
         $age="CASE WHEN $due>=CURRENT_DATE THEN 'current' WHEN DATEDIFF(CURRENT_DATE,$due)<=30 THEN '1_30' WHEN DATEDIFF(CURRENT_DATE,$due)<=60 THEN '31_60' WHEN DATEDIFF(CURRENT_DATE,$due)<=90 THEN '61_90' ELSE 'over_90' END";
         $ages=['current'=>'Not overdue','1_30'=>'1–30 days','31_60'=>'31–60 days','61_90'=>'61–90 days','over_90'=>'Over 90 days'];

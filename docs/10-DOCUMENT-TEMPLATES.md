@@ -316,3 +316,15 @@ Operational KPI and People activity use the shared list export PDF frame. KPI ro
 current count, unit and definition; selected area recorded. Source/export scopes may reduce exported counts
 or omit indicators. Activity includes metadata only, never JSON/reasons/IP/values. Large activity PDFs require
 filters under the existing 3,000-row limit. No new legal/business paper form or financial postings.
+
+---
+
+## Finance-reference documents — 9 November 2026
+
+The Financial Accounts package supplements the earlier paper reference as a workflow/layout source only.
+No real records are embedded in templates. Priced IPC PDF is A4 landscape and prints quantity/rate,
+four milestone percentages/weights, previous/cumulative/current work, group A/B deductions, retention,
+advance recovery, VAT and net due. Journal PDF includes analytic allocation as well as account, partner,
+project, description and balanced totals. Customer advance PDF shows receipt details and availability;
+statement/cash-count PDF shows declared/ledger balances, difference and matched lines. All exports use
+existing permission checks and audited download routes. Examples in the guide use fictional training data.

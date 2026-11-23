@@ -632,3 +632,21 @@ Both pages open from Dashboard; Employees also links activity. No new sidebar en
 
 ## Workflow review additions (10 October 2026)
 purchases.po.collect defaults to system_admin, supply_chain_manager and purchasing; action scope intersects ordinary PO view scope. It grants pickup assignment/collection/unused-draft deletion and management of draft pickup evidence, without granting PO prices. Pickup evidence reads follow scoped PO view. MTO approval links use technical.mto.edit plus scoped technical.submittals.view for selections; restricted existing links remain preserved and their titles stay hidden. Signed-contract/material-handover eligibility checks expose no contract values, stock costs or unrelated source documents.
+
+---
+
+## Finance workflow extensions — 9 November 2026
+
+- Finance setup uses `gl.accounts.view/create/edit`, company-wide. Journal and report grants remain
+  company-wide and should be assigned only to Finance.
+- `finance.client_advances.view/create/edit/submit/approve/reverse/apply/export`: default CEO/Finance
+  manager/Accountant; approve/reverse default CEO/Finance manager. Intersect live project visibility,
+  receivable-value access, account access and `finance.view_balances` for all read/export paths.
+- `finance.statements.view/create/edit/submit/approve/reopen/export`: same operational defaults;
+  approve/reopen default CEO/Finance manager. Intersect account scope and balance visibility.
+- Existing `contracts.view/edit/sign` scopes cover priced terms; existing IPC approval/certification grants
+  remain in force. Site-derived proposals additionally require `projects.items.view`.
+- Custody keeps existing grants and budget scope. Login holder and linked employee holder cannot approve
+  their own funding or transfers. Finance-party roles do not grant logins or system permissions.
+- New approval types enforce independent review; amounts, evidence, direct downloads and audit changes
+  retain the live financial scope checks. Menu parent suppression is only presentation, never authorization.
