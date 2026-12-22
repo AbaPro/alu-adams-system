@@ -219,3 +219,7 @@ BOQ/deductions are immutable; snapshot calculations and invoice recovery share p
 Closed statements block new cash postings until approved reopening. Never duplicate cheque cash or vendor
 expense when allocating custody. Use fictional seed-demo examples only; run HTTP-related PHP tests as
 www-data and approval suites sequentially. Staff guide §§13.14,13.16–13.19 and screenshots233–239 are updated.
+
+Self-approval exception (2026-12-22): `approvals.self_approve` (sensitive, no default role) lets a requester decide
+their own request only for types in setting `approvals.self_approve_types` (Phase 1–3 by default), audited as
+self_approved/self_rejected. Keep finance/HR/production/delivery/site types out. See docs/05 §4.

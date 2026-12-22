@@ -19,6 +19,8 @@ return [
     ],
     'permissions' => [
         'approvals.view_all' => ['View all approval requests', 'roles' => ['system_admin', 'finance_manager']],
+        // Lifts requester separation only for the types in approvals.self_approve_types; no default roles.
+        'approvals.self_approve' => ['Approve own requests (listed approval types only)', 'sensitive' => true],
     ],
     'routes' => [
         ['GET',  '/approvals',              'ApprovalController@index',  'auth', 'approvals.index'],
@@ -37,6 +39,12 @@ return [
     'settings' => [
         'approvals.step_sla_hours' => ['group' => 'approvals', 'type' => 'int', 'default' => 24, 'min' => 1,
             'label' => 'Hours an approver has before the request is overdue'],
+        'approvals.self_approve_types' => ['group' => 'approvals', 'type' => 'list',
+            'default' => ['quotation', 'contract_extension', 'project_budget', 'budget_extension', 'late_action',
+                'submittal', 'late_submittal_response', 'mto', 'stock_opening', 'purchase_request', 'late_supplier_quote',
+                'purchase_order', 'store_document', 'stock_adjustment', 'processing_dispatch', 'processing_return'],
+            'label' => 'Approval types that allow self-approval',
+            'help' => 'Holders of "Approve own requests" may approve their own requests of these types (Phases 1–3 by default). All other types always need a second person.'],
     ],
     'lists' => [
         'approvals' => [

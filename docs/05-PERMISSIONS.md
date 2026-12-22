@@ -140,6 +140,17 @@ Generic engine (`approvals` + `approval_steps`). Each approval **type** declares
 Users approve from a single **"My approvals"** inbox, from the record itself, or from a link in the email (which
 still requires a login).
 
+**Self-approval (decision 2026-12-22).** Requesters never approve their own request, with one controlled
+exception: holders of the sensitive `approvals.self_approve` permission (no default role; granted to the
+`phase_1_3_manager` role by `bin/seed-phase-manager.php`) may decide their own requests of the types listed
+in the setting `approvals.self_approve_types` (Settings → Approvals). The default list is the Phase 1–3 types:
+`quotation`, `contract_extension`, `project_budget`, `budget_extension`, `late_action`, `submittal`,
+`late_submittal_response`, `mto`, `stock_opening`, `purchase_request`, `late_supplier_quote`, `purchase_order`,
+`store_document`, `stock_adjustment`, `processing_dispatch`, `processing_return`. Every self-decision writes a
+`self_approved`/`self_rejected` audit entry. Finance, accounting, HR, production, delivery and site types are
+not in the list and keep strict second-person approval; do not add them. The step permissions still apply.
+Statements below that a phase "rejects self-approval" describe the default for users without this grant.
+
 ## 5. Edit control & justification
 
 1. Each document type has states. After `approved`/`posted`/`sent` the record is **locked** 🔒.

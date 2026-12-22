@@ -100,6 +100,9 @@ final class Approval
                 'decided_at' => date('Y-m-d H:i:s'),
                 'note' => $note ? mb_substr($note, 0, 1000) : null,
             ], 'id = ?', [$step['id']]);
+            if ((int) $approval['requested_by'] === (int) Auth::id()) {
+                Audit::log('approval', (int) $approvalId, 'self_' . ($decision === 'approve' ? 'approved' : 'rejected'), null, ['step' => (int) $step['step_no'], 'type' => $approval['type']]);
+            }
 
             $def = self::types()[$approval['type']] ?? [];
             $label = $def['label'] ?? $approval['type'];
@@ -166,13 +169,35 @@ final class Approval
         if (isset($def['action_permission']) && !can($def['action_permission'])) { return false; }
         if (isset($def['can_act']) && !($def['can_act'])($approval)) { return false; }
         $uid = (int) Auth::id();
-        if ($uid === (int) $approval['requested_by']) {
+        if ($uid === (int) $approval['requested_by'] && !self::canSelfApprove((string) $approval['type'])) {
             return false;
         }
         if (Permission::isSuper()) {
             return true;
         }
         return in_array($uid, self::stepApprovers($step), true);
+    }
+
+    /** Requesters normally never approve their own request; approvals.self_approve lifts this for configured types only. */
+    public static function canSelfApprove(string $type): bool
+    {
+        return can('approvals.self_approve') && in_array($type, self::selfApproveTypes(), true);
+    }
+
+    /** @return string[] */
+    private static function selfApproveTypes(): array
+    {
+        return array_values(array_filter(array_map('strval', (array) setting('approvals.self_approve_types', [])), fn ($t) => $t !== ''));
+    }
+
+    /** SQL replacing "a.requested_by <> ?" so own requests of self-approvable types stay in the inbox. */
+    private static function notOwnSql(): array
+    {
+        $types = can('approvals.self_approve') ? self::selfApproveTypes() : [];
+        if (!$types) {
+            return ['a.requested_by <> ?', []];
+        }
+        return ['(a.requested_by <> ? OR a.type IN (' . implode(',', array_fill(0, count($types), '?')) . '))', $types];
     }
 
     /** @return int[] users who may act on a step */
@@ -198,8 +223,9 @@ final class Approval
     {
         $uid = (int) Auth::id();
         $actionScope=self::actionScopeSql();
+        [$notOwn, $ownTypes] = self::notOwnSql();
         if (Permission::isSuper()) {
-            return ["a.status = 'pending' AND a.requested_by <> ? $actionScope", [$uid]];
+            return ["a.status = 'pending' AND $notOwn $actionScope", [$uid, ...$ownTypes]];
         }
         $user = Auth::user();
         $permIds = array_column(DB::all(
@@ -211,10 +237,10 @@ final class Approval
         $permIds = array_values(array_filter($permIds, fn ($key) => Permission::can($key))) ?: ['__none__'];
         $in = implode(',', array_fill(0, count($permIds), '?'));
         return [
-            "a.status = 'pending' AND a.requested_by <> ? AND EXISTS (
+            "a.status = 'pending' AND $notOwn AND EXISTS (
                 SELECT 1 FROM approval_steps s WHERE s.approval_id = a.id AND s.status = 'pending'
                   AND (s.approver_user_id = ? OR s.approver_role_id = ? OR s.approver_permission IN ($in))) $actionScope",
-            [$uid, $uid, (int) $user['role_id'], ...$permIds],
+            [$uid, ...$ownTypes, $uid, (int) $user['role_id'], ...$permIds],
         ];
     }
 
