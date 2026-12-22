@@ -21,6 +21,11 @@
   compact controls need accessible names. Preserve literal punctuation in `t()`; only humanize identifier keys.
 - Uploads only through `Storage` (local now, S3 later). Files live outside `public/`.
 - Run locally with `docker compose up -d`. Syntax check: `docker compose exec app php -l <file>`.
+- The live server has NO PHP CLI (no `php bin/...`, no SSH). The user deploys by uploading files and running SQL
+  in phpMyAdmin. Whenever a change needs a CLI step on the server (`sync-permissions.php`, `migrate.php`, seeders,
+  role/user grants), also give: the exact list of changed files to upload, and ready-to-run SQL that does the same
+  job (e.g. `INSERT INTO permissions (`key`,module,label,is_sensitive,is_active) … ON DUPLICATE KEY UPDATE`, migration
+  SQL plus `INSERT INTO schema_migrations (filename) VALUES ('<file>.sql')`), safe to re-run, with a check query. Never answer with a PHP command alone.
 - User guide: `docs/USER-GUIDE.md` is the staff manual (plain English, screenshots). When a step changes what users
   see or do, update its section, screenshots and "Guide changes" table in the same change. Read the agent note at
   the top of that file first. Screenshots: `bin/seed-demo.php` (fictional demo data) then
