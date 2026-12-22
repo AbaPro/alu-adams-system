@@ -14,14 +14,20 @@ final class CommercialImport extends CatalogImport
     {
         $c = ['number' => ['label' => 'Quotation number', 'required' => true], 'revision' => ['label' => 'Revision', 'required' => true]];
         foreach (QuotationRepository::itemFields() as $key => $f) { $c[$key] = ['label' => $f['label'], 'required' => str_contains($f['rules'], 'required'), 'aliases' => [$key], 'help' => $f['help'] ?? '']; }
-        $c['product_id']['help'] = 'Accessible product code, or leave blank for a custom line.'; return $c;
+        $c['product_id']['help'] = 'Accessible product code, or leave blank for a custom line.';
+        $c['pricing_basis']['help'] = 'area (m²), length, perimeter, piece or manual. Blank means manual: the Billable quantity column is used.';
+        return $c;
     }
     private static function itemInput(array $row): array
     {
         $q = self::quote($row); $value = trim((string) ($row['product_id'] ?? ''));
         $row['product_id'] = $value !== '' ? ProductRepository::resolve($value) : null;
         if ($value !== '' && !$row['product_id']) { throw new HttpException(422, 'Product is missing or inaccessible.'); }
-        foreach (['description', 'unit'] as $key) { if (isset($row[$key]) && is_scalar($row[$key])) { $row[$key] = (string) $row[$key]; } }
+        foreach (['description', 'unit', 'pricing_basis'] as $key) { if (isset($row[$key]) && is_scalar($row[$key])) { $row[$key] = (string) $row[$key]; } }
+        if (isset($row['pricing_basis'])) {
+            $basis = strtolower(trim($row['pricing_basis']));
+            $row['pricing_basis'] = ['m2' => 'area', 'm²' => 'area', 'sqm' => 'area', 'm' => 'length', 'lm' => 'length', 'pcs' => 'piece', 'pieces' => 'piece', 'nr' => 'piece'][$basis] ?? $basis;
+        }
         return [$q, $row];
     }
     private static function quote(array $row): int

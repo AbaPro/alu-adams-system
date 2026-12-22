@@ -135,6 +135,29 @@ try {
     $line=(int) DB::value('SELECT id FROM quotation_items WHERE quotation_id=?',[$quote]); check($status===302 && $line,'HTTP quotation item added');
     $q=QuotationRepository::find($quote); check($q['subtotal']==='38.56' && $q['vat_amount']==='5.40' && $q['total']==='43.96','Decimal totals round half up correctly');
     check(DB::value('SELECT area_m2 FROM quotation_items WHERE id=?',[$line])==='1.800','Dimensions calculate area per piece');
+    check(DB::value('SELECT pricing_basis FROM quotation_items WHERE id=?',[$line])==='manual','Line without a basis keeps its typed quantity');
+    // Pricing bases: billable quantity is calculated from pieces and exact sizes, rounded once.
+    $calc=fn(array $in)=>QuotationRepository::validateItem($in+['description'=>'Basis check','unit_price'=>'100']);
+    [$d,$e]=$calc(['pricing_basis'=>'area','pieces'=>'4','width_mm'=>'1500','height_mm'=>'1200']);
+    check(!$e && $d['qty']==='7.200' && $d['calculated_qty']==='7.200' && $d['unit']==='m²' && $d['total']==='720.00','Area basis: W×H×pieces in m² with default unit');
+    [$d,$e]=$calc(['pricing_basis'=>'area','pieces'=>'3','width_mm'=>'333','height_mm'=>'333']);
+    check(!$e && $d['qty']==='0.333','Area basis uses exact per-piece area before rounding');
+    [$d,$e]=$calc(['pricing_basis'=>'area','pieces'=>'2','width_mm'=>'500','height_mm'=>'600','min_area_m2'=>'1']);
+    check(!$e && $d['qty']==='2.000' && $d['area_m2']==='0.300','Minimum billable area per piece applies');
+    [$d,$e]=$calc(['pricing_basis'=>'length','pieces'=>'5','length_mm'=>'6500','width_mm'=>'900','height_mm'=>'900']);
+    check(!$e && $d['qty']==='32.500' && $d['unit']==='m' && $d['width_mm']===null,'Length basis: length×pieces in m, stale sizes cleared');
+    [$d,$e]=$calc(['pricing_basis'=>'perimeter','pieces'=>'2','width_mm'=>'1200','height_mm'=>'1500']);
+    check(!$e && $d['qty']==='10.800','Perimeter basis: 2(W+H)×pieces in m');
+    [$d,$e]=$calc(['pricing_basis'=>'piece','pieces'=>'7','width_mm'=>'1000','height_mm'=>'2000']);
+    check(!$e && $d['qty']==='7.000' && $d['unit']==='pcs' && $d['area_m2']==='2.000','Piece basis: pieces, sizes informational');
+    [$d,$e]=$calc(['pricing_basis'=>'area','pieces'=>'4','width_mm'=>'1500','height_mm'=>'1200','qty_override'=>'8']);
+    check(isset($e['override_reason']),'Adjusted quantity requires a reason');
+    [$d,$e]=$calc(['pricing_basis'=>'area','pieces'=>'4','width_mm'=>'1500','height_mm'=>'1200','qty_override'=>'8','override_reason'=>'Round up for site waste']);
+    check(!$e && bccomp((string) $d['qty'],'8',3)===0 && $d['calculated_qty']==='7.200' && $d['total']==='800.00','Adjusted quantity is billed and calculated quantity kept');
+    [$d,$e]=$calc(['pricing_basis'=>'manual','qty'=>'5','qty_override'=>'9','override_reason'=>'Ignored on manual lines']);
+    check(isset($e['unit']) && $d['qty_override']===null,'Manual basis needs a unit and ignores adjustments');
+    foreach ([['pricing_basis'=>'area','pieces'=>'2'],['pricing_basis'=>'length','pieces'=>'2'],['pricing_basis'=>'piece'],['pricing_basis'=>'bogus','pieces'=>'1']] as $bad) { [,$e]=$calc($bad); check((bool) $e,'Incomplete or unknown basis rejected: ' . json_encode($bad)); }
+    [$status]=http('/quotations/' . $quote . '/items/' . $line,$actors['estimator'][0],array_replace($item,['calculated_qty'=>'1','_token'=>$actors['estimator'][1]])); check($status===422,'Calculated quantity cannot be forged');
     foreach (['qty'=>'1.0001','unit_price'=>'1.001','width_mm'=>'','total'=>'0','area_m2'=>'0'] as $key=>$value) { [$status]=http('/quotations/' . $quote . '/items/' . $line,$actors['estimator'][0],array_replace($item,[$key=>$value,'_token'=>$actors['estimator'][1]])); check($status===422,'Invalid or forged line field: ' . $key); }
     [$status]=http('/quotations/' . $quote . '/items',$actors['estimator'][0],array_replace($item,['qty'=>'99999999999.999','unit_price'=>'9999999999999.99','_token'=>$actors['estimator'][1]])); check($status===422,'Decimal multiplication overflow rejected before persistence');
     [$status]=http('/quotations/' . $quote,$actors['estimator'][0],array_replace($header,['discount'=>'5.00','_token'=>$actors['estimator'][1]]));

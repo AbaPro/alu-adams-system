@@ -528,7 +528,10 @@ DB::transaction(function () use ($admin, &$people) {
     $quote = function (int $lead, array $items, int $validDays = 30) {
         $q = QuotationRepository::create($lead, ['date' => day(-3), 'valid_until' => day($validDays), 'discount' => '0', 'vat_rate' => '14', 'notes' => "Prices valid for {$validDays} days. Delivery 10 weeks from advance payment."]);
         foreach ($items as [$product, $description, $unit, $qty, $price, $w, $h]) {
-            QuotationRepository::saveItem($q, ['product_id' => $product, 'description' => $description, 'unit' => $unit, 'qty' => $qty, 'unit_price' => $price, 'width_mm' => $w, 'height_mm' => $h]);
+            // Pieces are priced per piece; sized m² lines are priced per area (qty = pieces); unsized lines stay manual.
+            $basis = $unit === 'piece' ? 'piece' : ($unit === 'm2' && $w && $h ? 'area' : 'manual');
+            QuotationRepository::saveItem($q, ['product_id' => $product, 'description' => $description, 'pricing_basis' => $basis, 'unit' => $basis === 'area' ? 'm²' : $unit,
+                'pieces' => $basis === 'manual' ? null : $qty, 'qty' => $basis === 'manual' ? $qty : null, 'unit_price' => $price, 'width_mm' => $w, 'height_mm' => $h]);
         }
         return $q;
     };
@@ -551,7 +554,7 @@ DB::transaction(function () use ($admin, &$people) {
 
     // 2) Quotation waiting for commercial approval (shows in the Approvals inbox)
     $lead52 = LeadRepository::save(['name' => 'Al Nour Clinic — Windows', 'client_id' => $client['nour'], 'sales_user_id' => $u['k.fawzy'], 'estimator_user_id' => $u['o.hassan'], 'location' => 'Dokki, Giza', 'scope' => 'Aluminium windows for a 4-floor clinic.', 'source' => 'Tender', 'expected_value' => '2100000', 'due_at' => day(-10)]);
-    $q52 = $quote($lead52, [[$product['TYPE 103'], 'Casement window TYPE 103', 'piece', '140', '9600', '1200', '1500'], [$product['TYPE 104'], 'Fixed window TYPE 104', 'piece', '60', '6400', '900', '1500']]);
+    $q52 = $quote($lead52, [[$product['TYPE 103'], 'Casement window TYPE 103', 'piece', '140', '9600', '1200', '1500'], [$product['TYPE 104'], 'Fixed window TYPE 104', 'piece', '60', '6400', '900', '1500'], [null, 'Fixed glazing screen, lobby (fictional)', 'm2', '8', '3100', '2350', '2800']]);
     QuotationRepository::submit($q52);
 
     // 3) Sent quotation waiting for the client, expiring soon

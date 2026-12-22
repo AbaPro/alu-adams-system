@@ -17,11 +17,13 @@ $quoteColumns = ['number' => ['label' => 'Quotation number', 'sql' => 'q.number'
 $itemColumns = ['number' => ['label' => 'Quotation number', 'sql' => 'q.number'], 'revision' => ['label' => 'Revision', 'sql' => 'q.revision']];
 foreach (QuotationRepository::itemFields() as $key => $f) {
     $itemColumns[$key] = ['label' => $f['label'], 'sql' => "i.`$key`", 'searchable' => in_array($key, ['description','unit'], true)];
-    if (in_array($key, ['qty','width_mm','height_mm'], true)) { $itemColumns[$key]['type'] = 'qty'; }
+    if (in_array($key, ['qty','width_mm','height_mm','length_mm','min_area_m2','qty_override'], true)) { $itemColumns[$key]['type'] = 'qty'; }
+    if ($key === 'pricing_basis') { $itemColumns[$key]['map'] = array_map('t', QuotationRepository::BASES); }
     if ($key === 'unit_price') { $itemColumns[$key]['type'] = 'money'; }
 }
 $itemColumns['product_id']['sql'] = fn () => QuotationRepository::productCodeSql();
 $itemColumns['area_m2'] = ['label' => 'Area per piece (m²)', 'sql' => 'i.area_m2', 'type' => 'qty'];
+$itemColumns['calculated_qty'] = ['label' => 'Calculated quantity', 'sql' => 'i.calculated_qty', 'type' => 'qty'];
 $itemColumns['total'] = ['label' => 'Line total', 'sql' => 'i.total', 'type' => 'money'];
 return [
  'key' => 'commercial', 'name' => 'Commercial', 'order' => 180,
@@ -65,7 +67,7 @@ return [
  'search' => ['lead'=>['label'=>'Leads','icon'=>'briefcase','rebuild'=>[LeadRepository::class,'searchRows'],'visibility'=>[LeadRepository::class,'searchVisibility']], 'quotation'=>['label'=>'Quotations','icon'=>'file-invoice','rebuild'=>[QuotationRepository::class,'searchRows'],'visibility'=>[QuotationRepository::class,'searchVisibility']]],
  'imports' => [
     'leads'=>['label'=>'Leads','icon'=>'briefcase','description'=>'Client enquiries, sales owners and estimator assignments. Import users and clients first.','permission'=>'leads.import','entry_route'=>'leads.index','columns'=>CommercialImport::columns(),'validate'=>[CommercialImport::class,'validate'],'save'=>[CommercialImport::class,'save']],
-    'quotation_items'=>['label'=>'Quotation items','icon'=>'file-invoice','description'=>'Items for an existing editable draft quotation and revision. Quantity is the billed quantity; totals are calculated.','permission'=>'quotations.import','entry_route'=>'quotations.index','columns'=>CommercialImport::itemColumns(),'validate'=>[CommercialImport::class,'validateItem'],'save'=>[CommercialImport::class,'saveItem']]],
+    'quotation_items'=>['label'=>'Quotation items','icon'=>'file-invoice','description'=>'Items for an existing editable draft quotation and revision. Pricing basis area, length, perimeter or piece calculates the billed quantity from pieces and sizes; manual (or blank) uses the quantity column. Totals are calculated.','permission'=>'quotations.import','entry_route'=>'quotations.index','columns'=>CommercialImport::itemColumns(),'validate'=>[CommercialImport::class,'validateItem'],'save'=>[CommercialImport::class,'saveItem']]],
  'settings'=>['quotations.reminder_days'=>['group'=>'alarms','type'=>'list','label'=>'Quotation expiry reminder days','default'=>[7,3,1,0],'help'=>'Whole days before expiry, 0–365. Empty disables reminders.'], 'numbering.lead'=>['group'=>'numbering','type'=>'string','label'=>'Lead codes','default'=>'L-{seq:4}'],'numbering.quotation'=>['group'=>'numbering','type'=>'string','label'=>'Quotation numbers','default'=>'Q-{yyyy}-{seq:4}']],
  'approval_types'=>['quotation'=>['label'=>'Quotation','steps'=>[['permission'=>'quotations.approve','label'=>'Commercial approval']],
     'on_approve'=>fn($a)=>QuotationRepository::decide($a,'approved'),'on_reject'=>fn($a)=>QuotationRepository::decide($a,'rejected'),'on_cancel'=>fn($a)=>QuotationRepository::decide($a,'draft')]],

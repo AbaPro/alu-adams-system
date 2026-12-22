@@ -1659,8 +1659,29 @@ A **lead** is a new enquiry or tender. It moves through: **New → Estimating �
 **How to make and send a quotation**
 1. On the lead page click **New quotation**.
 2. Set the date, **Valid until**, discount and VAT (14% by default), then **Save draft**.
-3. **Add item** for each line: product (optional), description, unit, quantity, unit price, and width/height in mm
-   if useful. Totals, discount and VAT are calculated for you.
+3. **Add item** for each line: product (optional), description, **Pricing basis**, **Number of pieces**, the sizes
+   in mm and the **Unit price**. The form shows the **Calculated billable quantity** as you type. Totals, discount
+   and VAT are calculated for you.
+
+**How the billable quantity is calculated**
+
+| Pricing basis | Billable quantity | Default unit |
+|---|---|---|
+| Per square metre (width × height) | width × height ÷ 1,000,000 × pieces | m² |
+| Per linear metre (length) | **Length per piece (mm)** ÷ 1,000 × pieces | m |
+| Per linear metre (perimeter) | 2 × (width + height) ÷ 1,000 × pieces | m |
+| Per piece | pieces (sizes are for information) | pcs |
+| Manual quantity | you type the **Billable quantity** yourself | you choose |
+
+Example: 4 windows of 1500 × 1200 mm priced per m² = 1.8 m² × 4 = **7.200 m²**.
+
+- **Minimum billable area per piece (m²)** (per m² only): smaller pieces are charged at this area. For example,
+  with a minimum of 1 m², a 500 × 600 mm window (0.3 m²) is charged as 1 m².
+- **Adjusted billable quantity (optional)**: type a different quantity, for example to round up or add waste, and give
+  the **Reason for the adjusted quantity**. The adjusted quantity is billed. The calculated quantity and the reason are
+  shown under it on the quotation.
+- Leave **Unit** empty to use the default unit for the basis.
+- The calculation uses the exact sizes and rounds only the final quantity to 3 decimals.
 4. Click **Submit for approval**. The quotation is locked and the commercial approver is notified.
 5. After approval, send the PDF (**Quotation PDF**) to the client yourself, then click **Mark as sent**.
 6. When the client answers, click **Record client decision** → **Accepted** or **Rejected**, with details.
@@ -2725,6 +2746,7 @@ These parts are planned and will be added to this guide when they are ready:
 
 | Date | Change |
 |------|--------|
+| 2026-12-22 | Section 10.2: quotation items have a pricing basis (m², linear metre by length or perimeter, piece, manual), pieces, minimum area and an adjusted quantity with a reason. Screenshot 18 follows after verification. |
 | 2026-12-22 | Sections 9.7 and 9.9: unknown opening-stock cost blocks project issues; storekeepers work in warehouses they manage; the Supply Chain Manager selects the supplier. |
 | 2026-11-09 | Sections 13.14 and 13.16–13.19: analytic/party setup, priced IPCs, customer advances, custody operations and statement matching/closure; project priced progress. Seven fictional screenshots (233–239). |
 | 2026-11-02 | Section 9: project **Money and progress** tab. |

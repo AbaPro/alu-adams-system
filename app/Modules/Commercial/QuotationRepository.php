@@ -14,18 +14,49 @@ final class QuotationRepository
             'vat_rate' => ['label' => 'VAT rate (%)', 'rules' => 'required|decimal|min_value:0|max_value:100', 'type' => 'number', 'step' => '0.01', 'min' => 0, 'max' => 100, 'default' => '14.00'],
             'notes' => ['label' => 'Notes / terms', 'rules' => 'nullable|string|max:5000', 'textarea' => true]];
     }
+    /** How the billable quantity of a line is measured. Everything except manual is calculated from pieces and sizes. */
+    public const BASES = ['area' => 'Per square metre (width × height)', 'length' => 'Per linear metre (length)', 'perimeter' => 'Per linear metre (perimeter)', 'piece' => 'Per piece', 'manual' => 'Manual quantity'];
+    public const BASIS_UNITS = ['area' => 'm²', 'length' => 'm', 'perimeter' => 'm', 'piece' => 'pcs'];
+    private const MAX_QTY = '99999999999.999';
     public static function itemFields(bool $options = false): array
     {
+        $calculated = ['pricing_basis' => ['area', 'length', 'perimeter', 'piece']];
+        $dim = ['rules' => 'nullable|decimal|min_value:0.001|max_value:99999999999.999', 'type' => 'number', 'step' => '0.001', 'min' => '0.001'];
         $f = ['product_id' => ['label' => 'Product (optional)', 'rules' => 'nullable|int|min_value:1'],
             'description' => ['label' => 'Description', 'rules' => 'required|string|max:2000', 'textarea' => true],
-            'unit' => ['label' => 'Unit', 'rules' => 'required|string|max:30'],
-            'qty' => ['label' => 'Billable quantity', 'rules' => 'required|decimal|min_value:0.001|max_value:99999999999.999', 'type' => 'number', 'step' => '0.001', 'min' => '0.001', 'help' => 'Line total is this quantity multiplied by unit price. Dimensions are informational.'],
-            'width_mm' => ['label' => 'Width (mm)', 'rules' => 'nullable|decimal|min_value:0.001|max_value:99999999999.999', 'type' => 'number', 'step' => '0.001', 'min' => '0.001'],
-            'height_mm' => ['label' => 'Height (mm)', 'rules' => 'nullable|decimal|min_value:0.001|max_value:99999999999.999', 'type' => 'number', 'step' => '0.001', 'min' => '0.001'],
-            'unit_price' => ['label' => 'Unit price', 'rules' => 'required|decimal|min_value:0|max_value:9999999999999.99', 'type' => 'number', 'step' => '0.01', 'min' => 0]];
+            'pricing_basis' => ['label' => 'Pricing basis', 'rules' => 'nullable|string|in:' . implode(',', array_keys(self::BASES)), 'options' => self::BASES, 'default' => 'area',
+                'help' => 'How the billable quantity is measured. Manual quantity lets you type it yourself.'],
+            'unit' => ['label' => 'Unit', 'rules' => 'nullable|string|max:30', 'help' => 'Leave empty to use the basis unit: m², m or pcs.'],
+            'pieces' => ['label' => 'Number of pieces', 'rules' => 'nullable|int|min_value:1|max_value:10000000', 'type' => 'number', 'step' => '1', 'min' => '1'],
+            'width_mm' => ['label' => 'Width (mm)'] + $dim + ['when' => ['pricing_basis' => ['area', 'perimeter', 'piece', 'manual']]],
+            'height_mm' => ['label' => 'Height (mm)'] + $dim + ['when' => ['pricing_basis' => ['area', 'perimeter', 'piece', 'manual']]],
+            'length_mm' => ['label' => 'Length per piece (mm)'] + $dim + ['when' => ['pricing_basis' => ['length']]],
+            'min_area_m2' => ['label' => 'Minimum billable area per piece (m²)'] + $dim + ['when' => ['pricing_basis' => ['area']], 'help' => 'Optional. Smaller pieces are charged at this area.'],
+            'qty' => ['label' => 'Billable quantity', 'rules' => 'nullable|decimal|min_value:0.001|max_value:99999999999.999', 'type' => 'number', 'step' => '0.001', 'min' => '0.001', 'when' => ['pricing_basis' => ['manual']],
+                'help' => 'Line total is this quantity multiplied by unit price.'],
+            'unit_price' => ['label' => 'Unit price', 'rules' => 'required|decimal|min_value:0|max_value:9999999999999.99', 'type' => 'number', 'step' => '0.01', 'min' => 0],
+            'qty_override' => ['label' => 'Adjusted billable quantity (optional)'] + $dim + ['when' => $calculated, 'help' => 'Leave empty to bill the calculated quantity. Use it to round up or add waste.'],
+            'override_reason' => ['label' => 'Reason for the adjusted quantity', 'rules' => 'nullable|string|max:500', 'when' => $calculated]];
         if ($options) { $f['product_id']['options'] = ProductRepository::options(); }
         return $f;
     }
+    /**
+     * Billable quantity for one line, using exact sizes (rounded once at the end).
+     * area: max(W×H, minimum) × pieces in m²; length: L × pieces in m; perimeter: 2(W+H) × pieces in m; piece: pieces.
+     */
+    public static function calculatedQty(string $basis, array $d): ?string
+    {
+        $pieces = (string) ($d['pieces'] ?? '');
+        if ($basis === 'manual' || $pieces === '') { return null; }
+        $per = match ($basis) {
+            'piece' => '1',
+            'area' => self::maxOf(bcdiv(bcmul((string) $d['width_mm'], (string) $d['height_mm'], 6), '1000000', 12), (string) ($d['min_area_m2'] ?? '0') ?: '0'),
+            'length' => bcdiv((string) $d['length_mm'], '1000', 12),
+            'perimeter' => bcdiv(bcmul('2', bcadd((string) $d['width_mm'], (string) $d['height_mm'], 3), 3), '1000', 12),
+        };
+        return self::round(bcmul($per, $pieces, 12), 3);
+    }
+    private static function maxOf(string $a, string $b): string { return bccomp($a, $b, 12) >= 0 ? $a : $b; }
     public static function scope(string $permission = 'quotations.view', string $alias = 'q'): array
     {
         $scope = Permission::scope($permission);
@@ -100,15 +131,34 @@ final class QuotationRepository
     public static function validateItem(array $input, ?array $before = null): array
     {
         $f = self::itemFields(); [$data, $errors] = Validator::make($input, array_map(fn ($v) => $v['rules'], $f), array_map(fn ($v) => $v['label'], $f));
-        self::precision($data, ['qty' => 3, 'width_mm' => 3, 'height_mm' => 3, 'unit_price' => 2], $errors);
+        self::precision($data, ['qty' => 3, 'width_mm' => 3, 'height_mm' => 3, 'length_mm' => 3, 'min_area_m2' => 3, 'qty_override' => 3, 'unit_price' => 2], $errors);
         if (!empty($data['product_id']) && (int) $data['product_id'] !== (int) ($before['product_id'] ?? 0) && !ProductRepository::find($data['product_id'])) { $errors['product_id'] = 'Choose an accessible product.'; }
         if ((empty($data['width_mm']) && !empty($data['height_mm'])) || (!empty($data['width_mm']) && empty($data['height_mm']))) { $errors['width_mm'] = 'Enter both dimensions or leave both empty.'; }
-        if (isset($input['total']) || isset($input['area_m2'])) { $errors['total'] = 'Line totals and area are calculated by the system.'; }
+        if (isset($input['total']) || isset($input['area_m2']) || isset($input['calculated_qty'])) { $errors['total'] = 'Line totals, area and calculated quantity are calculated by the system.'; }
+        // Lines saved without a basis (older imports and integrations) keep the typed quantity.
+        $basis = $data['pricing_basis'] = ($data['pricing_basis'] ?? '') !== '' ? $data['pricing_basis'] : 'manual';
+        $needs = ['area' => ['pieces', 'width_mm', 'height_mm'], 'perimeter' => ['pieces', 'width_mm', 'height_mm'], 'length' => ['pieces', 'length_mm'], 'piece' => ['pieces'], 'manual' => ['qty']];
+        foreach ($needs[$basis] ?? [] as $key) { if (empty($data[$key]) && !isset($errors[$key])) { $errors[$key] = t($f[$key]['label']) . ' ' . t('is required for this pricing basis.'); } }
+        if (($data['unit'] ?? '') === '') {
+            if (isset(self::BASIS_UNITS[$basis])) { $data['unit'] = self::BASIS_UNITS[$basis]; } else { $errors['unit'] = 'Unit is required for a manual quantity.'; }
+        }
+        // Keep only the inputs that belong to the chosen basis, so a stored line never carries stale sizes.
+        if ($basis !== 'length') { $data['length_mm'] = null; }
+        if ($basis !== 'area') { $data['min_area_m2'] = null; }
+        if ($basis === 'length') { $data['width_mm'] = $data['height_mm'] = null; }
+        if ($basis === 'manual') { $data['qty_override'] = $data['override_reason'] = null; }
+        if (empty($data['qty_override'])) { $data['qty_override'] = null; $data['override_reason'] = null; }
+        elseif (mb_strlen(trim((string) ($data['override_reason'] ?? ''))) < 5) { $errors['override_reason'] = 'Give a reason for the adjusted quantity.'; }
+        if (!$errors) {
+            $data['calculated_qty'] = self::calculatedQty($basis, $data);
+            if ($data['calculated_qty'] !== null && (bccomp($data['calculated_qty'], '0.001', 3) < 0 || bccomp($data['calculated_qty'], self::MAX_QTY, 3) > 0)) { $errors['pieces'] = 'Calculated quantity is outside the supported range; check the sizes and pieces.'; }
+            if ($basis !== 'manual') { $data['qty'] = $data['qty_override'] ?? $data['calculated_qty']; }
+        }
         if (!$errors) {
             $data['total'] = self::round(bcmul($data['qty'], $data['unit_price'], 5), 2);
             if (bccomp($data['total'], '9999999999999.99', 2) > 0) { $errors['unit_price'] = 'Line total exceeds the supported amount.'; }
             $data['area_m2'] = $data['width_mm'] && $data['height_mm'] ? self::round(bcdiv(bcmul($data['width_mm'], $data['height_mm'], 6), '1000000', 9), 3) : null;
-            if ($data['area_m2'] !== null && bccomp($data['area_m2'], '99999999999.999', 3) > 0) { $errors['width_mm'] = 'Area exceeds the supported quantity.'; }
+            if ($data['area_m2'] !== null && bccomp($data['area_m2'], self::MAX_QTY, 3) > 0) { $errors['width_mm'] = 'Area exceeds the supported quantity.'; }
         }
         return [$data, $errors];
     }
@@ -199,7 +249,7 @@ final class QuotationRepository
             $data += ['number' => $old['number'], 'lead_id' => $old['lead_id'], 'client_id' => $old['client_id'], 'revision' => $old['revision'] + 1, 'supersedes_id' => $id, 'created_by' => Auth::id()];
             $new = DB::insert('quotations', $data);
             foreach (DB::all('SELECT * FROM quotation_items WHERE quotation_id=? AND deleted_at IS NULL', [$id]) as $item) {
-                $copy = array_intersect_key($item, self::itemFields() + ['total' => true, 'area_m2' => true]);
+                $copy = array_intersect_key($item, self::itemFields() + ['total' => true, 'area_m2' => true, 'calculated_qty' => true]);
                 $line = DB::insert('quotation_items', $copy + ['quotation_id' => $new, 'created_by' => Auth::id()]); Audit::created('quotation_item', $line, $copy + ['quotation_id' => $new]);
             }
             self::recalculate($new); Audit::log('quotation', $new, 'create', null, $data, $reason); self::reindex($new); return $new;

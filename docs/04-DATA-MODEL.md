@@ -94,7 +94,7 @@ and supplier links block deletion of referenced lookup/vendor rows. Every write 
 |-------|-------------|
 | `leads` | client_id?, client_snapshot (if not created yet), sales_user_id, project_name, location, scope, source, expected_value, status (new → estimating → quoted → won/lost), due_at ★ |
 | `quotations` 🔒📎 | number, lead_id, client_id, revision, date, valid_until ★, subtotal, discount, vat_rate, vat_amount, total, status (draft/sent/approved/rejected/expired) |
-| `quotation_items` | quotation_id, product_id?, description, unit, qty, width, height, area, unit_price, total |
+| `quotation_items` | quotation_id, product_id?, description, unit, pricing_basis (area/length/perimeter/piece/manual, migration 0056), pieces, width_mm, height_mm, length_mm, area_m2 (per piece), min_area_m2, calculated_qty, qty_override + override_reason, qty (billed = override ?? calculated; typed for manual), unit_price, total |
 | `contracts` 🔒📎 | number, project_id, client_id, sub_client_id?, quotation_id?, value (including VAT), currency, vat_rate, advance_payment_pct, retention_pct, start_date, end_date ★, scope, notes, signed_date, status (draft/signed), original_value, original_end_date, original_scope |
 | `contract_extensions` 🔒📎 | contract_id, type (time/value/scope), old_end_date, new_end_date?, old_value, new_value?, old_scope, new_scope?, reason, status (draft/pending/approved/rejected), approval_id? |
 
