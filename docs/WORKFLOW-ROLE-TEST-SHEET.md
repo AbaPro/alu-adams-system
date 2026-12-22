@@ -32,7 +32,7 @@ Open http://localhost:8090/login. These dedicated accounts have been created in 
 
 Use the fictional project “Capital Towers — Façade Package” (code 46), whose existing training records may already be advanced. All listed users are assigned to it. For a clean run, wf.ceo creates a new project/client and adds these test users through Project → Team members; set wf.project as Project Manager and wf.operations as Operation Manager. Do not assume their membership in project 46 grants access to a new project.
 
-wf.project / wf.operations prepare zones, output items with quantities and disciplines, stage plans and material budget lines. Submit the budget and let wf.finance approve. Materials, warehouses, approved suppliers and a funded finance account must be available. For missing stock/account openings, let wf.warehouse / wf.accountant prepare the opening and wf.procurement / wf.finance approve respectively. Use future planned dates for a normal test; late actions follow extra approval steps.
+wf.project / wf.operations prepare zones, output items with quantities and disciplines, stage plans and material budget lines. Submit the budget and let wf.finance approve. Materials, warehouses, approved suppliers and a funded finance account must be available. For missing stock/account openings, let wf.warehouse / wf.accountant prepare the opening and wf.procurement / wf.finance approve respectively. Enter a cost on opening stock counts: stock with an unknown cost cannot be issued to a project. A storekeeper receives and issues only in warehouses they manage, so an administrator sets the receiving warehouse's **Manager** to Workflow Test — Warehouse (Administration → Settings → Lookups → Warehouses). Use future planned dates for a normal test; late actions follow extra approval steps.
 
 Create a fresh lead/quotation and link its accepted revision to the test project contract. Keep the lead, project, MTO, PR, PO, WO and unit numbers together. Existing training records illustrate individual screens; a new clean run demonstrates all handoffs.
 
@@ -212,9 +212,9 @@ Approved PR → RFQs for this request → New RFQ. Enter response deadline/curre
 
 ### 29. Collect and Compare Supplier Quotations
 
-**Chart role:** Supply Chain Manager / Purchasing Team. **Log in:** wf.purchasing@aluadams.local.
+**Chart role:** Supply Chain Manager / Purchasing Team. **Log in:** wf.procurement@aluadams.local.
 
-Open Compare supplier quotations. Compare complete coverage, price, delivery, validity and terms → Select supplier quotation with a reason.
+Open Compare supplier quotations. Compare complete coverage, price, delivery, validity and terms → Select supplier quotation with a reason. Only the Supply Chain Manager can select; wf.purchasing sees the comparison without the selection form. Partial offers are not offered for selection.
 
 ### 30. Create the PO ( Purchase order)
 

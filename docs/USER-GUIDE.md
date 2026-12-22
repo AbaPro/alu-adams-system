@@ -691,7 +691,9 @@ Open this main page from the sidebar; its child pages stay inside it.
    date** and **Opening count reference**, then **Save count**.
 2. Click **Add counted material**. Choose the **Material**, enter **Counted quantity (stock unit)** and notes,
    then **Save counted material**. Each material can appear once in the count.
-3. If your role allows costs, enter **Cost per stock unit (optional)**. Leave it empty when unknown.
+3. If your role allows costs, enter **Cost per stock unit (optional)**. Leave it empty only when the cost is truly
+   unknown: stock without a known cost cannot be issued to a project, and later purchases do not replace the
+   unknown cost while that stock remains in the warehouse.
 4. Upload the count sheet under **Opening count evidence**, then click **Request opening approval**.
 5. Supply Chain approves through **Approvals**. You cannot approve your own count. Approval posts all counted
    quantities together; drafts and imported lines do not affect stock.
@@ -727,8 +729,9 @@ Open this main page from the sidebar; its child pages stay inside it.
 - A stock-checked purchase request holds its MTO reservations. Recheck or cancel that request before changing
   its allocations. Other unused reservations may be released on paused projects or older approved revisions;
   allocations are not silently moved to new revisions.
-- Your role and current warehouse assignment determine which stores you can use. You also need access to
-  the MTO. Purchase orders record approved supplier demand; goods receipts now record accepted deliveries.
+- Your role and current warehouse assignment determine which stores you can use. Storekeepers receive and issue
+  only in warehouses where they are the **Manager** (an administrator sets this in **Settings → Lookups →
+  Warehouses**). You also need access to the MTO. Purchase orders record approved supplier demand; goods receipts now record accepted deliveries.
 
 **Stock movements** shows every posted quantity change and reservation/release. Use filters and
 **Export** to inspect the ledger. The balances and ledger update together.
@@ -854,8 +857,8 @@ to your role, **RFQs** appears once in the sidebar.
    together with subtotal, discount, VAT and total if your role allows prices.
 2. A **Partial** offer can be recorded and compared, but cannot be selected for the whole RFQ. Only a current,
    submitted, unexpired offer covering every demand quantity can be selected.
-3. Choose **Supplier quotation to select**, enter **Reason for supplier selection**, and click
-   **Select supplier quotation**. All pending late responses must be decided or withdrawn first.
+3. The Supply Chain Manager chooses **Supplier quotation to select**, enters **Reason for supplier selection**, and clicks
+   **Select supplier quotation**. Purchasing staff see the comparison without this form. All pending late responses must be decided or withdrawn first.
 4. Selection locks supplier revisions. Click **New purchase order** to create the order from that selected offer.
 
 ![Supplier quotation comparison](user-guide/img/64-rfq-comparison.png)
@@ -2722,6 +2725,7 @@ These parts are planned and will be added to this guide when they are ready:
 
 | Date | Change |
 |------|--------|
+| 2026-12-22 | Sections 9.7 and 9.9: unknown opening-stock cost blocks project issues; storekeepers work in warehouses they manage; the Supply Chain Manager selects the supplier. |
 | 2026-11-09 | Sections 13.14 and 13.16–13.19: analytic/party setup, priced IPCs, customer advances, custody operations and statement matching/closure; project priced progress. Seven fictional screenshots (233–239). |
 | 2026-11-02 | Section 9: project **Money and progress** tab. |
 | 2026-11-02 | Section 8: warehouses can have a store category and can be project stores. |
